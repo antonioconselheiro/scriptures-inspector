@@ -30,20 +30,20 @@
               @if (line.type !== 'original' && config.showLineLabels !== false) {
                 <span class="holyLineLabel">{{line.label}}</span>
               }
-              <span [attr.lang]="line.language">
-                @for (piece of line.pieces; track $index) {
-                  @if (piece.separator) {{{piece.text}}} @else if (pieceText(line, piece).length) {
+              <span [attr.lang]="line.language" [class.variationText]="line.type === 'customTranslation'">
+                @for (piece of linePieces(line); track $index) {
+                  @if (piece.separator) {{{piece.text}}} @else if (piece.text.length) {
                     <span
                       [attr.title]="line.type === 'customTranslation' || ((line.type === 'original' || line.type === 'interlinear' || line.type === 'spelling') && getCodexConfig(line.source).showOriginalLexicalTooltip) ? piece.title || null : null"
                       [class]="(config.displayMode === 'prismatic' && piece.color !== undefined ? 'prisma' + piece.color : '') + (hasHoveredRelation(piece.associations) ? ' associationHover' : '')"
-                      [attr.data-punctuation]="config.displayMode === 'prismatic' && piece.color === '' && isPunctuation(pieceText(line, piece)) ? '' : null"
+                      [attr.data-punctuation]="config.displayMode === 'prismatic' && piece.color === '' && isPunctuation(piece.text) ? '' : null"
                       [class.godsaid]="config.displayMode === 'wordOfGod' && piece.wordOfGod"
                       [attr.tabindex]="piece.associations?.length ? 0 : null"
                       (mouseenter)="setHoveredAssociations(piece.associations)"
                       (mouseleave)="setHoveredAssociations([])"
                       (focus)="setHoveredAssociations(piece.associations)"
                       (blur)="setHoveredAssociations([])"
-                    >{{pieceText(line, piece)}}</span>
+                    >{{piece.text}}</span>
                   }
                 }
               </span>

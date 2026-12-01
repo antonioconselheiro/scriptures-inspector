@@ -1,22 +1,21 @@
 TODO
 
-[ ] - Validar gematria com falseamento
-[ ] - Incluir uma integração com gemini
-[ ] - (gemini) Fazer com que associações interlineares sejam derivadas com a integração gemini
-[ ] - (gemini) (mvp fragmentator) tratar svg com integração gemini
-[ ] - (gemini) (mvp fragmentator) posicionar letras da transcrição no svg usando a imagem como referência com a integração gemini
-[ ] - (holy viewer) Precisa poder exibir pedaços de um versículo, utilizar a descrição segmentada do Messias no Apocalipse como teste
-[ ] - (holy viewer) Mecânica de sublinhar trechos do texto, para destacar um pedaço do que está se referindo no argumento
+[FALSEAR] - Validar gematria com falseamento
+[ ] - (AI) (opcional) Incluir uma integração com gemini
+[ ] - (AI) (opcional) Fazer com que associações interlineares sejam derivadas com a integração gemini
+[ ] - (AI) (opcional) (mvp fragmentator) tratar svg com integração gemini
+[ ] - (AI) (opcional) (mvp fragmentator) posicionar letras da transcrição no svg usando a imagem como referência com a integração gemini
+[FAZER DE PROXIMO] - (holy viewer) Precisa poder exibir pedaços de um versículo, utilizar a descrição segmentada do Messias no Apocalipse como teste
+[FAZER DE PROXIMO] - (holy viewer) Mecânica de sublinhar trechos do texto, para destacar um pedaço do que está se referindo no argumento
 [ ] - (holy viewer) Quando houver opções disponíveis de uma variação de tradução, um icone deve ser exibido sobre o select para identificar isso
 [ ] - (Holy Viewer) Incluir meios de quem inclui as citações incluir diferentes opções de expressão do texto para fácil navegação do usuário, por exemplo: configuração com tradução apenas junto da configuraççao de texto interlinear prismado, assim como outras combinações
 [ ] - (Nost) - O objeto deve ser capaz de incluir os parametros de relação interlinear, mas também informações de referência, como autor original, tradutor, livro, editora, ano etc...
-[ ] - Está quebrando para derivar tradução personalizada, quebrou com genesis 1.1, fazer com um projeto do zero
-[ ] - Variação de tradução onde números transcritos são transformados em algarismos preserva espaços entre os números, ex: "E viveu Jarede 1  6  2 anos e gerou AZ Enoque.". Pensar em solução.
+[REPRODUZIR] - Está quebrando para derivar tradução personalizada, quebrou com genesis 1.1, fazer com um projeto do zero
 [ ] - Pode ser que seja necessário criar um mecanismo que permita definir uma configuração personalizada de lexema para uma sentença para situações que envolvem nomes, como Jarede
 [ ] - Escolher entre ABS1 (LIT2677ACABt1.xml) e ABS2 (LIT2679ACAbt2.xml) como referência do Abtilis
-[ ] - Mecanismo que consegue identificar se há estruturas no livro que não tiveram um valor léxico definido
-[ ] - Incluir configuração que permita o software de baixar os repositórios relacionados ao projeto para trabalhar offline, ou então incluir endereços locais alternativos para casos de 404
-[ ] - Há um defeito para incluir variações de tradução para o geez, verificar e corrigir
+[FAZER DE PROXIMO] - Mecanismo que consegue identificar se há estruturas no livro que não tiveram um valor léxico definido
+[ACESSO] - Incluir configuração que permita o software de baixar os repositórios relacionados ao projeto para trabalhar offline, ou então incluir endereços locais alternativos para casos de 404
+[REPRODUZIR] - Há um defeito para incluir variações de tradução para o geez, verificar e corrigir
 [ ] - Quando o padrão é mudado na edição de metadados lexicos, as relações interlineares e de tradução personalizada são perdidas
 [X] - Não se deve salvar target de arquivos de metadado, interlinear e tradução que não tenham source
 [ ] - Validar importação de configurações de variações entre livros e garantir CLI tenha comando para importar variação de um livro para outro
@@ -24,17 +23,15 @@ TODO
 [X] - Um sufixo limitado pelo contexto não pode ser aplicado depois de já se ter aplicado um em uma mesma palavra, precisa-se ser continuamente incremental;
 [X] - incluir confirm para deleção de lexicos nas configurações, as vezes um clique no x pega dois x e deleta dois sem nem saber qual foi;
 [X] - Incluir menu de contexto que me permita mover os sizes assim como movo as associações interlineares;
-[ ] - Preciso pensar num meio de escolher num select opções de sobrescrição de variação com uma opção de efeito, que substitua o espaço como remoção do pedaço e que me ajude a agrupar o 1 6 2, estou pensando em algo como um menu de contexto com estas duas opções e as quais mais forem necessárias;
-[ ] - Quando um campo está com a regra "only suffix", ao tentar mudar a regra para "in all contexts" no menu de contexto, nada acontece, não funciona;
-[ ] - Há situações onde um segmento está como sufixo por ter sido quebrado sequentes vezes como prefixo, mas nestes casos este sufixo não está manifestando o valor para "somente no contexto de sufixo", ele fica no modo de "todos os contextos" e não assume o valor que deveria, o exemplo do defeito está em Gênesis 1.28, com o termo לָהֶ֜ם, que pode ser segmentado em três letras: "para", como prefixo, artigo definido, como "o" ou "a", ainda como prefixo e então "ele" ou "dele" como terceira pessoal do singular, que está manifesto como "em todos contexto" mas só assume o valor de "ele" no contexto de sufixo, que se aplicaria nesta situação e deve se manifestar assim;  
-[ ] - Validar se a estrutura de versículos e capítulos estão coerentes no hebraico, grego da septuaginta e geez, para verificar se há numeração de versículos duplicada, como ocorre no cantares de salomão capítulo 8 com dois versículos 14
+[REPRODUZIR] - Quando um campo está com a regra "only suffix", ao tentar mudar a regra para "in all contexts" no menu de contexto, nada acontece, não funciona;
+[REPRODUZIR] - Há situações onde um segmento está como sufixo por ter sido quebrado sequentes vezes como prefixo, mas nestes casos este sufixo não está manifestando o valor para "somente no contexto de sufixo", ele fica no modo de "todos os contextos" e não assume o valor que deveria, o exemplo do defeito está em Gênesis 1.28, com o termo לָהֶ֜ם, que pode ser segmentado em três letras: "para", como prefixo, artigo definido, como "o" ou "a", ainda como prefixo e então "ele" ou "dele" como terceira pessoal do singular, que está manifesto como "em todos contexto" mas só assume o valor de "ele" no contexto de sufixo, que se aplicaria nesta situação e deve se manifestar assim;  
+[FALSEAR] - Validar se a estrutura de versículos e capítulos estão coerentes no hebraico, grego da septuaginta e geez, para verificar se há numeração de versículos duplicada, como ocorre no cantares de salomão capítulo 8 com dois versículos 14
 [ ] - Precisa haver uma forma de indicar que um texto não se relaciona de nenhuma maneira no interlinear com uma fonte: o texto massorético e a septuaginta/geez contém situações onde não há relação interlinear de tradução, como 2 Crônicas 35 e 36, onde há reformulações e inserções do livro de Reis
-[ ] - não está sendo possível separar o lexema de ወሀበ em ወወሀበቶ em Gênesis, 3:6
-[ ] - Depois de definir um campo como sufixo, ele não está atualizando imediantamente seu aspecto, somente após sair do campo, pode ter sido causado pela correção com redução de ciclos de execução
-[ ] - Os repositórios devem ser servidos e consumidos como githubpages para evitar problemas de proxy
-[ ] - Tornar este projeto instalável via debian repository usando githubpages
-[ ] - Falsear minha versão grega do novo testamento com esta: https://www.sacred-texts.com/bib/gnt/index.htm
-[ ] - Criar repositório com textos maniqueistas: em sogdiano, pahlavi, uigur, parta, copta, chines
+[REPRODUZIR] - não está sendo possível separar o lexema de ወሀበ em ወወሀበቶ em Gênesis, 3:6
+[PENDENTE GITHUB] - Os repositórios devem ser servidos e consumidos como githubpages para evitar problemas de proxy
+[PENDENTE GITHUB] - Tornar este projeto instalável via debian repository usando githubpages
+[FALSEAR] - Falsear minha versão grega do novo testamento com esta: https://www.sacred-texts.com/bib/gnt/index.htm
+[PENDENTE GITHUB] - Criar repositório com textos maniqueistas: em sogdiano, pahlavi, uigur, parta, copta, chines
 [ ] - (mvp fragmentator) para inserir o texto de transcrição pode ser aberto uma dialog para inserção do texto e a edição deve ser permitida somente se não houver edição do posicionamento da transcrição no vetor, se já estiver uma palavra que seja posicionada, então o texto deve ser editado pela interface de posicionamento
 [ ] - (mvp fragmentator) incluir um método de selecionar o artefato pelo nome do arquivo num datalist e também pelo número ao qual ele está indexado, não usar o 0 como indice inicial 
 [ ] - (mvp fragmentator) componente para associação da transcrição com livro/capítulo 

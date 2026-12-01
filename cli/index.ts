@@ -28,7 +28,7 @@ import { ProjectInterlinearService } from '../src/app/pages/translator/translati
 import { metadataVerseMatches } from '../src/app/pages/translator/translation-editor/shared/project/metadata-verse-matches';
 import { isPendingLexical } from '../src/app/pages/translator/translation-editor/shared/project/pending-lexical';
 import { removeLexical } from '../src/app/pages/translator/translation-editor/shared/project/remove-lexical';
-import { composeMixedVariationText, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
+import { composeVariationPieces, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
 import { getPresentationColor, getSerializedSegmentIndex } from '../src/app/pages/translator/translation-editor/shared/scripture-presentation-core';
 import { SegmentationChanges } from '../src/app/pages/translator/translation-editor/shared/segmentation-changes';
 
@@ -564,20 +564,31 @@ async function main(): Promise<void> {
           ...(word.separator ? [{ text: word.separator, color: 0, ...(mode === 'wordOfGod' ? { wordOfGod: false } : {}) }] : [])
         ]);
         const pieces = translationService.splitCustomTranslation(verse);
-        const buildLine = (selections: VariationSelection[]) => pieces.map((piece, i) => {
-          const variations = Object.fromEntries(selections.map(({ id }) => [id, verse.variations?.[id]?.[String(i)]?.value ?? '']));
-          const linked = getSerializedSegmentIndex(verse.metadata[i]?.value ?? '');
-          const sourceWord = linked === null ? undefined : words.find(word => word.segments.some(segment => segment.index === linked));
-          return {
-            text: composeMixedVariationText(piece.segment, variations, selections) + (piece.hasTrailingSpace ? ' ' : ''),
-            color: linked === null ? 0 : color(linked),
-            ...(mode === 'wordOfGod' ? {
-              wordOfGod: Boolean(verse.metadata[i]?.isWordOfGod)
-                || Boolean(sourceWord && ownWordOfGod(sourceWord))
-                || (linked !== null && fromRelated(linked))
-            } : {})
-          };
-        });
+        const buildLine = (selections: VariationSelection[]) => {
+          const inputs = pieces.map((piece, i) => ({
+            text: piece.segment,
+            variations: Object.fromEntries(selections.map(({ id }) => [id, verse.variations?.[id]?.[String(i)]]))
+          }));
+          const resolved = composeVariationPieces(inputs.flatMap((piece, i) => [
+            piece,
+            ...(pieces[i].hasTrailingSpace ? [{ text: ' ', variations: {} }] : [])
+          ]), selections);
+          let cursor = 0;
+          return pieces.map((piece, i) => {
+            const linked = getSerializedSegmentIndex(verse.metadata[i]?.value ?? '');
+            const sourceWord = linked === null ? undefined : words.find(word => word.segments.some(segment => segment.index === linked));
+            const text = resolved[cursor++].text + (piece.hasTrailingSpace ? resolved[cursor++].text : '');
+            return {
+              text,
+              color: linked === null ? 0 : color(linked),
+              ...(mode === 'wordOfGod' ? {
+                wordOfGod: Boolean(verse.metadata[i]?.isWordOfGod)
+                  || Boolean(sourceWord && ownWordOfGod(sourceWord))
+                  || (linked !== null && fromRelated(linked))
+              } : {})
+            };
+          });
+        };
         const lines = [
           { id: 'original', name: source, pieces: original },
           { id: 'custom', name: 'Custom translation', pieces: buildLine(command === 'read-translation' ? selected : []) },

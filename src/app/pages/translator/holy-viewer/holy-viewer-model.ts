@@ -36,7 +36,7 @@ export interface HolyViewerPiece {
   title?: string;
   color?: string;
   wordOfGod?: boolean;
-  variations?: Record<string, string>;
+  variations?: Record<string, string | BookVerseTranslationTargetVariation>;
   associations?: string[];
 }
 
@@ -89,3 +89,4 @@ export const defaultHolyViewerCodexConfig: HolyViewerCodexConfig = {
     numerology: false
   }
 };
+import { BookVerseTranslationTargetVariation } from '@domain/book-verse-translation-target-variation-model';

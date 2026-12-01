@@ -123,11 +123,18 @@
         @for (variation of getVariations(); track $index) {
  
           <tr>
-            <th rowspan="2" class="variationName" [title]="variation.name">Variation: {{variation.name}}</th>
+            <th rowspan="3" class="variationName" [title]="variation.name">Variation: {{variation.name}}</th>
             @for (word of splittedCustomTranslation.variations[variation.id]; track $index) {
               <td>
                 @let dataListId = getDataListId(variation, $index);
-                @let variarion = getVariation(chapterVariations, variation.id, $index)?.value || '';
+                @let override = getVariation(chapterVariations, variation.id, $index);
+                @if (override?.empty || override?.trim) {
+                  <span class="variationSpecial">
+                    {{override?.trim ? 'Trim' : 'Empty'}}
+                    <button type="button" [attr.aria-label]="'Remove special override for ' + variation.name + ', segment ' + ($index + 1)"
+                      (click)="updateVariationValue(chapterVariations, variation.id, $index, '')">×</button>
+                  </span>
+                } @else {
                 <input
                   type="text"
                   #variationValueEl
@@ -136,8 +143,9 @@
                   [attr.list]="dataListId"
                   name="variationValue{{dataListId}}"
                   [attr.aria-label]="'Translation variation ' + variation.name + ', segment ' + ($index + 1)"
-                  [ngModel]="variarion"
+                  [ngModel]="override?.value || ''"
                   (input)="updateVariationValue(chapterVariations, variation.id, $index, variationValueEl.value)"
+                  (contextmenu)="openVariationMenu($event, variation.id, $index)"
                   [style.width.px]="calcFieldSize(word.segment, variationValueEl.value) + 20">
     
                 <datalist [id]="dataListId">
@@ -147,31 +155,31 @@
                     }
                   }
                 </datalist>
+                }
               </td>
             }
 
-            <td rowspan="2">
+            <td rowspan="3">
               <button type="button" [attr.aria-label]="'Clear translation variation ' + variation.name"
                 (click)="cleanCustomTranslationVariation(variation, chapterVariations, splittedCustomTranslation.variations[variation.id])">×</button>
             </td>
           </tr>
 
           <tr appPinRow>
-            <td [colSpan]="splittedCustomTranslation.variations[variation.id].length">
-              @for (word of splittedCustomTranslation.variations[variation.id]; track $index) {
-                @let hasVariation = getVariation(chapterVariations, variation.id, $index);
-                @if (hasVariation && hasVariation.value.length) {
-                  @if (hasVariation.value.trim().length) {
-                    @let color = getCustomTranslationColor($index);
-                    <span [attr.data-punctuation]="isPunctuation(color, hasVariation.value)" [class]="'prisma'+color">{{hasVariation.value}}</span>
-                  }
-
-                  @if (word.hasTrailingSpace) {&nbsp;}
-                } @else if (word.segment.length) {
-                  @let color = getCustomTranslationColor($index);
-                  <span [attr.data-punctuation]="isPunctuation(color, word.segment)" [class]="'prisma'+color">{{word.segment}}</span>
-  
-                  @if (word.hasTrailingSpace && word.segment) {&nbsp;}
+            <td class="variationPreview" [colSpan]="splittedCustomTranslation.variations[variation.id].length">
+              @for (piece of variationPreview(splittedCustomTranslation.variations[variation.id], chapterVariations, variation.id); track $index) {
+                @if (piece.separator) {{{piece.text}}} @else {
+                  @let color = getCustomTranslationColor(piece.index);
+                  <span [attr.data-punctuation]="isPunctuation(color, piece.text)" [class]="'prisma'+color">{{piece.text}}</span>
+                }
+              }
+            </td>
+          </tr>
+          <tr appPinRow>
+            <td class="variationPreview" [colSpan]="splittedCustomTranslation.variations[variation.id].length">
+              @for (piece of variationPreview(splittedCustomTranslation.variations[variation.id], chapterVariations, variation.id); track $index) {
+                @if (piece.separator) {{{piece.text}}} @else {
+                  <span [class]="isCustomTranslationWordOfGod(piece.index) ? 'godsaid' : ''">{{piece.text}}</span>
                 }
               }
             </td>
@@ -180,6 +188,17 @@
       }
     </table>
   </div>
+  @if (variationMenu && chapterVariations) {
+    <div class="contextMenu" role="menu"
+      [style.left.px]="variationMenu.x" [style.top.px]="variationMenu.y" (click)="$event.stopPropagation()">
+      <ul role="none">
+        <li class="contextMenuButton" role="none"><button type="button" role="menuitem"
+          (click)="setVariationSpecial(chapterVariations, 'empty')">Apply as empty</button></li>
+        <li class="contextMenuButton" role="none"><button type="button" role="menuitem"
+          (click)="setVariationSpecial(chapterVariations, 'trim')">Remove whitespaces</button></li>
+      </ul>
+    </div>
+  }
   <button
     type="button"
     [attr.aria-expanded]="!minified"

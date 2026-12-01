@@ -1,4 +1,5 @@
 import { BookTranslationTarget } from '@domain/book-translation-target-model';
+import { BookVerseTranslationTargetVariation } from '@domain/book-verse-translation-target-variation-model';
 
 export type VariationCompositionMode = 'overwrite' | 'merge';
 export interface VariationSelection {
@@ -15,17 +16,30 @@ export function removeTranslationVariation(book: BookTranslationTarget, id: stri
   }
 }
 
-export function selectVariationText(original: string, variations: Record<string, string>, selected: string[]): string {
+type Variation = string | BookVerseTranslationTargetVariation;
+type Variations = Record<string, Variation | undefined>;
+
+function variationValue(variation: Variation | undefined): string | undefined {
+  if (typeof variation === 'string') return variation || undefined;
+  return variation?.value || undefined;
+}
+
+function selectVariation(variations: Variations, selected: string[]): Variation | undefined {
   for (let index = selected.length - 1; index >= 0; index--) {
     const value = variations[selected[index]];
-    if (value) return value;
+    if (variationValue(value) !== undefined || (typeof value === 'object' && (value.empty || value.trim))) return value;
   }
-  return original;
+  return undefined;
+}
+
+export function selectVariationText(original: string, variations: Variations, selected: string[]): string {
+  const selectedVariation = selectVariation(variations, selected);
+  return selectedVariation === undefined ? original : variationValue(selectedVariation) ?? '';
 }
 
 export function composeVariationText(
   original: string,
-  variations: Record<string, string>,
+  variations: Variations,
   selected: string[],
   mode: VariationCompositionMode = 'overwrite'
 ): string {
@@ -34,8 +48,8 @@ export function composeVariationText(
   }
 
   const alternatives = selected
-    .map(id => variations[id])
-    .filter((value): value is string => Boolean(value));
+    .map(id => variationValue(variations[id]))
+    .filter((value): value is string => value !== undefined);
   if (!alternatives.length) {
     return original;
   }
@@ -45,7 +59,7 @@ export function composeVariationText(
 
 export function composeMixedVariationText(
   original: string,
-  variations: Record<string, string>,
+  variations: Variations,
   selected: VariationSelection[]
 ): string {
   const overwritten = composeVariationText(
@@ -54,4 +68,27 @@ export function composeMixedVariationText(
   return composeVariationText(
     overwritten, variations, selected.filter(item => item.mode === 'merge').map(item => item.id), 'merge'
   );
+}
+
+export function composeVariationPieces<T extends { text: string; variations?: Variations }>(
+  pieces: T[], selected: VariationSelection[]
+): T[] {
+  const overwritten = selected.filter(item => item.mode === 'overwrite').map(item => item.id);
+  const resolved = pieces.map(piece => ({
+    ...piece,
+    text: composeMixedVariationText(piece.text, piece.variations ?? {}, selected)
+  }));
+  for (let index = 0; index < pieces.length; index++) {
+    const variation = selectVariation(pieces[index].variations ?? {}, overwritten);
+    if (typeof variation !== 'object' || !variation.trim) continue;
+    for (let left = index - 1; left >= 0; left--) {
+      resolved[left].text = resolved[left].text.replace(/[ \t\r\n\f\v]+$/, '');
+      if (resolved[left].text) break;
+    }
+    for (let right = index + 1; right < resolved.length; right++) {
+      resolved[right].text = resolved[right].text.replace(/^[ \t\r\n\f\v]+/, '');
+      if (resolved[right].text) break;
+    }
+  }
+  return resolved;
 }

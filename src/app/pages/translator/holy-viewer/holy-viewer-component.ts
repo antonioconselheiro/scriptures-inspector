@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { composeMixedVariationText } from '../translation-editor/shared/project/translation-variations';
+import { composeMixedVariationText, composeVariationPieces } from '../translation-editor/shared/project/translation-variations';
 import {
   defaultHolyViewerCodexConfig,
   defaultHolyViewerConfig,
@@ -344,12 +344,23 @@ export class HolyViewerComponent {
     if (!line.variationTarget || !piece.variations) {
       return piece.text;
     }
+
     const codex = this.getCodexConfig(line.source);
     const selected = codex.selectedVariations[line.variationTarget] ?? [];
     const modes = codex.variationModes?.[line.variationTarget];
     return composeMixedVariationText(piece.text, piece.variations, selected.map(id => ({
       id, mode: modes?.[id] ?? this.config.variationMode ?? 'overwrite'
     })));
+  }
+
+  linePieces(line: HolyViewerLine): HolyViewerPiece[] {
+    if (!line.variationTarget) return line.pieces;
+    const codex = this.getCodexConfig(line.source);
+    const modes = codex.variationModes?.[line.variationTarget];
+    const selected = (codex.selectedVariations[line.variationTarget] ?? []).map(id => ({
+      id, mode: modes?.[id] ?? this.config.variationMode ?? 'overwrite'
+    }));
+    return composeVariationPieces(line.pieces, selected);
   }
 
   isPunctuation(text: string): boolean {

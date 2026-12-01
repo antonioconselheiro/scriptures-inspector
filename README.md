@@ -444,12 +444,21 @@ si rename-variation "New name" --project . --target hebrew-stuttgartensia \
 ```
 
 Set the value of one span in one variation. A single space is a valid override;
-an empty value removes the override:
+it is displayed literally. An empty value removes the override:
 
 ```sh
 si set-variation-value "Elohim" --project . --target hebrew-stuttgartensia \
   --book GEN --chapter 1 --verse 1 --span 3 --variation UUID
 ```
+
+In the editor, right-click a variation field and choose **Apply as empty** to replace
+the span with nothing, or **Remove whitespaces** to replace it with nothing and remove
+adjacent ASCII whitespace (spaces, tabs, line breaks, carriage returns, form
+feeds and vertical tabs). Clear either special override with its × button.
+They are stored respectively as `{ "empty": true }` and `{ "trim": true }`
+instead of `{ "value": "..." }`. Existing single-space values are now literal
+spaces; choose **Apply as empty** if an empty replacement was intended.
+The CLI's translation reading commands apply these overrides as well.
 
 Remove one override, restoring the base span for that variation:
 
@@ -484,7 +493,7 @@ scriptures-inspector read-translation --project . --target hebrew-stuttgartensia
 
 Display the original and the saved custom translation with selected variations
 applied in order. Supply multiple IDs as one comma-separated `--variations`
-value; for each span, the last selected nonempty override wins:
+value; for each span, the last selected override wins, including Empty or Trim:
 
 ```sh
 scriptures-inspector read-translation --project . --target hebrew-stuttgartensia \
@@ -501,7 +510,8 @@ si read-translation --project . --target hebrew-stuttgartensia \
 
 The default `--variation-mode overwrite` preserves the usual behavior. In
 `merge` mode, each span is displayed as `base (alternative 1; alternative 2)`;
-unassociated text retains its usual color behavior.
+unassociated text retains its usual color behavior. Empty and Trim have no
+text to append in merge mode; select them in overwrite mode to apply them.
 
 To choose a different mode for each variation, append `:overwrite` or `:merge`
 to its ID. For example, from the repository root with the Bible project:
@@ -513,7 +523,7 @@ si read-translation --project ./projects/bible --target hebrew-stuttgartensia \
 ```
 
 For the saved values in that project this displays `Deus (Elohim)` for the
-corresponding span. As in the Holy Viewer, the last nonempty `overwrite` sets
+corresponding span. As in the Holy Viewer, the last configured `overwrite` sets
 the main text and all nonempty `merge` alternatives appear afterward in their
 selected order, regardless of their positions relative to the overwrites. IDs
 without a suffix use `--variation-mode`, or `overwrite` if it is omitted.

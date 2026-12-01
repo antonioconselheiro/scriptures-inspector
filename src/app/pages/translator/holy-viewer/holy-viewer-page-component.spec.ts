@@ -183,7 +183,8 @@ describe('HolyViewerPageComponent', () => {
                         variations: {
                           singular: { '3': { value: 'Deus' } },
                           arrow: { '4': { value: '➜' }, '8': { value: '➜' } },
-                          transliteration: { '3': { value: 'Elohim' } }
+                          transliteration: { '3': { value: 'Elohim' } },
+                          numbers: { '1': { trim: true }, '2': { empty: true } }
                         }
                       }]
                     }]
@@ -267,6 +268,11 @@ describe('HolyViewerPageComponent', () => {
     const verse = fixture.componentInstance.verses[0];
     expect(verse.lines.find(line => line.type === 'original')?.pieces.map(piece => piece.text).join('')).toBe('אב');
     expect(verse.lines.filter(line => line.type === 'customTranslation').length).toBe(2);
+    const originalTranslation = verse.lines.find(line => line.type === 'customTranslation' && line.source === 'original');
+    expect(originalTranslation?.pieces.find(piece => piece.text === 'princípio')?.variations?.['numbers'])
+      .toEqual({ trim: true });
+    expect(originalTranslation?.pieces.find(piece => piece.text === 'criou')?.variations?.['numbers'])
+      .toEqual({ empty: true });
     expect(verse.lines.some(line => line.type === 'transliteration' && line.source === 'related')).toBeTrue();
     expect(verse.lines.some(line => line.type === 'numerology' && line.source === 'related')).toBeTrue();
     expect(verse.lines.find(line => line.type === 'spelling' && line.source === 'original')?.optionId)

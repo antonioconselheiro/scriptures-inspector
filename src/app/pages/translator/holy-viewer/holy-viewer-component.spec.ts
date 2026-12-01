@@ -405,6 +405,40 @@ describe('HolyViewerComponent', () => {
     expect(component.pieceText({ ...line, source: 'greek' }, piece)).toBe('base');
   });
 
+  it('renders trimmed variation text in both display modes without losing associations', () => {
+    const fixture = TestBed.createComponent(HolyViewerComponent);
+    const viewer = fixture.componentInstance;
+    viewer.config = structuredClone(defaultHolyViewerConfig);
+    viewer.config.codices['Source'] = {
+      ...structuredClone(defaultHolyViewerCodexConfig),
+      selectedVariations: { target: ['numbers'] }
+    };
+    viewer.verses = [{
+      id: 'GEN-1', bookName: 'Genesis', chapter: 1, verse: 1,
+      lines: [{
+        type: 'customTranslation', source: 'Source', label: 'Translation', variationTarget: 'target',
+        pieces: [
+          { text: '1', color: '1', wordOfGod: true, associations: ['a'] },
+          { text: ' ', separator: true },
+          { text: 'and', variations: { numbers: { trim: true } } },
+          { text: ' ', separator: true },
+          { text: '62', color: '2', wordOfGod: true, associations: ['b'] }
+        ]
+      }]
+    }];
+    for (const displayMode of ['prismatic', 'wordOfGod'] as const) {
+      viewer.config = { ...viewer.config, displayMode };
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      const text = fixture.nativeElement.querySelector('.variationText') as HTMLElement;
+      expect(text.textContent).toBe('162');
+      const spans = text.querySelectorAll('span');
+      expect(spans.length).toBe(2);
+      expect(displayMode === 'prismatic' ? spans[0].classList.contains('prisma1') : spans[0].classList.contains('godsaid')).toBeTrue();
+      expect(viewer.linePieces(viewer.verses[0].lines[0])[4].associations).toEqual(['b']);
+    }
+  });
+
   it('only opens and emits editable settings when configurability is enabled', () => {
     expect(component.getCodexConfig('Source').showOriginalLexicalTooltip).toBeTrue();
     component.openSettings();

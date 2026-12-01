@@ -131,6 +131,40 @@ test('read-translation combines per-variation modes independently in selection o
   assert.notEqual(run('read-translation', ...target, ...verse, '--variation-mode', 'invalid').status, 0);
 });
 
+test('reads empty, trim and literal-space overrides consistently in both display modes', () => {
+  const file = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation/GEN.json');
+  const book = JSON.parse(fs.readFileSync(file, 'utf8'));
+  book.variations = { numbers: { name: 'Numbers' }, empty: { name: 'Empty' }, literal: { name: 'Literal' } };
+  book.chapters[0].verses[0] = {
+    verse: 1, text: 'cento e sessenta e dois anos',
+    metadata: [5, 1, 8, 1, 4, 4].map(size => ({ size, value: '' })),
+    variations: {
+      numbers: { 0: { value: '1' }, 1: { trim: true }, 2: { value: '6' }, 3: { trim: true }, 4: { value: '2' } },
+      empty: { 1: { empty: true } },
+      literal: { 1: { value: ' ' } }
+    }
+  };
+  book.chapters[0].verses[0].metadata[0].isWordOfGod = true;
+  fs.writeFileSync(file, JSON.stringify(book));
+  for (const mode of ['prismatic', 'wordOfGod']) {
+    assert.equal(translationText(...target, ...verse, '--variations', 'numbers', '--mode', mode), '162 anos');
+    assert.equal(translationText(...target, ...verse, '--variations', 'empty', '--mode', mode), 'cento  sessenta e dois anos');
+    assert.equal(translationText(...target, ...verse, '--variations', 'literal', '--mode', mode), 'cento   sessenta e dois anos');
+    const lines = JSON.parse(success('read-all-translations', ...target, ...verse, '--mode', mode));
+    assert.equal(lines.find(line => line.id === 'numbers').pieces.map(piece => piece.text).join(''), '162 anos');
+    const args = [process.execPath, cli, 'read-translation', '--project', project, ...target, ...verse, '--variations', 'numbers', '--mode', mode];
+    const quote = value => `'${value.replace(/'/g, "'\\''")}'`;
+    const env = { ...process.env };
+    delete env.NO_COLOR;
+    const terminal = spawnSync('script', ['-q', '-e', '-c', args.map(quote).join(' '), '/dev/null'], { encoding: 'utf8', env });
+    assert.equal(terminal.status, 0, terminal.stderr);
+    assert.match(terminal.stdout, /\x1b\[38;2;/);
+    assert.match(terminal.stdout.replace(/\x1b\[[\d;]*m/g, ''), /Custom translation: 162 anos/);
+  }
+  assert.equal(translationText(...target, ...verse, '--variations', 'numbers', '--variation-mode', 'merge'),
+    'cento (1) e sessenta (6) e dois (2) anos');
+});
+
 test('edits translation spans and variation overrides with validated scripture options', () => {
   const file = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation/GEN.json');
   const id = success('add-variations', 'CLI variation', ...target);

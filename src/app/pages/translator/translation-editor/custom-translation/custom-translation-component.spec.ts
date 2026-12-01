@@ -95,6 +95,25 @@ describe('CustomTranslationComponent Word of God selection', () => {
       expect(menu.customActions?.fillSequentially).toBeUndefined();
     }
 
+    it('saves exclusive special overrides, clears them, and preserves literal spaces', () => {
+      const variations = component.customTranslation.chapters[0].verses[0].variations;
+      component.updateVariationValue(variations, 'v', 1, 'old');
+      const event = new MouseEvent('contextmenu', { cancelable: true, clientX: 10, clientY: 20 });
+      component.openVariationMenu(event, 'v', 1);
+      expect(event.defaultPrevented).toBeTrue();
+      component.setVariationSpecial(variations, 'empty');
+      expect(variations['v']['1']).toEqual({ empty: true });
+      component.openVariationMenu(event, 'v', 1);
+      component.setVariationSpecial(variations, 'trim');
+      expect(variations['v']['1']).toEqual({ trim: true });
+      expect(component.variationMenu).toBeNull();
+      component.updateVariationValue(variations, 'v', 1, ' ');
+      expect(variations['v']['1']).toEqual({ value: ' ' });
+      component.updateVariationValue(variations, 'v', 1, '');
+      expect(variations['v']['1']).toBeUndefined();
+      expect(saves.calls.count()).toBe(5);
+    });
+
     it('shifts sizes in either direction without changing links or other metadata', () => {
       const original = structuredClone(metadata);
       openSpans(1);

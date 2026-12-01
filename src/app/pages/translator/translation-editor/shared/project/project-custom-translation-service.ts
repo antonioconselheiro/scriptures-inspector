@@ -607,7 +607,8 @@ export class ProjectCustomTranslationService {
                 if (metadata && metadata.value) {
                   const thermValue = metadata.value.replace(/^\d+\-/, '');
                   if (thermValue === value) {
-                    suggestions.add(variationsRecord[key].value);
+                    const suggestion = variationsRecord[key].value;
+                    if (suggestion !== undefined) suggestions.add(suggestion);
                   }
                 }
   
@@ -634,15 +635,23 @@ export class ProjectCustomTranslationService {
     }
 
     if (value.length) {
-      if (chapterVariations[variationId][translationWordSpanIndexString]) {
-        chapterVariations[variationId][translationWordSpanIndexString].value = value;
-      } else {
-        chapterVariations[variationId][translationWordSpanIndexString] = { value };
-      }
+      chapterVariations[variationId][translationWordSpanIndexString] = { value };
     } else {
       delete chapterVariations[variationId][translationWordSpanIndexString];
     }
 
+    this.systemService.triggerSaveCurrentBookTranslations(current);
+  }
+
+  setVariationSpecial(
+    current: CurrentChapter,
+    translationWordSpanIndex: number,
+    chapterVariations: BookVerseTranslationTargetVariations,
+    variationId: string,
+    mode: 'empty' | 'trim'
+  ): void {
+    const variations = chapterVariations[variationId] ??= {};
+    variations[String(translationWordSpanIndex)] = mode === 'empty' ? { empty: true } : { trim: true };
     this.systemService.triggerSaveCurrentBookTranslations(current);
   }
 

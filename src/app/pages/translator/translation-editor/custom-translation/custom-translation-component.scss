@@ -23,3 +23,17 @@
 .wordSpan {
   max-width: 2rem;
 }
+
+.variationSpecial {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding-left: .4rem;
+  border: 1px solid #aaa;
+  border-radius: .2rem;
+  background: #eee;
+}
+
+.variationPreview {
+  white-space: pre-wrap;
+}

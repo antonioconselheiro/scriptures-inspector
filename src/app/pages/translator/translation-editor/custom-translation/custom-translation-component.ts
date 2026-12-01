@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookIndexes } from '@domain/book-indexes-model';
 import { BookMetadataAttributes } from '@domain/book-metadata-attributes-model';
@@ -32,6 +32,7 @@ import { CheckboxRangeSelectionDirective } from '../shared/checkbox-range-select
 import { InterlinearToolsContextMenu } from '../../interlinear-tools-context-menu/interlinear-tools-context-menu';
 import { applyAssociationOperation, AssociationOperation } from '../shared/association-operations';
 import { SegmentationChanges } from '../shared/segmentation-changes';
+import { composeVariationPieces } from '../shared/project/translation-variations';
 
 @Component({
   selector: 'app-custom-translation-component',
@@ -96,6 +97,13 @@ export class CustomTranslationComponent extends AbstractInspectorDiretive {
   minified = false;
 
   pipeUpdaterController = 0;
+  variationMenu: { x: number; y: number; id: string; index: number } | null = null;
+
+  @HostListener('document:click')
+  @HostListener('document:keydown.escape')
+  closeVariationMenu(): void {
+    this.variationMenu = null;
+  }
 
   private readonly relatedWordMatrixCache: Array<{
     language: Language;
@@ -443,6 +451,31 @@ export class CustomTranslationComponent extends AbstractInspectorDiretive {
       variationId,
       value
     );
+  }
+
+  openVariationMenu(event: MouseEvent, id: string, index: number): void {
+    event.preventDefault();
+    this.variationMenu = { x: event.clientX, y: event.clientY, id, index };
+  }
+
+  setVariationSpecial(chapterVariations: BookVerseTranslationTargetVariations, mode: 'empty' | 'trim'): void {
+    if (!this.variationMenu) return;
+    this.customTranslationService.setVariationSpecial(
+      this.current, this.variationMenu.index, chapterVariations, this.variationMenu.id, mode
+    );
+    this.closeVariationMenu();
+  }
+
+  variationPreview(
+    words: TranslationWordSegment[],
+    chapterVariations: BookVerseTranslationTargetVariations,
+    id: string
+  ): Array<{ text: string; index: number; separator: boolean }> {
+    const pieces = words.flatMap((word, index) => [
+      { text: word.segment, index, separator: false, variations: { [id]: this.getVariation(chapterVariations, id, index) } },
+      ...(word.hasTrailingSpace ? [{ text: ' ', index, separator: true, variations: {} }] : [])
+    ]);
+    return composeVariationPieces(pieces, [{ id, mode: 'overwrite' }]);
   }
 
   onChangeCustomTranslationInterlinearMetadata(

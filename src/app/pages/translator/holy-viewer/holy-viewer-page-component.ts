@@ -530,11 +530,11 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
       const linkedIndex = getSerializedSegmentIndex(metadata?.value ?? '');
       const sourceWord = matrix.find(word => word.segments.some(segment => segment.index === linkedIndex));
       const sourceSegment = sourceWord?.segments.find(segment => segment.index === linkedIndex);
-      const variations: Record<string, string> = {};
+      const variations: NonNullable<HolyViewerPiece['variations']> = {};
       for (const [variationId, changes] of Object.entries(customVerse.variations ?? {})) {
-        const value = changes[String(index)]?.value;
-        if (value) {
-          variations[variationId] = value;
+        const variation = changes[String(index)];
+        if (variation) {
+          variations[variationId] = variation;
         }
       }
       return {

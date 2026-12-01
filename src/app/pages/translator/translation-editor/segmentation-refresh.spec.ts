@@ -105,6 +105,35 @@ describe('segmentation refresh in the translation editor', () => {
     ));
   }
 
+  it('switches variation fields between text, Empty and Trim through the context menu', async () => {
+    host.translation.variations['v'] = { name: 'Test' };
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    const editor = root.querySelector('app-custom-translation-component')!;
+    const field = () => editor.querySelector<HTMLInputElement>('input[aria-label="Translation variation Test, segment 1"]');
+    const cell = () => editor.querySelector<HTMLElement>('.variationSpecial');
+    expect(field()?.placeholder).toBe('empty');
+    for (const [label, mode] of [['Apply as empty', 'Empty'], ['Remove whitespaces', 'Trim']]) {
+      field()!.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+      const option = Array.from(editor.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'))
+        .find(button => button.textContent?.trim() === label);
+      expect(option).toBeDefined();
+      expect(option!.closest('.contextMenu > ul > li.contextMenuButton')).not.toBeNull();
+      expect(getComputedStyle(option!).padding).toBe('6px 16px');
+      option!.click();
+      fixture.detectChanges();
+      expect(cell()?.textContent).toContain(mode);
+      expect(field()).toBeNull();
+      expect(host.translation.chapters[0].verses[0].variations['v']['0'])
+        .toEqual(mode === 'Empty' ? { empty: true } : { trim: true });
+      cell()!.querySelector('button')!.click();
+      fixture.detectChanges();
+      expect(field()?.placeholder).toBe('empty');
+      expect(host.translation.chapters[0].verses[0].variations['v']['0']).toBeUndefined();
+    }
+  });
+
   async function chooseRule(field: HTMLInputElement, label: string): Promise<void> {
     field.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
     await fixture.whenStable();
