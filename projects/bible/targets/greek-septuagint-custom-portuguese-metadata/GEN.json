@@ -479,7 +479,8 @@
   "patterns": {
     "prefix": [],
     "suffix": [],
-    "lexeme": []
+    "lexeme": [],
+    "distinct": {}
   },
   "lexical": {
     "ἐν": {

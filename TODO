@@ -20,7 +20,7 @@ TODO
 [ ] - Quando o padrão é mudado na edição de metadados lexicos, as relações interlineares e de tradução personalizada são perdidas
 [X] - Não se deve salvar target de arquivos de metadado, interlinear e tradução que não tenham source
 [ ] - Validar importação de configurações de variações entre livros e garantir CLI tenha comando para importar variação de um livro para outro
-[ ] - Pode-se incluir mecanica que narra palavra por palavra, já vi algo assim do geez;
+[ ] - (não mvp) Pode-se incluir mecanica que narra palavra por palavra, já vi algo assim do geez;
 [X] - Um sufixo limitado pelo contexto não pode ser aplicado depois de já se ter aplicado um em uma mesma palavra, precisa-se ser continuamente incremental;
 [X] - incluir confirm para deleção de lexicos nas configurações, as vezes um clique no x pega dois x e deleta dois sem nem saber qual foi;
 [X] - Incluir menu de contexto que me permita mover os sizes assim como movo as associações interlineares;
@@ -29,7 +29,7 @@ TODO
 [ ] - Há situações onde um segmento está como sufixo por ter sido quebrado sequentes vezes como prefixo, mas nestes casos este sufixo não está manifestando o valor para "somente no contexto de sufixo", ele fica no modo de "todos os contextos" e não assume o valor que deveria, o exemplo do defeito está em Gênesis 1.28, com o termo לָהֶ֜ם, que pode ser segmentado em três letras: "para", como prefixo, artigo definido, como "o" ou "a", ainda como prefixo e então "ele" ou "dele" como terceira pessoal do singular, que está manifesto como "em todos contexto" mas só assume o valor de "ele" no contexto de sufixo, que se aplicaria nesta situação e deve se manifestar assim;  
 [ ] - Validar se a estrutura de versículos e capítulos estão coerentes no hebraico, grego da septuaginta e geez, para verificar se há numeração de versículos duplicada, como ocorre no cantares de salomão capítulo 8 com dois versículos 14
 [ ] - Precisa haver uma forma de indicar que um texto não se relaciona de nenhuma maneira no interlinear com uma fonte: o texto massorético e a septuaginta/geez contém situações onde não há relação interlinear de tradução, como 2 Crônicas 35 e 36, onde há reformulações e inserções do livro de Reis
-[ ] - Não está sendo possível separar o sufixo de מִמֶּ֔נּוּ os caracteres נּוּ estão sempre sendo cortados em dois mesmo que configurados como sufixo agrupado, revisar regra se um sufixo maior deve ter prioridade sobre os menores; não está sendo possível separar o lexema de ወሀበ em ወወሀበቶ em Gênesis, 3:6
+[ ] - não está sendo possível separar o lexema de ወሀበ em ወወሀበቶ em Gênesis, 3:6
 [ ] - Depois de definir um campo como sufixo, ele não está atualizando imediantamente seu aspecto, somente após sair do campo, pode ter sido causado pela correção com redução de ciclos de execução
 [ ] - Os repositórios devem ser servidos e consumidos como githubpages para evitar problemas de proxy
 [ ] - Tornar este projeto instalável via debian repository usando githubpages
