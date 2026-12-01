@@ -7,6 +7,7 @@ import { PatternsSerialized } from '@domain/patterns-serialized-model';
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
 import { Subject } from 'rxjs';
 import { PatternsService } from '../patterns-service';
+import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 
 type PatternSortField = 'insertion' | 'type' | 'pattern';
 type PatternType = 'prefix' | 'suffix' | 'lexeme';
@@ -106,10 +107,11 @@ export class PatternsDialog extends ModalableDirective<{ language: string, patte
   }
 
   sortPatterns(): void {
+    normalizeDistinctPatterns(this.patterns);
     const patterns: typeof this.sortedPatterns = (['prefix', 'suffix', 'lexeme'] as const).flatMap(type =>
       this.patterns[type].map((pattern, index) => ({ type, pattern, index }))
     );
-    for (const [segment, pattern] of Object.entries(this.patterns.distinct ?? {})) {
+    for (const [segment, pattern] of Object.entries(this.patterns.distinct?.segment ?? {})) {
       for (const distinctType of ['prefix', 'suffix'] as const) {
         const value = pattern[distinctType];
         if (value) {
@@ -120,13 +122,13 @@ export class PatternsDialog extends ModalableDirective<{ language: string, patte
             onlyInContext: segment
           });
         }
-        for (const [word, pattern] of Object.entries(this.patterns.wordDistinct ?? {})) {
-          for (const type of ['prefix', 'suffix'] as const) {
-            const value = pattern[type];
-            if (value) {
-              patterns.push({ type, pattern: value, index: patterns.length, onlyInContext: word, contextScope: 'word' });
-            }
-          }
+      }
+    }
+    for (const [word, pattern] of Object.entries(this.patterns.distinct?.word ?? {})) {
+      for (const type of ['prefix', 'suffix'] as const) {
+        const value = pattern[type];
+        if (value) {
+          patterns.push({ type, pattern: value, index: patterns.length, onlyInContext: word, contextScope: 'word' });
         }
       }
     }

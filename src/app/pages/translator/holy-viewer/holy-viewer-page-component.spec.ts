@@ -109,7 +109,7 @@ describe('HolyViewerPageComponent', () => {
                       chapter: 1,
                       verses: [{ verse: 1, metadata: { '0-אב': { segment: 'אב', isWordOfGod: true } } }]
                     }],
-                    patterns: { distinct: { 'גד': { prefix: 'ג' } }, prefix: [], suffix: [], lexeme: [] },
+                    patterns: { distinct: { segment: { 'גד': { prefix: 'ג' } } }, prefix: [], suffix: [], lexeme: [] },
                     lexical: { 'אב': { value: 'Pai' } }
                   },
                   'related-metadata': {

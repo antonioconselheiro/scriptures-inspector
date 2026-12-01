@@ -12,6 +12,7 @@ import { TargetMetadataDetail } from '@domain/target-metadata-detail-model';
 import { targetsLoaderFn } from '@shared/project/targets-loader-fn';
 import { Subject } from 'rxjs';
 import { SegmentationChanges } from '../translation-editor/shared/segmentation-changes';
+import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 
 @Component({
   selector: 'app-import-from-book-dialog',
@@ -227,10 +228,12 @@ export class ImportFromBookDialog extends ModalableDirective<{
     toBook.patterns.lexeme = [ ...new Set([ ...toBook.patterns.lexeme, ...importFromBook.patterns.lexeme ]) ];
     toBook.patterns.prefix = [ ...new Set([ ...toBook.patterns.prefix, ...importFromBook.patterns.prefix ]) ];
     toBook.patterns.suffix = [ ...new Set([ ...toBook.patterns.suffix, ...importFromBook.patterns.suffix ]) ];
-    for (const scope of ['distinct', 'wordDistinct'] as const) {
-      const imported = importFromBook.patterns[scope];
+    normalizeDistinctPatterns(toBook.patterns);
+    normalizeDistinctPatterns(importFromBook.patterns);
+    for (const scope of ['segment', 'word'] as const) {
+      const imported = importFromBook.patterns.distinct?.[scope];
       if (!imported) continue;
-      const destination = toBook.patterns[scope] ??= {};
+      const destination = (toBook.patterns.distinct ??= {})[scope] ??= {};
       for (const [segment, pattern] of Object.entries(imported)) {
         const current = destination[segment];
         destination[segment] = override || !current ? { ...pattern } : { ...pattern, ...current };

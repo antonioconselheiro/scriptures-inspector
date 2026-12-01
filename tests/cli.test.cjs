@@ -631,7 +631,7 @@ test('distinct patterns segment only their configured Hebrew word in CLI output'
 
   success('set-distinct-pattern', 'אֵחָבֵֽא', 'prefix', 'א', ...target);
   const patterns = JSON.parse(success('list-patterns', ...target));
-  assert.deepEqual(patterns.distinct, { 'אֵחָבֵֽא': { prefix: 'א' } });
+  assert.deepEqual(patterns.distinct, { segment: { 'אֵחָבֵֽא': { prefix: 'א' } } });
 
   const segments = JSON.parse(success('read-lexical', ...target, '--chapter', '3', '--verse', '10'));
   assert.ok(segments.some(segment => segment.word === 'אֵ' && segment.morpheme === 'prefix'));
@@ -641,13 +641,35 @@ test('distinct patterns segment only their configured Hebrew word in CLI output'
   assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {});
 
   success('set-distinct-pattern', 'וָאֵחָבֵֽא׃', 'prefix', 'וָאֵ', '--scope', 'word', ...target);
-  assert.deepEqual(JSON.parse(success('list-patterns', ...target)).wordDistinct, {
-    'וָאֵחָבֵֽא׃': { prefix: 'וא' }
+  assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {
+    word: { 'וָאֵחָבֵֽא׃': { prefix: 'וא' } }
   });
   const wordSegments = JSON.parse(success('read-lexical', ...target, '--chapter', '3', '--verse', '10'));
   assert.ok(wordSegments.some(segment => segment.word === 'וָאֵ' && segment.morpheme === 'prefix'));
   success('remove-distinct-pattern', 'ואחבא׃', 'prefix', '--scope', 'word', ...target);
-  assert.deepEqual(JSON.parse(success('list-patterns', ...target)).wordDistinct, {});
+  assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {});
+});
+
+test('migrates legacy segment and word patterns when metadata is saved', () => {
+  const file = path.join(project, 'targets/hebrew-stuttgartensia-portuguese-metadata/GEN.json');
+  const metadata = JSON.parse(fs.readFileSync(file, 'utf8'));
+  metadata.patterns.distinct = { 'אֵחָבֵֽא': { prefix: 'א' } };
+  metadata.patterns.wordDistinct = { 'לָהֶ֜ם': { suffix: 'ם' } };
+  metadata.patterns.prefix = metadata.patterns.prefix.filter(pattern => pattern !== 'א');
+  fs.writeFileSync(file, JSON.stringify(metadata));
+
+  const listed = JSON.parse(success('list-patterns', ...target));
+  assert.deepEqual(listed.distinct, {
+    segment: { 'אֵחָבֵֽא': { prefix: 'א' } },
+    word: { 'לָהֶ֜ם': { suffix: 'ם' } }
+  });
+  assert.equal(listed.wordDistinct, undefined);
+  const segments = JSON.parse(success('read-lexical', ...target, '--chapter', '3', '--verse', '10'));
+  assert.ok(segments.some(segment => segment.word === 'אֵ' && segment.morpheme === 'prefix'));
+  success('set-pattern', 'בדיקה', 'prefix', ...target);
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8')).patterns;
+  assert.deepEqual(saved.distinct, listed.distinct);
+  assert.equal(saved.wordDistinct, undefined);
 });
 
 test('clean-unused-lexical applies the shared editor rule to the entire book', () => {

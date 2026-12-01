@@ -164,7 +164,7 @@ describe('segmentation refresh in the translation editor', () => {
     selection?.removeAllRanges();
     await fixture.whenStable();
 
-    expect(host.metadata.patterns.wordDistinct).toEqual({ 'ለይኩን': { suffix: 'ኩን' } });
+    expect(host.metadata.patterns.distinct).toEqual({ word: { 'ለይኩን': { suffix: 'ኩን' } } });
     expect(geezFields().map(field => [field.className, field.value]))
       .toEqual([['suffix', 'suffix value'], ['suffix', 'suffix value']]);
     const system = TestBed.inject(SystemService);

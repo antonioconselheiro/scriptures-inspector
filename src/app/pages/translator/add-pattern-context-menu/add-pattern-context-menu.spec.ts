@@ -38,7 +38,7 @@ describe('AddPatternContextMenu', () => {
     menu.onAddDistinctPattern('suffix');
 
     expect(patterns.patterns.distinct).toEqual({
-      'אבגד': { suffix: 'גד' }
+      segment: { 'אבגד': { suffix: 'גד' } }
     });
     expect(systemService.triggerSaveCurrentBookMetadata).toHaveBeenCalledOnceWith(current);
     expect(systemService.triggerSaveCurrentBookInterlinear).toHaveBeenCalledOnceWith(current);
@@ -66,8 +66,7 @@ describe('AddPatternContextMenu', () => {
     expect(menu.canDefineDistinct('suffix')).toBeFalse();
     expect(menu.canDefineDistinct('suffix', 'word')).toBeTrue();
     menu.onAddDistinctPattern('suffix', 'word');
-    expect(patterns.patterns.wordDistinct).toEqual({ 'לָהֶ֜ם': { suffix: 'ם' } });
-    expect(patterns.patterns.distinct).toEqual({});
+    expect(patterns.patterns.distinct).toEqual({ word: { 'לָהֶ֜ם': { suffix: 'ם' } } });
     expect(system.triggerSaveCurrentBookMetadata).toHaveBeenCalledOnceWith(menu.current);
     expect(system.triggerSaveCurrentBookInterlinear).toHaveBeenCalledOnceWith(menu.current);
     expect(() => service.addDistinctPattern(patterns.patterns, 'prefix',

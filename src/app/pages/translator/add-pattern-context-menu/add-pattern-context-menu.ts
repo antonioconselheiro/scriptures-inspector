@@ -65,7 +65,7 @@ export class AddPatternContextMenu {
     const normalize = getProjectLanguageFn(this.project, this.sourceLanguage).normalizeFn ?? ((value: string) => value);
     const segment = normalize(scope === 'word' ? this.selectedFullWord : this.selectedSegment);
     const word = normalize(this.selectedWord);
-    const entries = scope === 'word' ? this.bookTarget.patterns.wordDistinct : this.bookTarget.patterns.distinct;
+    const entries = this.bookTarget.patterns.distinct?.[scope];
     const existing = Object.entries(entries ?? {}).find(([key]) => normalize(key) === segment)?.[1];
     const other = normalize(existing?.[type === 'prefix' ? 'suffix' : 'prefix'] ?? '');
     return !!word

@@ -540,19 +540,22 @@ variation IDs and missing translation verses are errors.
 
 ### Patterns and lexicals
 
-Global pattern types are `prefix`, `suffix` and `lexeme`; `distinct` patterns
+Global pattern types are `prefix`, `suffix` and `lexeme`; `distinct.segment` patterns
 associate an exact normalized segment with a segment-specific `prefix` and/or
 `suffix`. Distinct rules are applied to an otherwise unresolved root segment
 after global patterns, so they do not classify the same morpheme in other
 words. Lexical types are `root`, `prefix` and `suffix`. Matching uses the
 project's language normalization.
 
-Whole-word contextual patterns (`wordDistinct`) match the exact normalized
+Whole-word contextual patterns (`distinct.word`) match the exact normalized
 word and classify the selected edge as a prefix or suffix even when global or
 segment-specific rules have already split the word. Other words are unaffected.
 In the translator, select text at the beginning or end of a word and choose
 the **for whole word** action; the existing actions remain segment-specific.
 Both scopes can be viewed and deleted in the patterns dialog.
+Legacy `distinct` segment entries and `wordDistinct` entries are migrated in
+memory when metadata is loaded and are saved in the grouped format on the next
+metadata save.
 
 List the book's global and distinct patterns:
 

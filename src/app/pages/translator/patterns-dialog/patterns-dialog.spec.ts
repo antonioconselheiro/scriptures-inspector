@@ -26,7 +26,7 @@ describe('PatternsDialog', () => {
     const confirmation = spyOn(window, 'confirm').and.returnValue(false);
     const dialog = new PatternsDialog(new FormBuilder(), new PatternsService(new SegmentationChanges()));
     dialog.patterns = {
-      distinct: { careful: { suffix: 'ful' } },
+      distinct: { segment: { careful: { suffix: 'ful' } } },
       prefix: [],
       suffix: [],
       lexeme: []
@@ -48,7 +48,7 @@ describe('PatternsDialog', () => {
     expect(dialog.sortedPatterns[0].type).toBe('suffix');
     dialog.deletePattern(dialog.sortedPatterns[0]);
     expect(confirmation).toHaveBeenCalledWith('Delete the suffix pattern "ful" in the context "careful"?');
-    expect(dialog.patterns.distinct).toEqual({ careful: { suffix: 'ful' } });
+    expect(dialog.patterns.distinct).toEqual({ segment: { careful: { suffix: 'ful' } } });
     expect(dialog.sortedPatterns.length).toBe(1);
     confirmation.and.returnValue(true);
     dialog.deletePattern(dialog.sortedPatterns[0]);
@@ -72,16 +72,24 @@ describe('PatternsDialog', () => {
     spyOn(window, 'confirm').and.returnValue(true);
     const dialog = new PatternsDialog(new FormBuilder(), new PatternsService(new SegmentationChanges()));
     dialog.patterns = {
-      distinct: { careful: { suffix: 'ful' } },
-      wordDistinct: { careful: { suffix: 'ful' } },
+      distinct: { segment: { careful: { suffix: 'ful' } }, word: { careful: { suffix: 'ful' } } },
       prefix: [], suffix: [], lexeme: []
     };
     dialog.ngOnChanges();
+    expect(dialog.sortedPatterns.length).toBe(2);
     const wordRule = dialog.sortedPatterns.find(item => item.contextScope === 'word');
     expect(wordRule).toBeDefined();
     if (!wordRule) return;
     dialog.deletePattern(wordRule);
-    expect(dialog.patterns.wordDistinct).toEqual({});
-    expect(dialog.patterns.distinct).toEqual({ careful: { suffix: 'ful' } });
+    expect(dialog.patterns.distinct?.word).toBeUndefined();
+    expect(dialog.patterns.distinct?.segment).toEqual({ careful: { suffix: 'ful' } });
+  });
+
+  it('lists word rules once even when there are no segment rules', () => {
+    const dialog = new PatternsDialog(new FormBuilder(), new PatternsService(new SegmentationChanges()));
+    dialog.patterns = { distinct: { word: { careful: { suffix: 'ful' } } }, prefix: [], suffix: [], lexeme: [] };
+    dialog.ngOnChanges();
+    expect(dialog.sortedPatterns.length).toBe(1);
+    expect(dialog.sortedPatterns[0].contextScope).toBe('word');
   });
 });

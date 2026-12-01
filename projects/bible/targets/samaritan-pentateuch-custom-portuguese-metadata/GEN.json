@@ -619,50 +619,52 @@
       "THW"
     ],
     "distinct": {
-      "M>WRWT": {
-        "suffix": "T"
-      },
-      "MW<DJM": {
-        "suffix": "JM"
-      },
-      "CNJM": {
-        "suffix": "JM"
-      },
-      "GDLJM": {
-        "suffix": "JM"
-      },
-      "KWKBJM": {
-        "suffix": "JM"
-      },
-      ">TM": {
-        "suffix": "M"
-      },
-      "XJH": {
-        "suffix": "H"
-      },
-      "TNJNJM": {
-        "suffix": "JM"
-      },
-      "RMFT": {
-        "suffix": "T"
-      },
-      "RBH": {
-        "suffix": "H"
-      },
-      "MJNH": {
-        "suffix": "H"
-      },
-      "N<FH": {
-        "prefix": "N"
-      },
-      "KDMWTN": {
-        "prefix": "K"
-      },
-      "DGT": {
-        "suffix": "T"
-      },
-      "KBCWH": {
-        "suffix": "H"
+      "segment": {
+        "M>WRWT": {
+          "suffix": "T"
+        },
+        "MW<DJM": {
+          "suffix": "JM"
+        },
+        "CNJM": {
+          "suffix": "JM"
+        },
+        "GDLJM": {
+          "suffix": "JM"
+        },
+        "KWKBJM": {
+          "suffix": "JM"
+        },
+        ">TM": {
+          "suffix": "M"
+        },
+        "XJH": {
+          "suffix": "H"
+        },
+        "TNJNJM": {
+          "suffix": "JM"
+        },
+        "RMFT": {
+          "suffix": "T"
+        },
+        "RBH": {
+          "suffix": "H"
+        },
+        "MJNH": {
+          "suffix": "H"
+        },
+        "N<FH": {
+          "prefix": "N"
+        },
+        "KDMWTN": {
+          "prefix": "K"
+        },
+        "DGT": {
+          "suffix": "T"
+        },
+        "KBCWH": {
+          "suffix": "H"
+        }
       }
     }
   },

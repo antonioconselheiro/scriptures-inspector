@@ -76,7 +76,7 @@ export class ProjectDataService {
     const lexemePatterns =
       preparePatterns(patterns.lexeme);
 
-    const distinctPatterns = patterns.distinct ?? new Map();
+    const distinctPatterns = patterns.distinct.segment;
 
     /**
      * Normaliza a palavra preservando a correspondência
@@ -886,7 +886,7 @@ export class ProjectDataService {
       }
 
       const segments = applyDistinctPatterns(word, bestSegments ?? segmentWithoutLexeme(word));
-      const distinct = patterns.wordDistinct?.get(word.normalized);
+      const distinct = patterns.distinct.word.get(word.normalized);
       if (!distinct) {
         return segments;
       }

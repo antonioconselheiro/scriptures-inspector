@@ -17,6 +17,7 @@ import { SourceBook } from '@domain/source-book-model';
 import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
 import { getSourcePathFn } from '@shared/project/get-source-path-fn';
 import { getBookTargetAssociationsFn, getBookTargetsFn } from '@shared/project/get-book-targets-fn';
+import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 import { SystemService } from '@shared/system/system-service';
 import { PatternsService } from '../src/app/pages/translator/patterns-service';
 import { cleanUnusedLexical } from '../src/app/pages/translator/translation-editor/shared/project/clean-unused-lexical';
@@ -685,15 +686,15 @@ async function main(): Promise<void> {
     return;
   }
   const metadata = await loadTarget<BookMetadataTarget>(file, () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} }));
-  metadata.patterns.distinct ??= {};
+  normalizeDistinctPatterns(metadata.patterns);
   if (command === 'list-patterns') {
     expectPositionals(positional, 0);
-    const distinct = Object.entries(metadata.patterns.distinct).flatMap(([segment, pattern]) =>
+    const distinct = Object.entries(metadata.patterns.distinct?.segment ?? {}).flatMap(([segment, pattern]) =>
       (['prefix', 'suffix'] as const).flatMap(type =>
         pattern[type] ? [['distinct', `${segment} (${type}: ${pattern[type]})`]] : []
       )
     );
-    const wordDistinct = Object.entries(metadata.patterns.wordDistinct ?? {}).flatMap(([word, pattern]) =>
+    const wordPatterns = Object.entries(metadata.patterns.distinct?.word ?? {}).flatMap(([word, pattern]) =>
       (['prefix', 'suffix'] as const).flatMap(type =>
         pattern[type] ? [['word-distinct', `${word} (${type}: ${pattern[type]})`]] : []
       )
@@ -701,7 +702,7 @@ async function main(): Promise<void> {
     outputList(metadata.patterns, ['TYPE', 'PATTERN'], [
       ...(['prefix', 'suffix', 'lexeme'] as const).flatMap(type => metadata.patterns[type].map(pattern => [type, pattern])),
       ...distinct,
-      ...wordDistinct
+      ...wordPatterns
     ]);
     return;
   }
@@ -803,7 +804,7 @@ async function main(): Promise<void> {
     if (command === 'set-distinct-pattern') {
       patternService.addDistinctPattern(metadata.patterns, type, language, segment, positional[2], scope);
     } else {
-      const entries = scope === 'word' ? metadata.patterns.wordDistinct : metadata.patterns.distinct;
+      const entries = metadata.patterns.distinct?.[scope];
       const key = Object.keys(entries ?? {}).find(item => normalize(item) === normalize(segment));
       if (!key || !entries?.[key]?.[type]) {
         throw new Error(`Distinct pattern not found: ${segment} (${type})`);

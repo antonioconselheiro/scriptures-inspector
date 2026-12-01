@@ -384,7 +384,7 @@ describe('ProjectDataService', () => {
     const result = dataService.splitIntoMatrix(
       hebrewLanguage,
       metadataService.parsePattern({
-        distinct: { 'אֵחָבֵֽא': { prefix: 'א' } },
+        distinct: { segment: { 'אֵחָבֵֽא': { prefix: 'א' } } },
         prefix: ['ו'],
         suffix: ['׃'],
         lexeme: []
@@ -406,7 +406,7 @@ describe('ProjectDataService', () => {
     const result = dataService.splitIntoMatrix(
       englishLanguage,
       metadataService.parsePattern({
-        distinct: { careful: { suffix: 'ful' } },
+        distinct: { segment: { careful: { suffix: 'ful' } } },
         prefix: [],
         suffix: [],
         lexeme: []
@@ -430,7 +430,7 @@ describe('ProjectDataService', () => {
 
   it('classifies a whole-word suffix after multiple prefixes without affecting other words', () => {
     const patterns = metadataService.parsePattern({
-      wordDistinct: { 'לָהֶ֜ם': { suffix: 'ם' } },
+      distinct: { word: { 'לָהֶ֜ם': { suffix: 'ם' } } },
       prefix: ['ל', 'ה'],
       suffix: [],
       lexeme: []
@@ -453,10 +453,34 @@ describe('ProjectDataService', () => {
       .toEqual({ config: 'suffix', value: 'them' });
   });
 
+  it('applies legacy word and segment rules after migrating both scopes', () => {
+    const serialized: PatternsSerialized = JSON.parse(JSON.stringify({
+      distinct: { careful: { suffix: 'ful' } },
+      wordDistinct: { abc: { suffix: 'c' } },
+      prefix: ['a'], suffix: [], lexeme: []
+    }));
+    const parsed = metadataService.parsePattern(serialized, englishLanguage);
+    expect(dataService.splitIntoMatrix(englishLanguage, parsed, 'careful abc')).toEqual([
+      { segments: [
+        { word: 'care', index: 0, morpheme: 'root' },
+        { word: 'ful', index: 1, morpheme: 'suffix' }
+      ], separator: ' ' },
+      { segments: [
+        { word: 'a', index: 2, morpheme: 'prefix' },
+        { word: 'b', index: 3, morpheme: 'root' },
+        { word: 'c', index: 4, morpheme: 'suffix' }
+      ] }
+    ]);
+    expect(serialized.distinct).toEqual({
+      segment: { careful: { suffix: 'ful' } },
+      word: { abc: { suffix: 'c' } }
+    });
+  });
+
   it('applies whole-word edges over existing lexeme and segment splits', () => {
     const patterns = metadataService.parsePattern({
-      wordDistinct: { abcdef: { prefix: 'ab', suffix: 'ef' } },
-      distinct: { abcdef: { prefix: 'a', suffix: 'f' } },
+      distinct: { word: { abcdef: { prefix: 'ab', suffix: 'ef' } },
+        segment: { abcdef: { prefix: 'a', suffix: 'f' } } },
       prefix: [], suffix: [], lexeme: ['abcdef']
     }, englishLanguage);
     expect(dataService.splitIntoMatrix(englishLanguage, patterns, 'abcdef')).toEqual([{
@@ -470,7 +494,7 @@ describe('ProjectDataService', () => {
 
   it('rejects overlapping or invalid whole-word patterns', () => {
     const patterns = metadataService.parsePattern({
-      wordDistinct: { abcd: { prefix: 'abc', suffix: 'cd' } },
+      distinct: { word: { abcd: { prefix: 'abc', suffix: 'cd' } } },
       prefix: [], suffix: [], lexeme: []
     }, englishLanguage);
     expect(() => dataService.splitIntoMatrix(englishLanguage, patterns, 'abcd'))

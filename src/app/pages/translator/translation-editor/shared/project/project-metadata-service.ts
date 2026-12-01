@@ -7,7 +7,8 @@ import { CurrentChapter } from '@domain/current-chapter-model';
 import { Language } from '@domain/language-model';
 import { MorphemeType } from '@domain/morpheme-type';
 import { ParsedPatterns } from '@domain/parsed-patterns-model';
-import { PatternsSerialized } from '@domain/patterns-serialized-model';
+import { DistinctPatternEntries, PatternsSerialized } from '@domain/patterns-serialized-model';
+import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 import { ScriptureVerseMetadataWord } from '@domain/scripture-verse-metadata-word-model';
 import { SourceVerse } from '@domain/source-verse-model';
 import { Word } from '@domain/word-model';
@@ -257,7 +258,8 @@ export class ProjectMetadataService {
     language: Language
   ): ParsedPatterns {
     const normalize = language.normalizeFn ?? ((text: string) => text);
-    const parseDistinct = (entries: NonNullable<PatternsSerialized['distinct']>) => new Map(
+    normalizeDistinctPatterns(serialized);
+    const parseDistinct = (entries: DistinctPatternEntries) => new Map(
       Object.entries(entries).map(([segment, pattern]) => [
         normalize(segment),
         {
@@ -266,8 +268,10 @@ export class ProjectMetadataService {
         }
       ])
     );
-    const distinct = parseDistinct(serialized.distinct ?? {});
-    const wordDistinct = parseDistinct(serialized.wordDistinct ?? {});
+    const distinct = {
+      segment: parseDistinct(serialized.distinct?.segment ?? {}),
+      word: parseDistinct(serialized.distinct?.word ?? {})
+    };
     const prefix = new Map<string, RegExp>(
       serialized.prefix.map(pattern => [
         pattern,
@@ -300,7 +304,6 @@ export class ProjectMetadataService {
 
     return {
       distinct,
-      wordDistinct,
       prefix,
       suffix,
       lexeme

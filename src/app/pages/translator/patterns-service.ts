@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Language } from '@domain/language-model';
 import { PatternsSerialized } from '@domain/patterns-serialized-model';
 import { SegmentationChanges } from './translation-editor/shared/segmentation-changes';
+import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,7 @@ export class PatternsService {
 
   addPattern(patterns: PatternsSerialized, type: 'prefix' | 'suffix' | 'lexeme', language: Language, word: string): void {
     const normalized = language.normalizeFn ? language.normalizeFn(word) : word;
-    patterns.distinct ??= {};
+    normalizeDistinctPatterns(patterns);
     if (!patterns[type].includes(normalized)) {
       patterns[type].push(normalized);
       this.segmentationChanges.patternsChanged();
@@ -41,9 +42,8 @@ export class PatternsService {
       throw new Error(`Cannot define ${word} as a distinct ${type} for ${segment}`);
     }
 
-    const entries = scope === 'word'
-      ? (patterns.wordDistinct ??= {})
-      : (patterns.distinct ??= {});
+    normalizeDistinctPatterns(patterns);
+    const entries = (patterns.distinct ??= {})[scope] ??= {};
     const existingKey = Object.keys(entries)
       .find(key => normalize(key) === normalizedSegment);
     const key = existingKey ?? segment;
@@ -63,7 +63,8 @@ export class PatternsService {
     type: 'prefix' | 'suffix',
     scope: 'segment' | 'word' = 'segment'
   ): void {
-    const distinct = scope === 'word' ? patterns.wordDistinct : patterns.distinct;
+    normalizeDistinctPatterns(patterns);
+    const distinct = patterns.distinct?.[scope];
     const pattern = distinct?.[segment];
     if (!pattern) {
       return;
