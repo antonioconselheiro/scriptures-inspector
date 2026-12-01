@@ -8,6 +8,8 @@ TODO
 [ ] - (holy viewer) Precisa poder exibir pedaços de um versículo, utilizar a descrição segmentada do Messias no Apocalipse como teste
 [ ] - (holy viewer) Mecânica de sublinhar trechos do texto, para destacar um pedaço do que está se referindo no argumento
 [ ] - (holy viewer) Quando houver opções disponíveis de uma variação de tradução, um icone deve ser exibido sobre o select para identificar isso
+[ ] - (Holy Viewer) Incluir meios de quem inclui as citações incluir diferentes opções de expressão do texto para fácil navegação do usuário, por exemplo: configuração com tradução apenas junto da configuraççao de texto interlinear prismado, assim como outras combinações
+[ ] - (Nost) - O objeto deve ser capaz de incluir os parametros de relação interlinear, mas também informações de referência, como autor original, tradutor, livro, editora, ano etc...
 [ ] - Está quebrando para derivar tradução personalizada, quebrou com genesis 1.1, fazer com um projeto do zero
 [ ] - Variação de tradução onde números transcritos são transformados em algarismos preserva espaços entre os números, ex: "E viveu Jarede 1  6  2 anos e gerou AZ Enoque.". Pensar em solução.
 [ ] - Pode ser que seja necessário criar um mecanismo que permita definir uma configuração personalizada de lexema para uma sentença para situações que envolvem nomes, como Jarede
