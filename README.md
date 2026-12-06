@@ -604,6 +604,33 @@ result is an array of `{chapter, verse, omissionBefore, lines}` objects;
 Terminal output identifies each verse and prints `[...]` at omissions.
 Existing invocations and their JSON output remain unchanged.
 
+In Holy Viewer settings, select a verse and source, then select text in the
+read-only text box and add an underline. An original-text selection expands
+to the touched source segments and propagates through existing associations
+to displayed derivatives and custom translations, including when the original
+is hidden. A translation-only underline uses the exact selected characters
+and does not propagate. The list allows individual underlines to be removed;
+changes are saved with the viewer configuration when Apply is pressed.
+Translation offsets refer to the displayed text in UTF-16 code units; if the
+translation or its selected variations change, the same offsets are retained
+and may underline different characters. Native lexical hover tooltips cannot
+display underlining.
+
+To reproduce these markings in CLI translation output, export the viewer
+configuration to JSON and pass its file to `--viewer-config`:
+
+```sh
+si read-translation --project . --target hebrew-stuttgartensia --book GEN \
+  --passage '1:1; 1:3' --viewer-config ./viewer.json
+```
+
+`--viewer-config` also works with `read-all-translations`. Specify the same
+variation choices as in the viewer when matching translated text. With this
+option, redirected JSON splits pieces at underline boundaries and adds an
+`underlined` boolean; without it the existing output is unchanged. Terminal
+output uses ANSI underlining, including when `NO_COLOR` disables colors.
+This option only imports underline markings, not other viewer settings.
+
 ### Patterns and lexicals
 
 Global pattern types are `prefix`, `suffix` and `lexeme`; `distinct.segment` patterns

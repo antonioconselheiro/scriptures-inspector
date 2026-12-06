@@ -483,6 +483,24 @@ describe('HolyViewerPageComponent', () => {
     expect(fixture.componentInstance.config.passage).toBe('1:2; 2:1');
     menuAction('return-to-editor');
     expect(router.navigateByUrl).toHaveBeenCalledWith('/translator/book/GEN/chapter/1?verse=2');
+    userSettings.save.and.resolveTo();
+    const config = structuredClone(fixture.componentInstance.config);
+    config.passage = '1:1';
+    config.underlines = [{
+      kind: 'original', book: 'GEN', chapter: 1, verse: 1, source: 'original',
+      start: 0, end: 1, label: 'א', associations: ['original:GEN:1:1:0']
+    }];
+    config.codices['original'].showOriginal = false;
+    config.codices['related'].showOriginal = true;
+    await fixture.componentInstance.onConfigChange(config);
+    fixture.detectChanges();
+    const selectedVerse = root.querySelector('.holyVerse')!;
+    const underlinedRelatedText = selectedVerse.querySelector<HTMLElement>('.holyLine [lang="hebrew"]')!;
+    expect(underlinedRelatedText.textContent).toBe('גד־אב');
+    expect(underlinedRelatedText.querySelector('.passageUnderline')?.textContent).toBe('גד');
+    const relatedTranslatedLine = Array.from(selectedVerse.querySelectorAll('.holyLine'))
+      .find(line => line.textContent?.includes('Ligado'))!;
+    expect(relatedTranslatedLine.querySelector('.passageUnderline')).not.toBeNull();
     fixture.destroy();
     expect(removeMenuListener).toHaveBeenCalledTimes(1);
     expect(setPreviewActive).toHaveBeenCalledWith(false);

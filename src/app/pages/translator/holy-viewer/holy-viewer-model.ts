@@ -8,6 +8,7 @@ export type HolyViewerAlignment = 'left' | 'center' | 'right' | 'justify';
 export type HolyViewerVariationMode = 'overwrite' | 'merge';
 
 export interface HolyViewerConfig {
+  underlines?: HolyViewerUnderline[];
   passage?: string;
   passageBook?: string;
   scope: 'verse' | 'range' | 'chapter';
@@ -92,3 +93,4 @@ export const defaultHolyViewerCodexConfig: HolyViewerCodexConfig = {
   }
 };
 import { BookVerseTranslationTargetVariation } from '@domain/book-verse-translation-target-variation-model';
+import { HolyViewerUnderline } from './holy-viewer-underlines';

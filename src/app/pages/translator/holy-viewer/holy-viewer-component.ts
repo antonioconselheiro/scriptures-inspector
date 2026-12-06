@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { composeMixedVariationText, composeVariationPieces } from '../translation-editor/shared/project/translation-variations';
 import { parsePassage, passageIncludes, PassagePosition, validatePassage } from './passage-reference';
+import { HolyViewerUnderline, underlinePieces } from './holy-viewer-underlines';
 import {
   defaultHolyViewerCodexConfig,
   defaultHolyViewerConfig,
@@ -79,6 +80,9 @@ export class HolyViewerComponent {
   applyingBook = false;
   applyError = '';
   passageRows: Array<{ chapter: number | null; start: number | null; end: number | null }> = [];
+  underlineKind: 'original' | 'translation' = 'original';
+  underlineChoice = '';
+  underlineMessage = '';
   private indexedPositions: PassagePosition[] | null = null;
   private positionIndexes = new Map<string, number>();
 
@@ -115,11 +119,79 @@ export class HolyViewerComponent {
     this.draftConfig.passage = this.passageRows.map(row =>
       `${row.chapter ?? ''}${row.start === null && row.end === null ? '' : `:${row.start ?? ''}${row.end === null ? '' : `-${row.end}`}`}`
     ).join('; ');
-    this.passageBuilderOpen = false;
     this.notifyPassageDraft();
   }
 
+  get underlineChoices(): Array<{ verse: HolyViewerVerse; line: HolyViewerLine }> {
+    if (!this.draftConfig || this.passageError || this.draftBookLoading || this.draftBookError
+      || (this.draftConfig.passageBook && this.draftConfig.passageBook !== this.currentBook)) return [];
+    return this.versesForConfig(this.draftConfig).flatMap(verse => verse.lines
+      .filter(line => this.underlineKind === 'original'
+        ? line.type === 'original' || line.type === 'interlinear'
+        : line.type === 'customTranslation' && !!line.variationTarget)
+      .map(line => ({ verse, line })));
+  }
+
+  get selectedUnderlineChoice(): { verse: HolyViewerVerse; line: HolyViewerLine } | undefined {
+    if (!/^\d+$/.test(this.underlineChoice)) return undefined;
+    return this.underlineChoices[Number(this.underlineChoice)];
+  }
+
+  underlineText(line: HolyViewerLine): string {
+    return this.linePieces(line, this.draftConfig ?? this.config).map(piece => piece.text).join('');
+  }
+
+  addUnderline(input: HTMLTextAreaElement): void {
+    const choice = this.selectedUnderlineChoice;
+    const config = this.draftConfig;
+    const book = config?.passageBook || this.currentBook;
+    if (!config || !choice || !book || input.selectionStart === input.selectionEnd) {
+      this.underlineMessage = 'Select text in an available passage first.';
+      return;
+    }
+    const { verse, line } = choice;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const pieces = this.linePieces(line, config);
+    const text = pieces.map(piece => piece.text).join('');
+    if (input.value !== text || end > text.length) {
+      this.underlineMessage = 'The text changed. Select the passage again.';
+      return;
+    }
+    let offset = 0;
+    const prefix = `${line.source}:${book}:${verse.chapter}:${verse.verse}:`;
+    const associations = pieces.flatMap(piece => {
+      const pieceStart = offset;
+      offset += piece.text.length;
+      return pieceStart < end && offset > start
+        ? (piece.associations ?? []).filter(id => id.startsWith(prefix)) : [];
+    });
+    if (this.underlineKind === 'original' && !associations.length) {
+      this.underlineMessage = 'Select at least one original text segment.';
+      return;
+    }
+    const highlight: HolyViewerUnderline = {
+      kind: this.underlineKind, book, chapter: verse.chapter, verse: verse.verse,
+      source: line.source, start, end, label: text.slice(start, end),
+      ...(this.underlineKind === 'original'
+        ? { associations: [...new Set(associations)] }
+        : { target: line.variationTarget })
+    };
+    (config.underlines ??= []).push(highlight);
+    this.underlineMessage = '';
+  }
+
+  renderedPieces(verse: HolyViewerVerse, line: HolyViewerLine): Array<HolyViewerPiece & { underlined: boolean }> {
+    return underlinePieces(this.linePieces(line), this.config.underlines ?? [], {
+      book: this.config.passageBook || this.currentBook,
+      chapter: verse.chapter, verse: verse.verse, source: line.source,
+      target: line.variationTarget, translation: line.type === 'customTranslation'
+    });
+  }
+
   notifyPassageDraft(): void {
+    this.underlineChoice = '';
+    this.underlineMessage = '';
     if (this.draftConfig?.passage && !this.passageError && !this.draftBookLoading && !this.draftBookError
       && (!this.draftConfig.passageBook || this.draftConfig.passageBook === this.currentBook)) {
       this.passageDraftChange.emit(this.draftConfig.passage);
@@ -129,6 +201,8 @@ export class HolyViewerComponent {
   selectDraftBook(book: string): void {
     if (!this.draftConfig || this.draftConfig.passageBook === book) return;
     this.applyError = '';
+    this.underlineChoice = '';
+    this.underlineMessage = '';
     this.draftConfig.passageBook = book;
     this.bookDraftChange.emit(book);
   }
@@ -417,6 +491,9 @@ export class HolyViewerComponent {
     this.draftConfig.textAlignment ??= 'left';
     this.draftConfig.variationMode ??= 'overwrite';
     this.activeCodex = null;
+    this.underlineChoice = '';
+    this.underlineMessage = '';
+    this.underlineKind = 'original';
     this.selectedVariationToAdd = {};
     this.selectedVariationMode = {};
     this.notifyPassageDraft();
@@ -497,12 +574,12 @@ export class HolyViewerComponent {
     })));
   }
 
-  linePieces(line: HolyViewerLine): HolyViewerPiece[] {
+  linePieces(line: HolyViewerLine, config = this.config): HolyViewerPiece[] {
     if (!line.variationTarget) return line.pieces;
-    const codex = this.getCodexConfig(line.source);
+    const codex = config.codices[line.source] ?? defaultHolyViewerCodexConfig;
     const modes = codex.variationModes?.[line.variationTarget];
     const selected = (codex.selectedVariations[line.variationTarget] ?? []).map(id => ({
-      id, mode: modes?.[id] ?? this.config.variationMode ?? 'overwrite'
+      id, mode: modes?.[id] ?? config.variationMode ?? 'overwrite'
     }));
     return composeVariationPieces(line.pieces, selected);
   }

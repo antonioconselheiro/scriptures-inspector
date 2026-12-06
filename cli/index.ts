@@ -32,11 +32,12 @@ import { composeVariationPieces, removeTranslationVariation, VariationCompositio
 import { getPresentationColor, getSerializedSegmentIndex } from '../src/app/pages/translator/translation-editor/shared/scripture-presentation-core';
 import { SegmentationChanges } from '../src/app/pages/translator/translation-editor/shared/segmentation-changes';
 import { parsePassage, passageIncludes, validatePassage } from '../src/app/pages/translator/holy-viewer/passage-reference';
+import { HolyViewerUnderline, isHolyViewerUnderline, underlinePieces } from '../src/app/pages/translator/holy-viewer/holy-viewer-underlines';
 
 type Kind = 'metadata' | 'interlinear' | 'translation';
 type Structure = ProjectStructureMetadata & { interlinearTarget?: string };
 type Options = Record<string, string>;
-type TranslationLine = { id: string; name: string; pieces: Array<{ text: string; color: number; wordOfGod?: boolean }> };
+type TranslationLine = { id: string; name: string; pieces: Array<{ text: string; color: number; wordOfGod?: boolean; underlined?: boolean; associations?: string[] }> };
 
 const dataService = new ProjectDataService();
 const systemService = new SystemService();
@@ -51,7 +52,7 @@ function parseArgs(args: string[]): { command: string; options: Options; positio
   const command = args.shift() ?? 'help';
   const options: Options = {};
   const positional: string[] = [];
-  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'passage', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope']);
+  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'passage', 'viewer-config', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope']);
   while (args.length) {
     const arg = args.shift()!;
     if (!arg.startsWith('--')) {
@@ -263,9 +264,10 @@ function printTranslationLines(lines: TranslationLine[], mode: string): void {
     const text = line.pieces.map(piece => {
       const rgb = mode === 'wordOfGod' ? (piece.wordOfGod ? '255;0;0' : '')
         : (piece.color ? colors[piece.color - 1] : '');
-      if (!rgb || process.env['NO_COLOR']) return piece.text;
+      const underline = piece.underlined ? '\x1b[4m' : '';
+      if (!rgb || process.env['NO_COLOR']) return underline ? `${underline}${piece.text}\x1b[24m` : piece.text;
       const content = mode === 'wordOfGod' ? piece.text.replace(/ +$/, '') : piece.text;
-      return content ? `\x1b[38;2;${rgb}m${content}\x1b[0m${piece.text.slice(content.length)}` : piece.text;
+      return content ? `${underline}\x1b[38;2;${rgb}m${content}\x1b[0m${underline}${piece.text.slice(content.length)}${underline ? '\x1b[24m' : ''}` : `${underline}${piece.text}${underline ? '\x1b[24m' : ''}`;
     }).join('');
     console.log(`${line.name}: ${text}`);
   }
@@ -294,7 +296,7 @@ async function main(): Promise<void> {
     'read-interlinear': ['target', 'book', 'chapter', 'verse'],
     'list-variations': ['target', 'book'], 'add-variations': ['target', 'book'],
     'remove-variations': ['target', 'book', 'variations'],
-    'read-translation': ['target', 'book', 'chapter', 'verse', 'passage', 'variations', 'origin', 'mode', 'variation-mode'],
+    'read-translation': ['target', 'book', 'chapter', 'verse', 'passage', 'viewer-config', 'variations', 'origin', 'mode', 'variation-mode'],
     'list-patterns': ['target', 'book'], 'set-pattern': ['target', 'book'],
     'remove-pattern': ['target', 'book'], 'set-distinct-pattern': ['target', 'book', 'scope'],
     'remove-distinct-pattern': ['target', 'book', 'scope'], 'list-lexicals': ['target', 'book'],
@@ -320,7 +322,7 @@ async function main(): Promise<void> {
     'set-translation': verseOptions,
     'list-scriptures': verseOptions,
     'list-translation-spans': verseOptions,
-    'read-all-translations': [...verseOptions, 'origin', 'mode'],
+    'read-all-translations': [...verseOptions, 'origin', 'mode', 'viewer-config'],
     'list-variation-suggestions': [...verseOptions, 'span', 'variation'],
     'set-translation-size': [...verseOptions, 'span', 'size'],
     'remove-translation-span': [...verseOptions, 'span'],
@@ -377,8 +379,8 @@ async function main(): Promise<void> {
     if (!names.every(name => Object.hasOwn(commandOptions, name))) throw new Error(`Unknown command: ${names[0]}`);
     console.log('Usage: si <command> [arguments] [--project DIRECTORY] [options]\n');
     for (const name of names) {
-      const optional = name === 'read-translation' ? ['chapter', 'verse', 'passage', 'variations', 'origin', 'mode', 'variation-mode']
-        : name === 'read-all-translations' ? ['origin', 'mode']
+      const optional = name === 'read-translation' ? ['chapter', 'verse', 'passage', 'viewer-config', 'variations', 'origin', 'mode', 'variation-mode']
+        : name === 'read-all-translations' ? ['origin', 'mode', 'viewer-config']
         : name === 'set-distinct-pattern' || name === 'remove-distinct-pattern' ? ['scope']
         : name === 'next-pending-lexical' || name === 'previous-pending-lexical' ? ['verse', 'segment'] : [];
       console.log(`${name} — ${descriptions[name]}\n  Options: ${commandOptions[name].map(opt => optional.includes(opt) ? `[--${opt} VALUE]` : `--${opt} VALUE`).join(' ') || '(none)'}\n`);
@@ -431,6 +433,17 @@ async function main(): Promise<void> {
     : ['list-variations', 'add-variations', 'remove-variations', 'read-translation', 'clean-translation', 'clean-translation-interlinear', 'clean-translation-variation', 'derivate-translation-from-lexical', 'set-translation', 'list-scriptures', 'list-translation-spans', 'read-all-translations', 'list-variation-suggestions', 'set-translation-size', 'remove-translation-span', 'set-translation-scripture', 'set-translation-word-of-god', 'remove-translation-word-of-god', 'set-variation-value', 'remove-variation-value', 'rename-variation'].includes(command) ? 'translation' : 'metadata';
   const { target, source } = resolveTarget(project, required(options, 'target'), kind);
   const book = identifier(required(options, 'book'), 'book');
+  let underlines: HolyViewerUnderline[] | undefined;
+  if (options['viewer-config'] !== undefined) {
+    const config = await json<unknown>(options['viewer-config']);
+    if (!config || typeof config !== 'object' || Array.isArray(config)) {
+      throw new Error('Invalid --viewer-config: expected a configuration object');
+    }
+    if ('underlines' in config && (!Array.isArray(config.underlines) || !config.underlines.every(isHolyViewerUnderline))) {
+      throw new Error('Invalid --viewer-config: expected a configuration with a valid underlines array');
+    }
+    underlines = 'underlines' in config && Array.isArray(config.underlines) ? config.underlines : [];
+  }
   if (!(book in project.target.books)) throw new Error(`Unknown target book: ${book}`);
   const associations = getBookTargetAssociationsFn(project.structures, kind).filter(item => item.target === target);
   const sourceNames = [...new Set(associations.flatMap(item => item.sources))];
@@ -594,11 +607,39 @@ async function main(): Promise<void> {
             ));
           };
           const level = pathToSource.length - 1;
+          const associations = (segmentIndex: number): string[] => {
+            let chapter = current.chapter;
+            let verseNumber = sourceVerse.verse;
+            let index = segmentIndex;
+            const segments = [{ source, index }];
+            for (let i = mappings.length - 1; i >= 0; i--) {
+              const mapping = mappings[i];
+              const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === chapter);
+              const mappedVerse = mappedChapter?.verses.find(item => item?.verse === verseNumber);
+              const mappedWord = mappedVerse?.words?.[index];
+              if (!mappedChapter || !mappedVerse || !mappedWord || !Number.isInteger(mappedWord.originIndex) || mappedWord.originIndex < 0) break;
+              index = mappedWord.originIndex;
+              segments.push({ source: mapping.origin, index });
+              chapter = mappedVerse.originChapter ?? mappedChapter.origin;
+              verseNumber = mappedVerse.originVerse;
+            }
+            return segments.map(segment => `${segment.source}:${book}:${chapter}:${verseNumber}:${segment.index}`);
+          };
+          let contextChapter = current.chapter;
+          let contextVerse = sourceVerse.verse;
+          for (const mapping of mappings.slice().reverse()) {
+            const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === contextChapter);
+            const mappedVerse = mappedChapter?.verses.find(item => item?.verse === contextVerse);
+            if (!mappedChapter || !mappedVerse) break;
+            contextChapter = mappedVerse.originChapter ?? mappedChapter.origin;
+            contextVerse = mappedVerse.originVerse;
+          }
           const fromRelated = (segmentIndex: number) => inheritedWordOfGod(level, segmentIndex, current.chapter, sourceVerse.verse);
           const ownWordOfGod = (word: typeof words[number]) => bookMetadata !== null && metadataService.getScriptureMetadataWordOfGod(bookMetadata, language, current, sourceVerse.verse, word);
           const original = words.flatMap(word => [
             ...word.segments.map(segment => ({
               text: segment.word, color: color(segment.index),
+              ...(underlines ? { associations: associations(segment.index) } : {}),
               ...(mode === 'wordOfGod' ? { wordOfGod: ownWordOfGod({ segments: [segment] }) || fromRelated(segment.index) } : {})
             })),
             ...(word.separator ? [{ text: word.separator, color: 0, ...(mode === 'wordOfGod' ? { wordOfGod: false } : {}) }] : [])
@@ -614,28 +655,40 @@ async function main(): Promise<void> {
               ...(pieces[i].hasTrailingSpace ? [{ text: ' ', variations: {} }] : [])
             ]), selections);
             let cursor = 0;
-            return pieces.map((piece, i) => {
+            return pieces.flatMap((piece, i) => {
               const linked = getSerializedSegmentIndex(verse.metadata[i]?.value ?? '');
               const sourceWord = linked === null ? undefined : words.find(word => word.segments.some(segment => segment.index === linked));
-              const text = resolved[cursor++].text + (piece.hasTrailingSpace ? resolved[cursor++].text : '');
-              return {
-                text,
+              const text = resolved[cursor++].text;
+              const space = piece.hasTrailingSpace ? resolved[cursor++].text : '';
+              const result = {
+                text: underlines ? text : text + space,
                 color: linked === null ? 0 : color(linked),
+                ...(underlines ? { associations: linked === null ? [] : associations(linked) } : {}),
                 ...(mode === 'wordOfGod' ? {
                   wordOfGod: Boolean(verse.metadata[i]?.isWordOfGod)
                     || Boolean(sourceWord && ownWordOfGod(sourceWord))
                     || (linked !== null && fromRelated(linked))
                 } : {})
               };
+              return underlines && space ? [result, { text: space, color: 0, associations: [] }] : [result];
             });
           };
-          const lines = [
+          let lines: TranslationLine[] = [
             { id: 'original', name: source, pieces: original },
             { id: 'custom', name: 'Custom translation', pieces: buildLine(command === 'read-translation' ? selected : []) },
             ...(command === 'read-all-translations'
               ? Object.entries(translation.variations).map(([id, variation]) => ({ id, name: variation.name, pieces: buildLine([{ id, mode: 'overwrite' }]) }))
               : [])
           ];
+          if (underlines) {
+            lines = lines.map(line => ({
+              ...line,
+              pieces: underlinePieces(line.pieces, underlines!, {
+                book, chapter: contextChapter, verse: contextVerse, source, target,
+                translation: line.id !== 'original'
+              }).map(({ associations: _associations, ...piece }) => piece)
+            }));
+          }
           if (options['passage'] !== undefined) {
             const previous = selectedPositions[positionIndex - 1];
             const previousIndex = previous ? positions.findIndex(item =>

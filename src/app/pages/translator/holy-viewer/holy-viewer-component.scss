@@ -79,6 +79,25 @@
   text-underline-offset: 0.15em;
 }
 
+.holyLine .passageUnderline {
+  text-decoration: underline;
+}
+
+.underlineSettings {
+  margin: 0.75rem 0;
+}
+
+.underlineSettings textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5rem;
+}
+
+.underlineList li {
+  margin: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+
 .holyLineLabel {
   display: block;
   font-size: 0.75rem;

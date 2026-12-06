@@ -119,6 +119,84 @@ describe('HolyViewerComponent', () => {
     expect(viewer.passageBuilderOpen).toBeFalse();
   });
 
+  it('keeps builder expansion unchanged when applying its contents', () => {
+    component.configurable = true;
+    component.openSettings();
+    expect(component.passageBuilderOpen).toBeFalse();
+    component.togglePassageBuilder();
+    component.applyPassageBuilder();
+    expect(component.passageBuilderOpen).toBeTrue();
+    component.togglePassageBuilder();
+    expect(component.passageBuilderOpen).toBeFalse();
+  });
+
+  it('selects original and translation underlines, propagates associations and persists the draft', async () => {
+    const fixture = TestBed.createComponent(HolyViewerComponent);
+    const viewer = fixture.componentInstance;
+    viewer.currentBook = 'GEN';
+    viewer.config = { ...structuredClone(defaultHolyViewerConfig), passage: '1:1', passageBook: 'GEN' };
+    viewer.verses = [{
+      id: '1', bookName: 'Genesis', chapter: 1, verse: 1,
+      lines: [
+        { type: 'original', source: 's', label: 'Original', pieces: [
+          { text: 'alpha', associations: ['s:GEN:1:1:0'] },
+          { text: ' ', separator: true },
+          { text: 'beta', associations: ['s:GEN:1:1:1'] }
+        ] },
+        { type: 'transliteration', source: 's', label: 'Transliteration', pieces: [
+          { text: 'one', associations: ['s:GEN:1:1:0'] }, { text: 'two', associations: ['s:GEN:1:1:1'] }
+        ] },
+        { type: 'customTranslation', source: 's', label: 'Translation', variationTarget: 't', pieces: [
+          { text: 'Hello', associations: ['s:GEN:1:1:0'] }, { text: ' world' }
+        ] }
+      ]
+    }];
+    viewer.config.codices['s'] = structuredClone(defaultHolyViewerCodexConfig);
+    viewer.config.codices['s'].sections.transliteration = true;
+    viewer.configurable = true;
+    fixture.detectChanges();
+    viewer.openSettings();
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const select = root.querySelector<HTMLSelectElement>('select[name="underlineChoice"]')!;
+    select.value = '0';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const text = root.querySelector<HTMLTextAreaElement>('#underlineText')!;
+    text.setSelectionRange(1, 2);
+    viewer.addUnderline(text);
+    expect(viewer.draftConfig!.underlines![0].associations).toEqual(['s:GEN:1:1:0']);
+    viewer.underlineKind = 'translation';
+    viewer.underlineChoice = '0';
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const translationText = root.querySelector<HTMLTextAreaElement>('#underlineText')!;
+    translationText.setSelectionRange(7, 10);
+    viewer.addUnderline(translationText);
+    expect(viewer.draftConfig!.underlines![1].label).toBe('orl');
+    let emitted = viewer.config;
+    viewer.configChange.subscribe(config => emitted = config);
+    viewer.saveSettings();
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(emitted.underlines?.length).toBe(2);
+    expect(Array.from(root.querySelectorAll('.holyLine .passageUnderline')).map(item => item.textContent))
+      .toEqual(['alpha', 'one', 'Hello', 'orl']);
+    viewer.config.codices['s'].showOriginal = false;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(Array.from(root.querySelectorAll('.holyLine .passageUnderline')).map(item => item.textContent))
+      .toEqual(['one', 'Hello', 'orl']);
+    viewer.openSettings();
+    viewer.draftConfig!.underlines!.splice(0, 1);
+    viewer.closeSettings();
+    expect(viewer.config.underlines!.length).toBe(2);
+  });
+
   it('renders a passage title and superscript verse numbers for each selected scope', () => {
     const fixture = TestBed.createComponent(HolyViewerComponent);
     const viewer = fixture.componentInstance;

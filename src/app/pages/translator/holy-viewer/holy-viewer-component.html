@@ -34,13 +34,14 @@
                 <span class="holyLineLabel">{{line.label}}</span>
               }
               <span [attr.lang]="line.language" [class.variationText]="line.type === 'customTranslation'">
-                @for (piece of linePieces(line); track $index) {
-                  @if (piece.separator) {{{piece.text}}} @else if (piece.text.length) {
+                @for (piece of renderedPieces(verse, line); track $index) {
+                  @if (piece.separator && !piece.underlined) {{{piece.text}}} @else if (piece.text.length) {
                     <span
                       [attr.title]="line.type === 'customTranslation' || ((line.type === 'original' || line.type === 'interlinear' || line.type === 'spelling') && getCodexConfig(line.source).showOriginalLexicalTooltip) ? piece.title || null : null"
                       [class]="(config.displayMode === 'prismatic' && piece.color !== undefined ? 'prisma' + piece.color : '') + (hasHoveredRelation(piece.associations) ? ' associationHover' : '')"
                       [attr.data-punctuation]="config.displayMode === 'prismatic' && piece.color === '' && isPunctuation(piece.text) ? '' : null"
                       [class.godsaid]="config.displayMode === 'wordOfGod' && piece.wordOfGod"
+                      [class.passageUnderline]="piece.underlined"
                       [attr.tabindex]="piece.associations?.length ? 0 : null"
                       (mouseenter)="setHoveredAssociations(piece.associations)"
                       (mouseleave)="setHoveredAssociations([])"
@@ -90,7 +91,7 @@
           placeholder="2; 3:1; 3:8-12" [attr.aria-invalid]="!!passageError || !!draftBookError"
           aria-describedby="passageError"></label>
         <button type="button" (click)="togglePassageBuilder()" [attr.aria-expanded]="passageBuilderOpen"
-          aria-controls="passageBuilder">Passage builder</button>
+          aria-controls="passageBuilder" aria-label="Toggle passage builder">Passage builder {{passageBuilderOpen ? '−' : '+'}}</button>
       </div>
       <p id="passageError" class="passageError" aria-live="polite">{{draftBookLoading ? 'Loading book...' : draftBookError || passageError}}</p>
       @if (draftBookError && draftConfig.passageBook) {
@@ -110,9 +111,49 @@
           <p>Leave both verse fields empty for the whole chapter; leave only the last empty for one verse.</p>
           <button type="button" (click)="passageRows.push({ chapter: null, start: null, end: null })">Add passage</button>
           <button type="button" (click)="applyPassageBuilder()">Use passage</button>
-          <button type="button" (click)="passageBuilderOpen = false">Cancel</button>
         </fieldset>
       }
+
+      <fieldset class="underlineSettings">
+        <legend>Underline passages</legend>
+        @if (draftConfig.passageBook && draftConfig.passageBook !== currentBook) {
+          <p>Apply the selected book before adding underlines to it.</p>
+        }
+        <label>Text
+          <select [(ngModel)]="underlineKind" name="underlineKind" (ngModelChange)="underlineChoice = ''; underlineMessage = ''">
+            <option value="original">Original and associated text</option>
+            <option value="translation">Translation only</option>
+          </select>
+        </label>
+        <label>Verse and source
+          <select [(ngModel)]="underlineChoice" name="underlineChoice" (ngModelChange)="underlineMessage = ''">
+            <option value="">Select a text</option>
+            @for (choice of underlineChoices; track $index; let i = $index) {
+              <option [value]="i">{{choice.verse.chapter}}:{{choice.verse.verse}} · {{choice.line.source}} · {{choice.line.label}}</option>
+            }
+          </select>
+        </label>
+        @if (selectedUnderlineChoice; as choice) {
+          <label for="underlineText">Select the text to underline</label>
+          <textarea id="underlineText" #underlineTextInput readonly [value]="underlineText(choice.line)"
+            [attr.lang]="choice.line.language || null"></textarea>
+          <button type="button" (click)="addUnderline(underlineTextInput)">Add underline</button>
+        }
+        @if (underlineMessage) {
+          <p role="alert">{{underlineMessage}}</p>
+        }
+        @if (draftConfig.underlines?.length) {
+          <ul class="underlineList" aria-label="Saved underlines">
+            @for (underline of draftConfig.underlines; track $index; let i = $index) {
+              <li>
+                <span>{{underline.book}} {{underline.chapter}}:{{underline.verse}} · {{underline.source}} · {{underline.kind}}: {{underline.label}}</span>
+                <button type="button" [attr.aria-label]="'Remove underline ' + underline.label"
+                  (click)="draftConfig.underlines!.splice(i, 1)">Remove</button>
+              </li>
+            }
+          </ul>
+        }
+      </fieldset>
 
       <label>
         Display mode

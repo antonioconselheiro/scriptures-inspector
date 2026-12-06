@@ -34,6 +34,7 @@ import {
 } from '../translation-editor/shared/scripture-presentation-core';
 import { HolyViewerComponent } from './holy-viewer-component';
 import { parsePassage, passageIncludes, PassagePart, PassagePosition, validatePassage } from './passage-reference';
+import { isHolyViewerUnderline } from './holy-viewer-underlines';
 import {
   defaultHolyViewerCodexConfig,
   defaultHolyViewerConfig,
@@ -199,6 +200,7 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   private isHolyViewerConfig(value: unknown): value is HolyViewerConfig {
     return Boolean(value && typeof value === 'object'
       && 'scope' in value && 'displayMode' in value && 'codices' in value
+      && (!('underlines' in value) || (Array.isArray(value.underlines) && value.underlines.every(isHolyViewerUnderline)))
       && typeof value.codices === 'object' && value.codices !== null && !Array.isArray(value.codices));
   }
 

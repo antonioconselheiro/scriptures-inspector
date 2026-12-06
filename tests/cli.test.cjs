@@ -116,6 +116,45 @@ test('reads an ordered passage across chapters and rejects invalid references', 
   }
 });
 
+test('imports viewer underlines for original segments and exact translation ranges', () => {
+  const translationFile = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation/GEN.json');
+  const translation = JSON.parse(fs.readFileSync(translationFile, 'utf8'));
+  const scriptures = JSON.parse(success('list-scriptures', ...target, ...verse));
+  translation.chapters[0].verses[0] = {
+    verse: 1, text: 'Hello world', metadata: [
+      { size: 5, value: scriptures[0].value },
+      { size: 5, value: '' }
+    ], variations: {}
+  };
+  fs.writeFileSync(translationFile, JSON.stringify(translation));
+  const configPath = path.join(project, 'viewer.json');
+  const config = { underlines: [
+    { kind: 'original', book: 'GEN', chapter: 1, verse: 1, source: 'hebrew-stuttgartensia',
+      start: 0, end: 1, label: 'x', associations: ['hebrew-stuttgartensia:GEN:1:1:0'] },
+    { kind: 'translation', book: 'GEN', chapter: 1, verse: 1, source: 'hebrew-stuttgartensia',
+      target: 'hebrew-stuttgartensia-custom-portuguese-translation', start: 7, end: 10, label: 'orl' }
+  ] };
+  fs.writeFileSync(configPath, JSON.stringify(config));
+  for (const command of ['read-translation', 'read-all-translations']) {
+    const lines = JSON.parse(success(command, ...target, ...verse, '--viewer-config', configPath));
+    assert.equal(lines[0].pieces[0].underlined, true);
+    assert.equal(lines[1].pieces.filter(piece => piece.underlined).map(piece => piece.text).join(''), 'Helloorl');
+    assert.equal(lines[1].pieces.map(piece => piece.text).join(''), 'Hello world');
+    assert.ok(lines.every(line => line.pieces.every(piece => !('associations' in piece))));
+  }
+  const passage = JSON.parse(success('read-translation', ...target, '--passage', '1:1', '--viewer-config', configPath));
+  assert.equal(passage[0].lines[0].pieces[0].underlined, true);
+  const quote = value => `'${value.replace(/'/g, "'\\''")}'`;
+  const args = [process.execPath, cli, 'read-translation', '--project', project, ...target, ...verse, '--viewer-config', configPath];
+  const terminal = spawnSync('script', ['-q', '-e', '-c', args.map(quote).join(' '), '/dev/null'],
+    { encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  assert.equal(terminal.status, 0, terminal.stderr);
+  assert.match(terminal.stdout, /\x1b\[4mHello\x1b\[24m/);
+  assert.match(terminal.stdout, /\x1b\[4morl\x1b\[24m/);
+  fs.writeFileSync(configPath, JSON.stringify({ underlines: [{ kind: 'translation' }] }));
+  assert.notEqual(run('read-translation', ...target, ...verse, '--viewer-config', configPath).status, 0);
+});
+
 test('help documents every command without a project and supports a command topic', () => {
   const result = run('help');
   assert.equal(result.status, 0, result.stderr);
@@ -402,6 +441,21 @@ test('Word of God traverses multiple interlinear levels and mapped verse referen
   const lines = JSON.parse(success('read-all-translations', '--target', 'geez-mashafa-qeddus', '--origin', 'greek-septuagint', '--book', 'GEN', ...verse, '--mode', 'wordOfGod'));
   assert.deepEqual(lines[0].pieces.filter(piece => piece.text.trim()).map(piece => piece.wordOfGod), [true, true]);
   assert.deepEqual(lines[1].pieces.map(piece => piece.wordOfGod), [true, true]);
+  const configPath = path.join(project, 'viewer-mapped.json');
+  for (const [source, index, expected] of [
+    ['hebrew-stuttgartensia', 0, [true, false]],
+    ['greek-septuagint', 1, [false, true]],
+    ['geez-mashafa-qeddus', 0, [true, false]]
+  ]) {
+    fs.writeFileSync(configPath, JSON.stringify({ underlines: [{
+      kind: 'original', book: 'GEN', chapter: 1, verse: 2, source,
+      start: 0, end: 1, label: 'x', associations: [`${source}:GEN:1:2:${index}`]
+    }] }));
+    const marked = JSON.parse(success('read-all-translations', '--target', 'geez-mashafa-qeddus',
+      '--origin', 'greek-septuagint', '--book', 'GEN', ...verse, '--viewer-config', configPath));
+    assert.deepEqual(marked[0].pieces.filter(piece => piece.text.trim()).map(piece => piece.underlined), expected);
+    assert.deepEqual(marked[1].pieces.filter(piece => piece.text.trim()).map(piece => piece.underlined), expected);
+  }
   assert.notEqual(run('read-all-translations', '--target', 'geez-mashafa-qeddus', '--book', 'GEN', ...verse, '--mode', 'wordOfGod').status, 0);
 });
 

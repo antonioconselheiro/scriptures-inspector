@@ -122,7 +122,35 @@
         }
       }
     },
-    "passage": "1:1-2; 1:5",
-    "passageBook": "GEN"
+    "passage": "1",
+    "passageBook": "GEN",
+    "underlines": [
+      {
+        "kind": "original",
+        "book": "GEN",
+        "chapter": 1,
+        "verse": 1,
+        "source": "hebrew-stuttgartensia",
+        "start": 31,
+        "end": 35,
+        "label": "אֵ֥ת",
+        "associations": [
+          "hebrew-stuttgartensia:GEN:1:1:4"
+        ]
+      },
+      {
+        "kind": "original",
+        "book": "GEN",
+        "chapter": 1,
+        "verse": 1,
+        "source": "hebrew-stuttgartensia",
+        "start": 51,
+        "end": 55,
+        "label": "אֵ֥ת",
+        "associations": [
+          "hebrew-stuttgartensia:GEN:1:1:8"
+        ]
+      }
+    ]
   }
 }
