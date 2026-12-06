@@ -54,8 +54,8 @@
     }
   },
   "holyViewer": {
-    "scope": "range",
-    "verse": 1,
+    "scope": "verse",
+    "verse": 18,
     "startVerse": 1,
     "endVerse": 2,
     "displayMode": "prismatic",

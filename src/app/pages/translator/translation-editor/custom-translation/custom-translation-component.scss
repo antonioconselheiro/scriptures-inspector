@@ -27,11 +27,51 @@
 .variationSpecial {
   display: inline-flex;
   align-items: center;
-  gap: .3rem;
-  padding-left: .4rem;
-  border: 1px solid #aaa;
-  border-radius: .2rem;
-  background: #eee;
+  gap: .25rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: .12rem .2rem .12rem .45rem;
+  border: 1px solid #b7c4c0;
+  border-radius: 999px;
+  background: #edf4f1;
+  color: #295248;
+  font-size: .82rem;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  &.variationSpecialTrim {
+    border-color: #b6c4d4;
+    background: #eef3f8;
+    color: #315474;
+  }
+
+  .variationSpecialLabel {
+    font-weight: 600;
+  }
+
+  button {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: 600 1rem/1 sans-serif;
+
+    &:hover {
+      background: rgb(0 0 0 / 10%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
 }
 
 .variationPreview {

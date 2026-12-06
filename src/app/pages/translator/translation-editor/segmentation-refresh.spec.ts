@@ -124,10 +124,14 @@ describe('segmentation refresh in the translation editor', () => {
       option!.click();
       fixture.detectChanges();
       expect(cell()?.textContent).toContain(mode);
+      const clearButton = cell()!.querySelector('button')!;
+      expect(clearButton.getAttribute('aria-label')).toBe('Remove special override for Test, segment 1');
+      expect(getComputedStyle(clearButton).borderRadius).toBe('50%');
+      expect(getComputedStyle(clearButton).width).toBe(getComputedStyle(clearButton).height);
       expect(field()).toBeNull();
       expect(host.translation.chapters[0].verses[0].variations['v']['0'])
         .toEqual(mode === 'Empty' ? { empty: true } : { trim: true });
-      cell()!.querySelector('button')!.click();
+      clearButton.click();
       fixture.detectChanges();
       expect(field()?.placeholder).toBe('empty');
       expect(host.translation.chapters[0].verses[0].variations['v']['0']).toBeUndefined();

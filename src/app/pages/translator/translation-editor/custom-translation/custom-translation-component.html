@@ -129,10 +129,11 @@
                 @let dataListId = getDataListId(variation, $index);
                 @let override = getVariation(chapterVariations, variation.id, $index);
                 @if (override?.empty || override?.trim) {
-                  <span class="variationSpecial">
-                    {{override?.trim ? 'Trim' : 'Empty'}}
+                  <span class="variationSpecial" [class.variationSpecialTrim]="override?.trim"
+                    [attr.title]="override?.trim ? 'Empty replacement; remove surrounding whitespace' : 'Empty replacement'">
+                    <span class="variationSpecialLabel">{{override?.trim ? 'Trim' : 'Empty'}}</span>
                     <button type="button" [attr.aria-label]="'Remove special override for ' + variation.name + ', segment ' + ($index + 1)"
-                      (click)="updateVariationValue(chapterVariations, variation.id, $index, '')">×</button>
+                      title="Remove override" (click)="updateVariationValue(chapterVariations, variation.id, $index, '')">×</button>
                   </span>
                 } @else {
                 <input
