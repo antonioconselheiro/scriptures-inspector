@@ -1,0 +1,24 @@
+@if (error) {
+  <p role="alert">Unable to count pending lexicals: {{error}}</p>
+} @else if (!reports.length) {
+  <p>No sources are available for this book.</p>
+} @else {
+  @for (report of reports; track $index) {
+    <section>
+      <h2>{{report.source}} ({{report.target}})</h2>
+      @if (report.chapters.length) {
+        <table>
+          <thead><tr><th scope="col">Chapter</th><th scope="col">Pending</th></tr></thead>
+          <tbody>
+            @for (chapter of report.chapters; track $index) {
+              <tr><td>{{chapter.chapter}}</td><td>{{chapter.pending}}</td></tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p>No other chapters are available for this source.</p>
+      }
+    </section>
+  }
+}
+<button type="button" (click)="close()">Close</button>

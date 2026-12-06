@@ -42,6 +42,7 @@ import { DefineFieldMorphemeRuleContextMenu } from '../define-field-morpheme-rul
 import { InterlinearToolsContextMenu } from '../interlinear-tools-context-menu/interlinear-tools-context-menu';
 import { PinnedRowsFooter } from './pinned-rows-footer/pinned-rows-footer';
 import { PinnedRowsService } from './pinned-rows-service';
+import { PendingLexicalChaptersDialog } from '../pending-lexical-chapters-dialog/pending-lexical-chapters-dialog';
 
 @Component({
   selector: 'app-translation-editor-component',
@@ -468,6 +469,29 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
     return target instanceof HTMLInputElement
       && target.matches('input[name^="fieldLexical"]')
       && this.elementRef.nativeElement.contains(target);
+  }
+
+  openPendingLexicalChaptersDialog(): void {
+    if (!this.project || !this.current || !this.codexMetadataRecord) {
+      console.error('Cannot report pending lexicals: project, chapter, or source configurations are not loaded.');
+      alert('Unable to report pending lexicals. Check the console for details.');
+      return;
+    }
+
+    this.modalService
+      .createModal(PendingLexicalChaptersDialog)
+      .setBindToRoute(this.router)
+      .setOutletName('main')
+      .setData({
+        title: 'Pending Lexicals by Chapter',
+        project: this.project,
+        current: this.current,
+        codices: this.codexMetadataRecord,
+        sources: this.sourceBookRecord,
+        targets: this.projectData
+      })
+      .build()
+      .subscribe();
   }
 
   openImportFromBookDialog(): void {

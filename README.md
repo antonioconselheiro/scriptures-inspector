@@ -180,6 +180,20 @@ Redirected JSON preserves the empty string and the segment's morpheme.
 
 ### Pending lexicals
 
+Count pending lexical occurrences in every chapter of one book for a source or
+metadata target:
+
+```sh
+si count-pending-lexicals --project . --target geez-mashafa-qeddus --book GEN
+```
+
+The terminal table has `CHAPTER` and `PENDING` columns. Redirected output is
+a JSON array of objects such as `{"chapter":1,"pending":3}`. All chapters,
+including those with zero pending fields, are returned in source order. Counts
+represent occurrences rather than unique dictionary entries and use the same
+segmentation, normalization and lexical fallback as the chapter list below.
+The command is read-only and requires no `--chapter` argument.
+
 List every pending lexical field in a chapter for one source or metadata
 target:
 

@@ -23,6 +23,11 @@
       background: #ffebad;
     }
 
+    .chapterCounts {
+      margin-top: 0.4rem;
+      cursor: pointer;
+    }
+
     &:disabled {
       cursor: default;
       opacity: 0.55;

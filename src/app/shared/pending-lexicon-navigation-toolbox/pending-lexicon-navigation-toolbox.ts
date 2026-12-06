@@ -13,4 +13,5 @@ export class PendingLexiconNavigationToolbox {
   @Input() pendingCount = 0;
   @Input() focusedNumber = 0;
   @Output() navigate = new EventEmitter<-1 | 1>();
+  @Output() showChapterCounts = new EventEmitter<void>();
 }

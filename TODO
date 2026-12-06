@@ -12,7 +12,6 @@ TODO
 [ ] - (Nost) - O objeto deve ser capaz de incluir os parametros de relação interlinear, mas também informações de referência, como autor original, tradutor, livro, editora, ano etc...
 [ ] - Pode ser que seja necessário criar um mecanismo que permita definir uma configuração personalizada de lexema para uma sentença para situações que envolvem nomes, como Jarede
 [USAR O 2] - Escolher entre ABS1 (LIT2677ACABt1.xml) e ABS2 (LIT2679ACAbt2.xml) como referência do Abtilis
-[FAZER DE PROXIMO] - Mecanismo que consegue identificar se há estruturas no livro que não tiveram um valor léxico definido
 [ACESSO GITHUB] - Incluir configuração que permita o software de baixar os repositórios relacionados ao projeto para trabalhar offline, ou então incluir endereços locais alternativos para casos de 404
 [ ] - Quando o padrão é mudado na edição de metadados lexicos, as relações interlineares e de tradução personalizada são perdidas
 [ ] - Validar importação de configurações de variações entre livros e garantir CLI tenha comando para importar variação de um livro para outro

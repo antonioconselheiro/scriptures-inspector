@@ -470,6 +470,53 @@ test('empty chapter pending list and whitespace-only lexical values', () => {
   assert.equal(pending[0].segment, read[0].word);
 });
 
+test('counts pending occurrences in every chapter using the chapter navigation rules', () => {
+  const sourceFile = path.join(project, 'sources/hebrew-stuttgartensia/GEN.json');
+  const metadataFile = path.join(project, 'targets/hebrew-stuttgartensia-portuguese-metadata/GEN.json');
+  const source = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+  source.chapters = [
+    { chapter: 1, verses: [{ verse: 1, text: 'בְּרֵאשִׁית בְּרֵאשִׁית' }] },
+    { chapter: 3, verses: [{ verse: 1, text: 'בְּרֵאשִׁית' }] },
+    { chapter: 7, verses: [] }
+  ];
+  fs.writeFileSync(sourceFile, JSON.stringify(source));
+  const metadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+  metadata.lexical['ב'] = { value: '  ' };
+  fs.writeFileSync(metadataFile, JSON.stringify(metadata));
+  const before = fs.readFileSync(metadataFile, 'utf8');
+  const counts = JSON.parse(success('count-pending-lexicals', ...target));
+  assert.deepEqual(counts, source.chapters.map(chapter => ({
+    chapter: chapter.chapter,
+    pending: JSON.parse(success('list-pending-lexicals', ...target, '--chapter', String(chapter.chapter))).length
+  })));
+  assert.ok(counts[0].pending > counts[1].pending);
+  assert.equal(counts[2].pending, 0);
+  assert.equal(fs.readFileSync(metadataFile, 'utf8'), before);
+  success('set-lexical', 'ב', 'root', 'in', ...target);
+  const updated = JSON.parse(success('count-pending-lexicals', ...target));
+  assert.ok(updated[0].pending < counts[0].pending);
+  assert.ok(updated[1].pending < counts[1].pending);
+  assert.notEqual(run('count-pending-lexicals', ...target, '--chapter', '1').status, 0);
+  assert.notEqual(run('count-pending-lexicals', '--target', 'missing', '--book', 'GEN').status, 0);
+  assert.match(success('help', 'count-pending-lexicals'), /--target VALUE --book VALUE/);
+});
+
+test('navigates pending occurrences using the shared chapter calculation', () => {
+  const sourceFile = path.join(project, 'sources/hebrew-stuttgartensia/GEN.json');
+  const source = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+  source.chapters = [{ chapter: 1, verses: [{ verse: 1, text: 'אבג אבג' }] }];
+  fs.writeFileSync(sourceFile, JSON.stringify(source));
+  const args = [...target, '--chapter', '1'];
+  const list = JSON.parse(success('list-pending-lexicals', ...args));
+  assert.equal(list.length, 2);
+  assert.equal(JSON.parse(success('count-pending-lexicals', ...target))[0].pending, list.length);
+  assert.deepEqual(JSON.parse(success('next-pending-lexical', ...args)).item, list[0]);
+  assert.deepEqual(JSON.parse(success('previous-pending-lexical', ...args)).item, list[1]);
+  const next = JSON.parse(success('next-pending-lexical', ...args, '--verse', '1', '--segment', String(list[1].segmentIndex)));
+  assert.equal(next.wrapped, true);
+  assert.deepEqual(next.item, list[0]);
+});
+
 test('pending lexical rule follows the editor fallback for prefix segments', () => {
   const file = path.join(project, 'targets/hebrew-stuttgartensia-portuguese-metadata/GEN.json');
   const metadata = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -493,7 +540,8 @@ test('renders list commands as tables on a terminal and preserves redirected JSO
     ['list-patterns', target, ['TYPE', 'PATTERN']],
     ['list-lexicals', target, ['KEY', 'ROOT', 'PREFIX', 'SUFFIX']],
     ['list-variations', target, ['ID', 'NAME']],
-    ['list-pending-lexicals', ['--target', 'geez-mashafa-qeddus', '--book', 'GEN', '--chapter', '1'], ['VERSE', 'SEGMENT', 'MORPHEME']]
+    ['list-pending-lexicals', ['--target', 'geez-mashafa-qeddus', '--book', 'GEN', '--chapter', '1'], ['VERSE', 'SEGMENT', 'MORPHEME']],
+    ['count-pending-lexicals', target, ['CHAPTER', 'PENDING']]
   ]) {
     const args = [process.execPath, cli, command, '--project', project, ...options];
     const terminal = spawnSync('script', ['-q', '-e', '-c', args.map(quote).join(' '), '/dev/null'], { encoding: 'utf8' });

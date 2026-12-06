@@ -13,6 +13,7 @@
     [pendingCount]="pendingLexicalFieldCount"
     [focusedNumber]="focusedLexicalFieldNumber"
     (navigate)="focusPendingLexicalField($event)"
+    (showChapterCounts)="openPendingLexicalChaptersDialog()"
   ></app-pending-lexicon-navigation-toolbox>
   
   @if (project && codexMetadataRecord) {

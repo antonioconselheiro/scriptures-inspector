@@ -26,7 +26,7 @@ import { ProjectDataService } from '../src/app/pages/translator/translation-edit
 import { ProjectMetadataService } from '../src/app/pages/translator/translation-editor/shared/project/project-metadata-service';
 import { ProjectInterlinearService } from '../src/app/pages/translator/translation-editor/shared/project/project-interlinear-service';
 import { metadataVerseMatches } from '../src/app/pages/translator/translation-editor/shared/project/metadata-verse-matches';
-import { isPendingLexical } from '../src/app/pages/translator/translation-editor/shared/project/pending-lexical';
+import { PendingLexicalService } from '../src/app/pages/translator/translation-editor/shared/project/pending-lexical-service';
 import { removeLexical } from '../src/app/pages/translator/translation-editor/shared/project/remove-lexical';
 import { composeVariationPieces, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
 import { getPresentationColor, getSerializedSegmentIndex } from '../src/app/pages/translator/translation-editor/shared/scripture-presentation-core';
@@ -40,6 +40,7 @@ const dataService = new ProjectDataService();
 const systemService = new SystemService();
 const segmentationChanges = new SegmentationChanges();
 const metadataService = new ProjectMetadataService(dataService, systemService, segmentationChanges);
+const pendingLexicalService = new PendingLexicalService(dataService, metadataService);
 const translationService = new ProjectCustomTranslationService(dataService, systemService);
 const interlinearService = new ProjectInterlinearService(dataService, systemService);
 const patternService = new PatternsService(segmentationChanges);
@@ -285,6 +286,7 @@ async function main(): Promise<void> {
     'remove-lexical': ['target', 'book'], 'clean-unused-lexical': ['target', 'book'],
     'read-lexical': ['target', 'book', 'chapter', 'verse'],
     'list-pending-lexicals': ['target', 'book', 'chapter'],
+    'count-pending-lexicals': ['target', 'book'],
     'next-pending-lexical': ['target', 'book', 'chapter', 'verse', 'segment'],
     'previous-pending-lexical': ['target', 'book', 'chapter', 'verse', 'segment'],
     'set-word-of-god': ['target', 'book', 'chapter', 'verse', 'segments'],
@@ -331,6 +333,7 @@ async function main(): Promise<void> {
       'clean-unused-lexical': 'Remove lexical entries unused in the book.',
       'read-lexical': 'Read verse segments and their lexical values.',
       'list-pending-lexicals': 'List pending lexical occurrences in a chapter.',
+      'count-pending-lexicals': 'Count pending lexical occurrences in each chapter of a book.',
       'next-pending-lexical': 'Find the next pending lexical occurrence.',
       'previous-pending-lexical': 'Find the previous pending lexical occurrence.',
       'set-word-of-god': 'Mark original segments as Word of God.',
@@ -724,29 +727,19 @@ async function main(): Promise<void> {
   }
   const { sourceBook, language } = await sourceData(project, source, book);
   const normalize = language.normalizeFn ?? ((value: string) => value);
+  if (command === 'count-pending-lexicals') {
+    expectPositionals(positional, 0);
+    const counts = pendingLexicalService.countByChapter(sourceBook, metadata, language);
+    outputList(counts, ['CHAPTER', 'PENDING'], counts.map(item => [item.chapter, item.pending]));
+    return;
+  }
   if (['list-pending-lexicals', 'next-pending-lexical', 'previous-pending-lexical'].includes(command)) {
     expectPositionals(positional, 0);
     const chapter = numberOption(options, 'chapter');
     const chapterData = sourceBook.chapters.find(item => item?.chapter === chapter);
     if (!chapterData) throw new Error(`Source chapter not found: ${chapter}`);
     const patterns = metadataService.parsePattern(metadata.patterns, language);
-    const fields = chapterData.verses.flatMap(verse =>
-      dataService.splitIntoMatrix(language, patterns, verse.text).flatMap((word, wordIndex) =>
-        word.segments.map(segment => {
-          const lexical = dataService.getLexical(metadata, language, segment.word, segment.morpheme);
-          return {
-            verse: verse.verse,
-            wordIndex,
-            segmentIndex: segment.index,
-            segment: segment.word,
-            key: normalize(segment.word),
-            morpheme: segment.morpheme,
-            lexicalRule: lexical.config,
-            pending: isPendingLexical(lexical.value)
-          };
-        })
-      )
-    );
+    const fields = pendingLexicalService.fields(chapterData, metadata, language, patterns);
     const pending = fields.filter(field => field.pending).map(({ pending: _pending, ...field }, index) => ({ number: index + 1, ...field }));
     const headers = ['#', 'VERSE', 'WORD', 'SEGMENT', 'TEXT', 'KEY', 'MORPHEME', 'RULE'];
     const row = (item: typeof pending[number]): Array<string | number> =>

@@ -7,11 +7,17 @@ import { ProjectStructureMetadata } from '@domain/project-structure-metadata-mod
 export type BookTarget = KeyMetadata | KeyInterlinear | KeyTranslation;
 export type BookTargetKind = 'metadata' | 'interlinear' | 'translation';
 
-export interface BookTargetAssociation {
-  target: BookTarget;
+export interface BookTargetAssociation<T extends BookTarget = BookTarget> {
+  target: T;
   sources: string[];
 }
 
+export function getBookTargetAssociationsFn(
+  structures: ProjectStructureMetadata[], kind: 'metadata'
+): BookTargetAssociation<KeyMetadata>[];
+export function getBookTargetAssociationsFn(
+  structures: ProjectStructureMetadata[], kind: BookTargetKind
+): BookTargetAssociation[];
 export function getBookTargetAssociationsFn(
   structures: ProjectStructureMetadata[], kind: BookTargetKind
 ): BookTargetAssociation[] {
