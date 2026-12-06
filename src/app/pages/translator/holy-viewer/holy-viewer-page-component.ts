@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Data, Params, Router } from '@angular/router';
 import { skip, Subscription } from 'rxjs';
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
@@ -20,6 +21,7 @@ import { ProjectNavigationToolbox } from '@shared/project-navigation-toolbox/pro
 import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
 import { getProjectFn } from '@shared/project/get-project-fn';
+import { loadSourceBookFn } from '@shared/project/load-source-book-fn';
 import { ProjectCustomTranslationService } from '../translation-editor/shared/project/project-custom-translation-service';
 import { ProjectDataService } from '../translation-editor/shared/project/project-data-service';
 import { ProjectInterlinearService } from '../translation-editor/shared/project/project-interlinear-service';
@@ -31,6 +33,7 @@ import {
   getSerializedSegmentIndex
 } from '../translation-editor/shared/scripture-presentation-core';
 import { HolyViewerComponent } from './holy-viewer-component';
+import { parsePassage, passageIncludes, PassagePart, PassagePosition, validatePassage } from './passage-reference';
 import {
   defaultHolyViewerCodexConfig,
   defaultHolyViewerConfig,
@@ -57,6 +60,13 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   settingsMessage = '';
   clipboardMessage = '';
   verses: HolyViewerVerse[] = [];
+  draftVerses: HolyViewerVerse[] | null = null;
+  availablePassagePositions: PassagePosition[] = [];
+  draftPassagePositions: PassagePosition[] | null = null;
+  draftBookLoading = false;
+  draftBookError = '';
+  books: Array<{ key: string; name: string }> = [];
+  currentBook = '';
   variationOptions: HolyViewerVariationOption[] = [];
   private current: CurrentChapter | null = null;
   private sourceBooks: Record<string, SourceBook> = {};
@@ -65,10 +75,12 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   private removeMenuListener: (() => void) | null = null;
   private routeSubscriptions = new Subscription();
   private settingsMessageTimeout: ReturnType<typeof setTimeout> | null = null;
+  private draftBookRequest = 0;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private http: HttpClient,
     private dataService: ProjectDataService,
     private metadataService: ProjectMetadataService,
     private interlinearService: ProjectInterlinearService,
@@ -91,7 +103,11 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
       }
     }));
     this.routeSubscriptions.add(this.route.queryParamMap.pipe(skip(1)).subscribe(params => {
-      this.selectNavigatedVerse(params.get('verse'), true);
+      if (params.get('passage') !== null) {
+        this.applyRequestedPassage(params.get('passage')!);
+      } else {
+        this.selectNavigatedVerse(params.get('verse'), true);
+      }
     }));
     void this.loadUserSettings();
     this.removeMenuListener = window.api.onOpenProjectMenuAction(action => {
@@ -103,6 +119,7 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.draftBookRequest++;
     this.removeMenuListener?.();
     this.routeSubscriptions.unsubscribe();
     this.clearSettingsMessageTimeout();
@@ -115,10 +132,30 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
     if (!book || !Number.isInteger(chapter) || chapter < 1) {
       throw new Error('Holy Viewer requires an open project and a valid book and chapter.');
     }
+    const navigated = this.current && (this.current.book !== book || this.current.chapter !== chapter);
     this.current = { book, chapter };
+    this.currentBook = book;
+    this.draftBookRequest++;
+    this.draftBookLoading = false;
+    this.draftBookError = '';
+    this.draftPassagePositions = null;
+    this.draftVerses = null;
     this.sourceBooks = data['sources'] ?? {};
     this.codices = this.route.parent?.snapshot.data['codex'] ?? data['codex'] ?? {};
+    const books = new Map<string, string>();
+    for (const structure of this.project!.structures) {
+      for (const [key, value] of Object.entries(this.codices[structure.source]?.books ?? {})) {
+        if (!books.has(key)) books.set(key, value.name);
+      }
+    }
+    this.books = Array.from(books, ([key, name]) => ({ key, name }));
     this.projectData = data['targets'] ?? {};
+    this.availablePassagePositions = this.project!.structures.flatMap(structure =>
+      (this.sourceBooks[structure.source]?.chapters ?? []).flatMap(item =>
+        item?.verses.map(verse => ({ chapter: item.chapter, verse: verse.verse })) ?? []));
+    if (navigated && this.config.passage !== undefined) {
+      this.config = { ...this.config, passage: String(chapter), passageBook: book };
+    }
     this.variationOptions = this.collectVariationOptions(this.project!.structures);
     this.buildVerses();
     this.applyRequestedVerse();
@@ -135,7 +172,21 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
         if (!this.isHolyViewerConfig(settings['holyViewer'])) {
           throw new Error('The saved Holy Viewer configuration is invalid.');
         }
-        this.config = this.mergeHolyViewerConfig(settings['holyViewer']);
+        let config = this.mergeHolyViewerConfig(settings['holyViewer']);
+        if (config.passage !== undefined) {
+          const error = validatePassage(config.passage, this.availablePassagePositions);
+          if (error && config.passageBook === this.current?.book) {
+            throw new Error(`The saved Holy Viewer passage is invalid: ${error}`);
+          }
+          if (config.passageBook !== this.current?.book ||
+              !parsePassage(config.passage).some(part => part.chapter === this.current?.chapter)) {
+            config = { ...config, passage: String(this.current!.chapter), passageBook: this.current!.book };
+          }
+        }
+        this.config = config;
+        if (config.passage !== undefined) {
+          this.buildVerses();
+        }
         this.applyRequestedVerse();
       }
       this.changeDetector.markForCheck();
@@ -172,12 +223,36 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   }
 
   private applyRequestedVerse(): void {
+    const passage = this.route.snapshot.queryParamMap.get('passage');
+    if (passage !== null) {
+      this.applyRequestedPassage(passage);
+      return;
+    }
     this.selectNavigatedVerse(this.route.snapshot.queryParamMap.get('verse'));
+  }
+
+  private applyRequestedPassage(passage: string): void {
+    const error = validatePassage(passage, this.availablePassagePositions);
+    if (error) {
+      console.error('Invalid Holy Viewer passage:', error);
+      this.showSettingsError(`Invalid passage: ${error}`);
+      return;
+    }
+    this.config = { ...this.config, passage, passageBook: this.current?.book };
+    this.buildVerses();
+    this.changeDetector.markForCheck();
   }
 
   private selectNavigatedVerse(value: string | null, allowScopeChange = false): void {
     const requestedVerse = Number(value);
-    if (Number.isInteger(requestedVerse) && this.verses.some(verse => verse.verse === requestedVerse)) {
+    if (Number.isInteger(requestedVerse) && this.availablePassagePositions.some(verse =>
+      verse.chapter === this.current?.chapter && verse.verse === requestedVerse)) {
+      if (this.config.passage !== undefined) {
+        this.config = { ...this.config, passage: `${this.current!.chapter}:${requestedVerse}`, passageBook: this.current!.book, verse: requestedVerse };
+        this.buildVerses();
+        this.changeDetector.markForCheck();
+        return;
+      }
       const inRange = requestedVerse >= Math.min(this.config.startVerse, this.config.endVerse)
         && requestedVerse <= Math.max(this.config.startVerse, this.config.endVerse);
       const leaveRange = allowScopeChange && this.config.scope === 'range' && !inRange;
@@ -192,19 +267,93 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  async onConfigChange(config: HolyViewerConfig): Promise<void> {
-    this.config = config;
+  async onConfigChange(config: HolyViewerConfig): Promise<boolean> {
+    const targetBook = config.passageBook ?? this.current?.book;
+    if (targetBook && targetBook !== this.current?.book) {
+      try {
+        const chapter = parsePassage(config.passage ?? '')[0].chapter;
+        const url = `/translator/preview/book/${encodeURIComponent(targetBook)}/chapter/${chapter}`
+          + `?passage=${encodeURIComponent(config.passage!)}`;
+        if (!await this.router.navigateByUrl(url)) throw new Error('The preview route was not activated.');
+      } catch (error) {
+        console.error('Unable to navigate to the selected book:', error);
+        this.showSettingsError('Unable to open the selected book. Check the console for details.');
+        return false;
+      }
+    }
+    this.config = { ...config, passageBook: targetBook };
+    this.buildVerses();
     this.clearSettingsMessage();
     if (!this.project) {
-      return;
+      return true;
     }
     try {
-      await this.userSettings.save(this.project, 'holyViewer', config);
+      await this.userSettings.save(this.project, 'holyViewer', this.config);
       this.changeDetector.markForCheck();
     } catch (error) {
       console.error('Unable to save project preview settings:', error);
       this.showSettingsError('Unable to save preview settings. Check the console for details.');
     }
+    return true;
+  }
+
+  async onBookConfigChange(request: { config: HolyViewerConfig; complete: (success: boolean) => void }): Promise<void> {
+    try {
+      request.complete(await this.onConfigChange(request.config));
+    } catch (error) {
+      console.error('Unable to apply the selected book:', error);
+      request.complete(false);
+    } finally {
+      this.changeDetector.markForCheck();
+    }
+  }
+
+  async onBookDraftChange(book: string): Promise<void> {
+    const request = ++this.draftBookRequest;
+    this.draftBookError = '';
+    this.draftPassagePositions = null;
+    if (book === this.current?.book) {
+      this.draftBookLoading = false;
+      return;
+    }
+    const project = this.project;
+    if (!project || !this.books.some(item => item.key === book)) {
+      this.draftBookError = 'The selected book is not available.';
+      this.draftBookLoading = false;
+      return;
+    }
+    this.draftBookLoading = true;
+    try {
+      const sources = [...new Set(project.structures.map(structure => structure.source))]
+        .filter(source => this.codices[source]?.books?.[book]);
+      const books = await Promise.all(sources.map(async source => {
+        const sourceBook = await loadSourceBookFn(this.http, project, source, book);
+        if (!sourceBook) throw new Error(`Unable to load ${book} for source "${source}".`);
+        return sourceBook;
+      }));
+      if (request !== this.draftBookRequest) return;
+      const positions = books.flatMap(sourceBook => sourceBook.chapters.flatMap(chapter =>
+        chapter?.verses.map(verse => ({ chapter: chapter.chapter, verse: verse.verse })) ?? []));
+      if (!positions.length) throw new Error(`No verses are available for ${book}.`);
+      this.draftPassagePositions = positions;
+    } catch (error) {
+      if (request !== this.draftBookRequest) return;
+      console.error('Unable to load the selected book:', error);
+      this.draftBookError = 'Unable to load the selected book. Check the console for details.';
+    } finally {
+      if (request === this.draftBookRequest) {
+        this.draftBookLoading = false;
+        this.changeDetector.markForCheck();
+      }
+    }
+  }
+
+  onPassageDraftChange(passage: string): void {
+    if (!this.project || !this.current || validatePassage(passage, this.availablePassagePositions)) return;
+    const current = this.current;
+    const parts = parsePassage(passage);
+    this.draftVerses = [...new Set(parts.map(part => part.chapter))].flatMap(chapter =>
+      this.project!.structures.flatMap(structure => this.buildStructureVerses(structure, { ...current, chapter }, parts)));
   }
 
   private showSettingsError(message: string): void {
@@ -235,9 +384,13 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
     if (!this.current) {
       return;
     }
-    const verse = this.config.verse;
+    const first = this.verses.find(verse => this.config.passage &&
+      parsePassage(this.config.passage).some(part => part.chapter === verse.chapter &&
+        (part.start === null || (verse.verse >= part.start && verse.verse <= part.end!))));
+    const chapter = first?.chapter ?? this.current.chapter;
+    const verse = first?.verse ?? this.config.verse;
     void this.router.navigateByUrl(
-      `/translator/book/${encodeURIComponent(this.current.book)}/chapter/${this.current.chapter}?verse=${verse}`
+      `/translator/book/${encodeURIComponent(this.current.book)}/chapter/${chapter}?verse=${verse}`
     );
   }
 
@@ -258,7 +411,13 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
     if (!this.project || !this.current) {
       return;
     }
-    this.verses = this.project.structures.flatMap(structure => this.buildStructureVerses(structure));
+    const parts = this.config.passage !== undefined ? parsePassage(this.config.passage) : undefined;
+    const chapters = parts
+      ? [...new Set(parts.map(part => part.chapter))]
+      : [this.current.chapter];
+    this.verses = chapters.flatMap(chapter => this.project!.structures.flatMap(structure =>
+      this.buildStructureVerses(structure, { ...this.current!, chapter }, parts)));
+    if (this.config.passage !== undefined) return;
     const firstVerse = this.verses[0]?.verse ?? 1;
     this.config = {
       ...this.config,
@@ -269,10 +428,11 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
   }
 
   private buildStructureVerses(
-    structure: Project['structures'][number]
+    structure: Project['structures'][number],
+    current: CurrentChapter,
+    parts?: PassagePart[]
   ): HolyViewerVerse[] {
     const project = this.project;
-    const current = this.current;
     if (!project || !current) {
       return [];
     }
@@ -298,7 +458,7 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
     const language = getProjectLanguageFn(project, languageName);
     const parsedPatterns = this.metadataService.parsePattern(metadata.patterns, language);
     const bookName = codex.books?.[current.book]?.name ?? current.book;
-    return chapter.verses.map(verse => {
+    return chapter.verses.filter(verse => !parts || passageIncludes(parts, { chapter: current.chapter, verse: verse.verse })).map(verse => {
       const associationScope = `${current.book}:${current.chapter}:${verse.verse}`;
       const matrix = this.dataService.splitIntoMatrix(language, parsedPatterns, verse.text);
       const lines: HolyViewerLine[] = [
@@ -345,7 +505,7 @@ export class HolyViewerPageComponent implements OnInit, OnDestroy {
       );
 
       return {
-        id: `${structure.source}-${verse.verse}`,
+        id: `${structure.source}-${current.chapter}-${verse.verse}`,
         bookName,
         chapter: current.chapter,
         verse: verse.verse,

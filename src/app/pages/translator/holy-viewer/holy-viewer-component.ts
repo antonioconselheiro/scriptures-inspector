@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { composeMixedVariationText, composeVariationPieces } from '../translation-editor/shared/project/translation-variations';
+import { parsePassage, passageIncludes, PassagePosition, validatePassage } from './passage-reference';
 import {
   defaultHolyViewerCodexConfig,
   defaultHolyViewerConfig,
@@ -26,6 +27,27 @@ export class HolyViewerComponent {
   verses: HolyViewerVerse[] = [];
 
   @Input()
+  availablePassagePositions: PassagePosition[] = [];
+
+  @Input()
+  draftVerses: HolyViewerVerse[] | null = null;
+
+  @Input()
+  books: Array<{ key: string; name: string }> = [];
+
+  @Input()
+  currentBook = '';
+
+  @Input()
+  draftPassagePositions: PassagePosition[] | null = null;
+
+  @Input()
+  draftBookLoading = false;
+
+  @Input()
+  draftBookError = '';
+
+  @Input()
   variationOptions: HolyViewerVariationOption[] = [];
 
   @Input({ required: true })
@@ -37,6 +59,15 @@ export class HolyViewerComponent {
   @Output()
   configChange = new EventEmitter<HolyViewerConfig>();
 
+  @Output()
+  passageDraftChange = new EventEmitter<string>();
+
+  @Output()
+  bookDraftChange = new EventEmitter<string>();
+
+  @Output()
+  bookConfigChange = new EventEmitter<{ config: HolyViewerConfig; complete: (success: boolean) => void }>();
+
   settingsOpen = false;
   draftConfig: HolyViewerConfig | null = null;
   activeCodex: string | null = null;
@@ -44,6 +75,78 @@ export class HolyViewerComponent {
   selectedVariationMode: Partial<Record<string, HolyViewerVariationMode>> = {};
   private draggedVariation: { source: string; target: string; id: string } | null = null;
   hoveredAssociations: string[] = [];
+  passageBuilderOpen = false;
+  applyingBook = false;
+  applyError = '';
+  passageRows: Array<{ chapter: number | null; start: number | null; end: number | null }> = [];
+  private indexedPositions: PassagePosition[] | null = null;
+  private positionIndexes = new Map<string, number>();
+
+  get passagePositions(): PassagePosition[] {
+    return this.availablePassagePositions.length ? this.availablePassagePositions : this.verses;
+  }
+
+  get passageError(): string {
+    if (this.draftConfig?.passage === undefined || this.draftBookLoading || this.draftBookError) return '';
+    return validatePassage(this.draftConfig.passage, this.draftPassagePositions ?? this.passagePositions);
+  }
+
+  togglePassageBuilder(): void {
+    if (this.passageBuilderOpen) {
+      this.passageBuilderOpen = false;
+      return;
+    }
+    this.openPassageBuilder();
+  }
+
+  openPassageBuilder(): void {
+    try {
+      this.passageRows = parsePassage(this.draftConfig?.passage ?? '').map(part => ({
+        chapter: part.chapter, start: part.start, end: part.end === part.start ? null : part.end
+      }));
+    } catch {
+      this.passageRows = [{ chapter: this.draftPassagePositions?.[0]?.chapter ?? this.verses[0]?.chapter ?? 1, start: null, end: null }];
+    }
+    this.passageBuilderOpen = true;
+  }
+
+  applyPassageBuilder(): void {
+    if (!this.draftConfig) return;
+    this.draftConfig.passage = this.passageRows.map(row =>
+      `${row.chapter ?? ''}${row.start === null && row.end === null ? '' : `:${row.start ?? ''}${row.end === null ? '' : `-${row.end}`}`}`
+    ).join('; ');
+    this.passageBuilderOpen = false;
+    this.notifyPassageDraft();
+  }
+
+  notifyPassageDraft(): void {
+    if (this.draftConfig?.passage && !this.passageError && !this.draftBookLoading && !this.draftBookError
+      && (!this.draftConfig.passageBook || this.draftConfig.passageBook === this.currentBook)) {
+      this.passageDraftChange.emit(this.draftConfig.passage);
+    }
+  }
+
+  selectDraftBook(book: string): void {
+    if (!this.draftConfig || this.draftConfig.passageBook === book) return;
+    this.applyError = '';
+    this.draftConfig.passageBook = book;
+    this.bookDraftChange.emit(book);
+  }
+
+  isOmissionBetween(previous: HolyViewerVerse, current: HolyViewerVerse): boolean {
+    if (!this.config.passage || (previous.chapter === current.chapter && previous.verse === current.verse)) return false;
+    const positions = this.passagePositions;
+    if (this.indexedPositions !== positions) {
+      this.indexedPositions = positions;
+      this.positionIndexes = new Map([...new Map(positions.map(item =>
+        [`${item.chapter}:${item.verse}`, item] as const)).values()]
+        .sort((a, b) => a.chapter - b.chapter || a.verse - b.verse)
+        .map((item, index) => [`${item.chapter}:${item.verse}`, index]));
+    }
+    const previousIndex = this.positionIndexes.get(`${previous.chapter}:${previous.verse}`);
+    const currentIndex = this.positionIndexes.get(`${current.chapter}:${current.verse}`);
+    return previousIndex !== undefined && currentIndex !== undefined && currentIndex > previousIndex + 1;
+  }
 
   get visibleVerses(): HolyViewerVerse[] {
     return this.versesForConfig(this.config);
@@ -58,6 +161,7 @@ export class HolyViewerComponent {
   }
 
   passageTitle(verse: HolyViewerVerse): string {
+    if (this.config.passage) return `${verse.bookName} ${this.config.passage}`;
     const chapter = `${verse.bookName} ${verse.chapter}`;
     if (this.config.scope === 'chapter') {
       return chapter;
@@ -71,16 +175,30 @@ export class HolyViewerComponent {
   }
 
   hasOmittedVersesBefore(displayed: HolyViewerVerse[]): boolean {
-    return this.config.scope === 'range' && displayed.length > 0
+    return !this.config.passage && this.config.scope === 'range' && displayed.length > 0
       && Math.min(...displayed.map(verse => verse.verse)) > 1;
   }
 
   hasOmittedVersesAfter(displayed: HolyViewerVerse[]): boolean {
-    return this.config.scope === 'range' && displayed.length > 0
+    return !this.config.passage && this.config.scope === 'range' && displayed.length > 0
       && Math.max(...displayed.map(verse => verse.verse)) < Math.max(...this.verses.map(verse => verse.verse));
   }
 
   private versesForConfig(config: HolyViewerConfig): HolyViewerVerse[] {
+    if (config.passage !== undefined) {
+      if (config === this.draftConfig && (this.passageError || this.draftBookLoading || this.draftBookError
+        || (config.passageBook && config.passageBook !== this.currentBook))) {
+        return this.draftVerses ?? this.verses;
+      }
+      try {
+        const parts = parsePassage(config.passage);
+        const verses = config === this.draftConfig ? (this.draftVerses ?? this.verses) : this.verses;
+        return verses.filter(verse => passageIncludes(parts, verse))
+          .sort((a, b) => a.chapter - b.chapter || a.verse - b.verse);
+      } catch {
+        return [];
+      }
+    }
     if (config.scope === 'verse') {
       return this.verses.filter(verse => verse.verse === config.verse);
     }
@@ -285,6 +403,15 @@ export class HolyViewerComponent {
       return;
     }
     this.draftConfig = structuredClone(this.config);
+    this.applyError = '';
+    this.draftConfig.passageBook = this.currentBook || this.draftConfig.passageBook;
+    if (this.currentBook) this.bookDraftChange.emit(this.currentBook);
+    if (this.draftConfig.passage === undefined) {
+      const chapter = this.verses[0]?.chapter ?? 1;
+      this.draftConfig.passage = this.draftConfig.scope === 'chapter' ? `${chapter}`
+        : this.draftConfig.scope === 'verse' ? `${chapter}:${this.draftConfig.verse}`
+        : `${chapter}:${Math.min(this.draftConfig.startVerse, this.draftConfig.endVerse)}-${Math.max(this.draftConfig.startVerse, this.draftConfig.endVerse)}`;
+    }
     this.draftConfig.fontSize ??= defaultHolyViewerConfig.fontSize;
     this.draftConfig.showLineLabels ??= true;
     this.draftConfig.textAlignment ??= 'left';
@@ -292,6 +419,7 @@ export class HolyViewerComponent {
     this.activeCodex = null;
     this.selectedVariationToAdd = {};
     this.selectedVariationMode = {};
+    this.notifyPassageDraft();
     for (const source of new Set(this.verses.flatMap(verse => verse.lines.map(line => line.source)))) {
       this.draftCodexConfig(source);
     }
@@ -299,16 +427,32 @@ export class HolyViewerComponent {
   }
 
   closeSettings(): void {
+    if (this.applyingBook) return;
     this.settingsOpen = false;
     this.draftConfig = null;
+    this.passageBuilderOpen = false;
   }
 
   saveSettings(): void {
-    if (!this.draftConfig || !this.validFontSize) {
+    if (!this.draftConfig || !this.validFontSize || this.passageError || this.draftBookLoading || this.draftBookError || this.applyingBook) {
       return;
     }
-    this.config = structuredClone(this.draftConfig);
-    this.configChange.emit(this.config);
+    const config = structuredClone(this.draftConfig);
+    if (this.currentBook && config.passageBook !== this.currentBook) {
+      this.applyingBook = true;
+      this.applyError = '';
+      this.bookConfigChange.emit({
+        config,
+        complete: success => {
+          this.applyingBook = false;
+          if (success) this.closeSettings();
+          else this.applyError = 'Unable to open the selected book. Check the console for details and try again.';
+        }
+      });
+      return;
+    }
+    this.config = config;
+    this.configChange.emit(config);
     this.closeSettings();
   }
 

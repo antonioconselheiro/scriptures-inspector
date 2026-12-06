@@ -31,10 +31,12 @@ import { removeLexical } from '../src/app/pages/translator/translation-editor/sh
 import { composeVariationPieces, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
 import { getPresentationColor, getSerializedSegmentIndex } from '../src/app/pages/translator/translation-editor/shared/scripture-presentation-core';
 import { SegmentationChanges } from '../src/app/pages/translator/translation-editor/shared/segmentation-changes';
+import { parsePassage, passageIncludes, validatePassage } from '../src/app/pages/translator/holy-viewer/passage-reference';
 
 type Kind = 'metadata' | 'interlinear' | 'translation';
 type Structure = ProjectStructureMetadata & { interlinearTarget?: string };
 type Options = Record<string, string>;
+type TranslationLine = { id: string; name: string; pieces: Array<{ text: string; color: number; wordOfGod?: boolean }> };
 
 const dataService = new ProjectDataService();
 const systemService = new SystemService();
@@ -49,7 +51,7 @@ function parseArgs(args: string[]): { command: string; options: Options; positio
   const command = args.shift() ?? 'help';
   const options: Options = {};
   const positional: string[] = [];
-  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope']);
+  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'passage', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope']);
   while (args.length) {
     const arg = args.shift()!;
     if (!arg.startsWith('--')) {
@@ -255,6 +257,20 @@ function output(value: unknown): void {
   console.log(JSON.stringify(value, null, 2));
 }
 
+function printTranslationLines(lines: TranslationLine[], mode: string): void {
+  const colors = ['211;1;1', '236;106;0', '206;203;0', '77;187;5', '1;146;165', '59;0;168', '206;1;179'];
+  for (const line of lines) {
+    const text = line.pieces.map(piece => {
+      const rgb = mode === 'wordOfGod' ? (piece.wordOfGod ? '255;0;0' : '')
+        : (piece.color ? colors[piece.color - 1] : '');
+      if (!rgb || process.env['NO_COLOR']) return piece.text;
+      const content = mode === 'wordOfGod' ? piece.text.replace(/ +$/, '') : piece.text;
+      return content ? `\x1b[38;2;${rgb}m${content}\x1b[0m${piece.text.slice(content.length)}` : piece.text;
+    }).join('');
+    console.log(`${line.name}: ${text}`);
+  }
+}
+
 function outputList(value: unknown, headers: string[], rows: Array<Array<string | number>>): void {
   if (!process.stdout.isTTY) {
     output(value);
@@ -278,7 +294,7 @@ async function main(): Promise<void> {
     'read-interlinear': ['target', 'book', 'chapter', 'verse'],
     'list-variations': ['target', 'book'], 'add-variations': ['target', 'book'],
     'remove-variations': ['target', 'book', 'variations'],
-    'read-translation': ['target', 'book', 'chapter', 'verse', 'variations', 'origin', 'mode', 'variation-mode'],
+    'read-translation': ['target', 'book', 'chapter', 'verse', 'passage', 'variations', 'origin', 'mode', 'variation-mode'],
     'list-patterns': ['target', 'book'], 'set-pattern': ['target', 'book'],
     'remove-pattern': ['target', 'book'], 'set-distinct-pattern': ['target', 'book', 'scope'],
     'remove-distinct-pattern': ['target', 'book', 'scope'], 'list-lexicals': ['target', 'book'],
@@ -323,7 +339,7 @@ async function main(): Promise<void> {
       'list-targets': 'List targets by type.', 'read-metadata': 'Read verse metadata.',
       'read-interlinear': 'Read verse interlinear mappings.', 'list-variations': 'List variation IDs and names.',
       'add-variations': 'Create a variation: <name>.', 'remove-variations': 'Remove variations by comma-separated IDs.',
-      'rename-variation': 'Rename a variation: <name>.', 'read-translation': 'Display source and translation with ordered --variations ID[:overwrite|merge],...; --mode prismatic (default) or wordOfGod; --variation-mode sets the default for IDs without a mode (overwrite by default).',
+      'rename-variation': 'Rename a variation: <name>.', 'read-translation': 'Display source and translation for --chapter and --verse or an ordered --passage; supports --variations ID[:overwrite|merge],... and --mode prismatic or wordOfGod.',
       'list-patterns': 'List morphological patterns.', 'set-pattern': 'Add a pattern: <text> <prefix|suffix|lexeme>.',
       'remove-pattern': 'Remove a pattern: <text> <prefix|suffix|lexeme>.', 'list-lexicals': 'List lexical entries.',
       'set-distinct-pattern': 'Set a contextual pattern: <context> <prefix|suffix> <text> [--scope segment|word].',
@@ -361,7 +377,7 @@ async function main(): Promise<void> {
     if (!names.every(name => Object.hasOwn(commandOptions, name))) throw new Error(`Unknown command: ${names[0]}`);
     console.log('Usage: si <command> [arguments] [--project DIRECTORY] [options]\n');
     for (const name of names) {
-      const optional = name === 'read-translation' ? ['variations', 'origin', 'mode', 'variation-mode']
+      const optional = name === 'read-translation' ? ['chapter', 'verse', 'passage', 'variations', 'origin', 'mode', 'variation-mode']
         : name === 'read-all-translations' ? ['origin', 'mode']
         : name === 'set-distinct-pattern' || name === 'remove-distinct-pattern' ? ['scope']
         : name === 'next-pending-lexical' || name === 'previous-pending-lexical' ? ['verse', 'segment'] : [];
@@ -461,218 +477,245 @@ async function main(): Promise<void> {
         : (options['variations'] ? ids(options).map(id => ({ id, mode: 'overwrite' as const })) : []);
       for (const { id } of selected) if (!translation.variations[id]) throw new Error(`Unknown variation: ${id}`);
       const { sourceBook, language } = await sourceData(project, source, book);
-      const index = findSourceVerse(sourceBook, numberOption(options, 'chapter'), numberOption(options, 'verse'));
-      const sourceVerse = sourceBook.chapters[index.chapterIndex].verses[index.verseIndex];
-      const current = { book, chapter: numberOption(options, 'chapter') };
-      const needsMetadata = ['derivate-translation-from-lexical', 'list-scriptures', 'read-translation', 'read-all-translations', 'set-translation-scripture'].includes(command);
-      const metadataTargets = needsMetadata
-        ? [...new Set(structures(project).filter(item => item.source === source && item.customTranslationTarget === target).map(item => item.metadataTarget))]
-        : [];
-      if (needsMetadata && metadataTargets.length !== 1) throw new Error(`Cannot determine unique metadata target for ${target}`);
-      const metaTarget = needsMetadata ? identifier(metadataTargets[0], 'target') : '';
-      const bookMetadata = needsMetadata ? await loadTarget<BookMetadataTarget>(path.join(project.path, 'targets', metaTarget, `${book}.json`), () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} })) : null;
-      const words = bookMetadata ? dataService.splitIntoMatrix(language, metadataService.parsePattern(bookMetadata.patterns, language), sourceVerse.text) : [];
-      if (command === 'derivate-translation-from-lexical') {
-        if (!bookMetadata) throw new Error('Metadata not available');
-        await translationService.derivateAllToCustom(sourceBook, sourceVerse, language, language, { lexical: bookMetadata.lexical, patterns: metadataService.parsePattern(bookMetadata.patterns, language) }, translation, current);
-        await save(file, translation);
-        output(translation.chapters[index.chapterIndex].verses[index.verseIndex]);
-        return;
-      }
-      if (command === 'set-translation') {
-        translationService.updateCustomTranslation(sourceBook, sourceVerse, { value: positional[0] }, translation, current);
-        await save(file, translation);
-        output(translation.chapters[index.chapterIndex].verses[index.verseIndex]);
-        return;
-      }
-      const scriptures = words.flatMap(word => word.segments.map(segment => ({ index: segment.index, text: segment.word, value: dataService.castSegmentIntoMetadataIndexSerialized(language, segment) })));
-      if (command === 'list-scriptures') {
-        outputList(scriptures, ['INDEX', 'SEGMENT', 'VALUE'], scriptures.map(item => [item.index, item.text, item.value]));
-        return;
-      }
-      const verse = translation.chapters[index.chapterIndex]?.verses[index.verseIndex];
-      if (!verse) throw new Error('Translation verse not found');
-      if (command === 'list-translation-spans') {
-        const spans = translationService.splitCustomTranslation(verse).map((piece, span) => ({ span, text: piece.segment, size: verse.metadata[span]?.size ?? null, scripture: verse.metadata[span]?.value ?? '', isWordOfGod: verse.metadata[span]?.isWordOfGod ?? false }));
-        outputList(spans, ['SPAN', 'TEXT', 'SIZE', 'SCRIPTURE', 'WORD OF GOD'], spans.map(item => [item.span, item.text, item.size ?? '', item.scripture, String(item.isWordOfGod)]));
-        return;
-      }
-      if (command === 'read-all-translations' || command === 'read-translation') {
-        const mode = options['mode'] ?? 'prismatic';
-        if (mode !== 'prismatic' && mode !== 'wordOfGod') throw new Error(`Invalid --mode: ${mode}; use prismatic or wordOfGod`);
-        const pathToSource = structurePath(project, target, options['origin']);
-        const mappings = await Promise.all(pathToSource.slice(1).map(async (item, i) => {
-          if (!item.interlinearTarget) throw new Error(`Missing interlinear target for ${item.source}`);
-          const targetFile = path.join(project.path, 'targets', identifier(item.interlinearTarget, 'target'), `${book}.json`);
-          return { origin: pathToSource[i].source, target: await loadTarget<InterlinearTarget>(targetFile, () => ({})) };
-        }));
-        const color = (segmentIndex: number): number => {
-          let chapter = current.chapter;
-          let verseNumber = sourceVerse.verse;
-          let currentIndex = segmentIndex;
-          for (const mapping of mappings.slice().reverse()) {
-            const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === chapter);
-            const mappedVerse = mappedChapter?.verses.find(item => item?.verse === verseNumber);
-            const mappedWord = mappedVerse?.words?.[currentIndex];
-            if (!mappedChapter || !mappedVerse || !mappedWord || !Number.isInteger(mappedWord.originIndex) || mappedWord.originIndex < 0) return 0;
-            currentIndex = mappedWord.originIndex;
-            chapter = mappedVerse.originChapter ?? mappedChapter.origin;
-            verseNumber = mappedVerse.originVerse;
-          }
-          return Number(getPresentationColor(currentIndex));
-        };
-        const ancestorData = mode === 'wordOfGod' ? await Promise.all(pathToSource.slice(0, -1).map(async item => {
-          const [data, metadata] = await Promise.all([
-            sourceData(project, item.source, book),
-            loadTarget<BookMetadataTarget>(
-              path.join(project.path, 'targets', identifier(item.metadataTarget, 'target'), `${book}.json`),
-              () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} })
-            )
-          ]);
-          return { ...data, metadata };
-        })) : [];
-        const matrices = new Map<string, ReturnType<ProjectDataService['splitIntoMatrix']>>();
-        const inheritedWordOfGod = (level: number, segmentIndex: number, chapter: number, verseNumber: number): boolean => {
-          if (level === 0) return false;
-          const mapping = mappings[level - 1];
-          const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === chapter);
-          const mappedVerse = mappedChapter?.verses.find(item => item?.verse === verseNumber);
-          const mappedWord = mappedVerse?.words?.[segmentIndex];
-          if (!mappedChapter || !mappedVerse || !mappedWord || !Number.isInteger(mappedWord.originIndex) || mappedWord.originIndex < 0) return false;
-          const parentChapter = mappedVerse.originChapter ?? mappedChapter.origin;
-          const parentVerse = mappedVerse.originVerse;
-          const parent = ancestorData[level - 1];
-          const key = `${level - 1}:${parentChapter}:${parentVerse}`;
-          let matrix = matrices.get(key);
-          if (!matrix) {
-            const parentIndex = findSourceVerse(parent.sourceBook, parentChapter, parentVerse);
-            const parentText = parent.sourceBook.chapters[parentIndex.chapterIndex].verses[parentIndex.verseIndex].text;
-            matrix = dataService.splitIntoMatrix(parent.language, metadataService.parsePattern(parent.metadata.patterns, parent.language), parentText);
-            matrices.set(key, matrix);
-          }
-          const word = matrix.find(item => item.segments.some(segment => segment.index === mappedWord.originIndex));
-          return Boolean(word && (
-            metadataService.getScriptureMetadataWordOfGod(parent.metadata, parent.language, { book, chapter: parentChapter }, parentVerse, word)
-            || word.segments.some(segment => inheritedWordOfGod(level - 1, segment.index, parentChapter, parentVerse))
-          ));
-        };
-        const level = pathToSource.length - 1;
-        const fromRelated = (segmentIndex: number) => inheritedWordOfGod(level, segmentIndex, current.chapter, sourceVerse.verse);
-        const ownWordOfGod = (word: typeof words[number]) => bookMetadata !== null && metadataService.getScriptureMetadataWordOfGod(bookMetadata, language, current, sourceVerse.verse, word);
-        const original = words.flatMap(word => [
-          ...word.segments.map(segment => ({
-            text: segment.word, color: color(segment.index),
-            ...(mode === 'wordOfGod' ? { wordOfGod: ownWordOfGod({ segments: [segment] }) || fromRelated(segment.index) } : {})
-          })),
-          ...(word.separator ? [{ text: word.separator, color: 0, ...(mode === 'wordOfGod' ? { wordOfGod: false } : {}) }] : [])
-        ]);
-        const pieces = translationService.splitCustomTranslation(verse);
-        const buildLine = (selections: VariationSelection[]) => {
-          const inputs = pieces.map((piece, i) => ({
-            text: piece.segment,
-            variations: Object.fromEntries(selections.map(({ id }) => [id, verse.variations?.[id]?.[String(i)]]))
-          }));
-          const resolved = composeVariationPieces(inputs.flatMap((piece, i) => [
-            piece,
-            ...(pieces[i].hasTrailingSpace ? [{ text: ' ', variations: {} }] : [])
-          ]), selections);
-          let cursor = 0;
-          return pieces.map((piece, i) => {
-            const linked = getSerializedSegmentIndex(verse.metadata[i]?.value ?? '');
-            const sourceWord = linked === null ? undefined : words.find(word => word.segments.some(segment => segment.index === linked));
-            const text = resolved[cursor++].text + (piece.hasTrailingSpace ? resolved[cursor++].text : '');
-            return {
-              text,
-              color: linked === null ? 0 : color(linked),
-              ...(mode === 'wordOfGod' ? {
-                wordOfGod: Boolean(verse.metadata[i]?.isWordOfGod)
-                  || Boolean(sourceWord && ownWordOfGod(sourceWord))
-                  || (linked !== null && fromRelated(linked))
-              } : {})
-            };
-          });
-        };
-        const lines = [
-          { id: 'original', name: source, pieces: original },
-          { id: 'custom', name: 'Custom translation', pieces: buildLine(command === 'read-translation' ? selected : []) },
-          ...(command === 'read-all-translations'
-            ? Object.entries(translation.variations).map(([id, variation]) => ({ id, name: variation.name, pieces: buildLine([{ id, mode: 'overwrite' }]) }))
-            : [])
-        ];
-        if (!process.stdout.isTTY) output(lines);
-        else {
-          const colors = ['211;1;1', '236;106;0', '206;203;0', '77;187;5', '1;146;165', '59;0;168', '206;1;179'];
-          for (const line of lines) {
-            const text = line.pieces.map(piece => {
-              const rgb = mode === 'wordOfGod'
-                ? (piece.wordOfGod ? '255;0;0' : '')
-                : (piece.color ? colors[piece.color - 1] : '');
-              if (!rgb || process.env['NO_COLOR']) return piece.text;
-              const content = mode === 'wordOfGod' ? piece.text.replace(/ +$/, '') : piece.text;
-              return content ? `\x1b[38;2;${rgb}m${content}\x1b[0m${piece.text.slice(content.length)}` : piece.text;
-            }).join('');
-            console.log(`${line.name}: ${text}`);
-          }
+      const positions = sourceBook.chapters.flatMap(chapter => chapter?.verses.map(verse =>
+        ({ chapter: chapter.chapter, verse: verse.verse })) ?? [])
+        .sort((a, b) => a.chapter - b.chapter || a.verse - b.verse);
+      let selectedPositions: typeof positions;
+      if (command === 'read-translation' && options['passage'] !== undefined) {
+        if (options['chapter'] !== undefined || options['verse'] !== undefined) {
+          throw new Error('--passage cannot be combined with --chapter or --verse');
         }
-        return;
+        const error = validatePassage(options['passage'], positions);
+        if (error) throw new Error(`Invalid --passage: ${error}`);
+        const parts = parsePassage(options['passage']);
+        selectedPositions = positions.filter(position => passageIncludes(parts, position));
+      } else {
+        selectedPositions = [{ chapter: numberOption(options, 'chapter'), verse: numberOption(options, 'verse') }];
       }
-      if (['set-translation-size', 'remove-translation-span', 'set-translation-scripture', 'set-translation-word-of-god', 'remove-translation-word-of-god', 'set-variation-value', 'remove-variation-value', 'list-variation-suggestions'].includes(command)) {
-        const span = indexOption(options, 'span');
-        const pieces = translationService.splitCustomTranslation(verse);
-        if (span >= pieces.length) throw new Error(`Unknown translation span: ${span}`);
-        if (command === 'list-variation-suggestions') {
-          const id = required(options, 'variation');
-          if (!Object.hasOwn(translation.variations, id)) throw new Error(`Unknown variation: ${id}`);
-          const suggestions = translationService.getVariationDataListOptions(translation, verse.metadata[span]?.value ?? '', id);
-          outputList(suggestions, ['VALUE'], suggestions.map(value => [value]));
+      const passageResults: Array<{ chapter: number; verse: number; omissionBefore: boolean; lines: TranslationLine[] }> = [];
+      let cachedMetadata: BookMetadataTarget | null | undefined;
+      for (const [positionIndex, position] of selectedPositions.entries()) {
+        const index = findSourceVerse(sourceBook, position.chapter, position.verse);
+        const sourceVerse = sourceBook.chapters[index.chapterIndex].verses[index.verseIndex];
+        const current = { book, chapter: position.chapter };
+        const needsMetadata = ['derivate-translation-from-lexical', 'list-scriptures', 'read-translation', 'read-all-translations', 'set-translation-scripture'].includes(command);
+        const metadataTargets = needsMetadata
+          ? [...new Set(structures(project).filter(item => item.source === source && item.customTranslationTarget === target).map(item => item.metadataTarget))]
+          : [];
+        if (needsMetadata && metadataTargets.length !== 1) throw new Error(`Cannot determine unique metadata target for ${target}`);
+        const metaTarget = needsMetadata ? identifier(metadataTargets[0], 'target') : '';
+        const bookMetadata = cachedMetadata === undefined
+          ? (needsMetadata ? await loadTarget<BookMetadataTarget>(path.join(project.path, 'targets', metaTarget, `${book}.json`), () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} })) : null)
+          : cachedMetadata;
+        cachedMetadata = bookMetadata;
+        const words = bookMetadata ? dataService.splitIntoMatrix(language, metadataService.parsePattern(bookMetadata.patterns, language), sourceVerse.text) : [];
+        if (command === 'derivate-translation-from-lexical') {
+          if (!bookMetadata) throw new Error('Metadata not available');
+          await translationService.derivateAllToCustom(sourceBook, sourceVerse, language, language, { lexical: bookMetadata.lexical, patterns: metadataService.parsePattern(bookMetadata.patterns, language) }, translation, current);
+          await save(file, translation);
+          output(translation.chapters[index.chapterIndex].verses[index.verseIndex]);
           return;
         }
-        if (command === 'set-translation-size') {
-          const size = indexOption(options, 'size');
-          if (!size) throw new Error('Size must be positive; use remove-translation-span to remove a span');
-          let start = 0;
-          for (const metadata of verse.metadata.slice(0, span)) {
-            start += metadata.size;
-            start += verse.text.slice(start).match(/^ */)?.[0].length ?? 0;
-          }
-          const available = verse.text.length - start;
-          if (size > available) throw new Error(`Size exceeds remaining translation text (${available} UTF-16 units)`);
-          translationService.onChangeWordSpan(current, verse, span, { value: String(size) });
-        } else if (command === 'remove-translation-span') {
-          if (!verse.metadata[span]) throw new Error('Translation span has no metadata to remove');
-          translationService.removeWordSpan(current, verse, span);
-        } else if (command === 'set-translation-scripture') {
-          const value = required(options, 'scripture');
-          if (value !== 'none' && !scriptures.some(item => item.value === value)) throw new Error(`Unknown scripture: ${value}`);
-          if (!verse.metadata[span]) throw new Error('Set the span size before assigning a scripture');
-          translationService.saveCustomTranslationInterlinearMetadata(sourceBook, sourceVerse, translation, current, value === 'none' ? '' : value, span);
-        } else if (command === 'set-translation-word-of-god' || command === 'remove-translation-word-of-god') {
-          if (!verse.metadata[span]) throw new Error('Set the span size before changing its Word of God override');
-          translationService.setAsWordOfGodOverriding(sourceBook, sourceVerse, translation, current, command === 'set-translation-word-of-god', span);
-        } else {
-          const id = required(options, 'variation');
-          if (!Object.hasOwn(translation.variations, id)) throw new Error(`Unknown variation: ${id}`);
-          translationService.updateVariationValue(current, span, verse.variations, id, command === 'set-variation-value' ? positional[0] : '');
+        if (command === 'set-translation') {
+          translationService.updateCustomTranslation(sourceBook, sourceVerse, { value: positional[0] }, translation, current);
+          await save(file, translation);
+          output(translation.chapters[index.chapterIndex].verses[index.verseIndex]);
+          return;
         }
-        await save(file, translation);
-        output({ span, metadata: verse.metadata[span] ?? null, variations: verse.variations });
-        return;
-      }
-      if (command === 'clean-translation' || command === 'clean-translation-interlinear' || command === 'clean-translation-variation') {
-        if (command === 'clean-translation') {
-          translationService.cleanCustomTranslation(sourceBook, { value: verse.text }, translation, current, sourceVerse);
-        } else if (command === 'clean-translation-interlinear') {
-          translationService.cleanInterlinear(sourceBook, translation, current, sourceVerse);
-        } else {
-          const selectedIds = ids(options);
-          for (const id of selectedIds) if (!translation.variations[id]) throw new Error(`Unknown variation: ${id}`);
+        const scriptures = words.flatMap(word => word.segments.map(segment => ({ index: segment.index, text: segment.word, value: dataService.castSegmentIntoMetadataIndexSerialized(language, segment) })));
+        if (command === 'list-scriptures') {
+          outputList(scriptures, ['INDEX', 'SEGMENT', 'VALUE'], scriptures.map(item => [item.index, item.text, item.value]));
+          return;
+        }
+        const verse = translation.chapters[index.chapterIndex]?.verses[index.verseIndex];
+        if (!verse) throw new Error('Translation verse not found');
+        if (command === 'list-translation-spans') {
+          const spans = translationService.splitCustomTranslation(verse).map((piece, span) => ({ span, text: piece.segment, size: verse.metadata[span]?.size ?? null, scripture: verse.metadata[span]?.value ?? '', isWordOfGod: verse.metadata[span]?.isWordOfGod ?? false }));
+          outputList(spans, ['SPAN', 'TEXT', 'SIZE', 'SCRIPTURE', 'WORD OF GOD'], spans.map(item => [item.span, item.text, item.size ?? '', item.scripture, String(item.isWordOfGod)]));
+          return;
+        }
+        if (command === 'read-all-translations' || command === 'read-translation') {
+          const mode = options['mode'] ?? 'prismatic';
+          if (mode !== 'prismatic' && mode !== 'wordOfGod') throw new Error(`Invalid --mode: ${mode}; use prismatic or wordOfGod`);
+          const pathToSource = structurePath(project, target, options['origin']);
+          const mappings = await Promise.all(pathToSource.slice(1).map(async (item, i) => {
+            if (!item.interlinearTarget) throw new Error(`Missing interlinear target for ${item.source}`);
+            const targetFile = path.join(project.path, 'targets', identifier(item.interlinearTarget, 'target'), `${book}.json`);
+            return { origin: pathToSource[i].source, target: await loadTarget<InterlinearTarget>(targetFile, () => ({})) };
+          }));
+          const color = (segmentIndex: number): number => {
+            let chapter = current.chapter;
+            let verseNumber = sourceVerse.verse;
+            let currentIndex = segmentIndex;
+            for (const mapping of mappings.slice().reverse()) {
+              const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === chapter);
+              const mappedVerse = mappedChapter?.verses.find(item => item?.verse === verseNumber);
+              const mappedWord = mappedVerse?.words?.[currentIndex];
+              if (!mappedChapter || !mappedVerse || !mappedWord || !Number.isInteger(mappedWord.originIndex) || mappedWord.originIndex < 0) return 0;
+              currentIndex = mappedWord.originIndex;
+              chapter = mappedVerse.originChapter ?? mappedChapter.origin;
+              verseNumber = mappedVerse.originVerse;
+            }
+            return Number(getPresentationColor(currentIndex));
+          };
+          const ancestorData = mode === 'wordOfGod' ? await Promise.all(pathToSource.slice(0, -1).map(async item => {
+            const [data, metadata] = await Promise.all([
+              sourceData(project, item.source, book),
+              loadTarget<BookMetadataTarget>(
+                path.join(project.path, 'targets', identifier(item.metadataTarget, 'target'), `${book}.json`),
+                () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} })
+              )
+            ]);
+            return { ...data, metadata };
+          })) : [];
+          const matrices = new Map<string, ReturnType<ProjectDataService['splitIntoMatrix']>>();
+          const inheritedWordOfGod = (level: number, segmentIndex: number, chapter: number, verseNumber: number): boolean => {
+            if (level === 0) return false;
+            const mapping = mappings[level - 1];
+            const mappedChapter = mapping.target[mapping.origin]?.chapters.find(item => item?.chapter === chapter);
+            const mappedVerse = mappedChapter?.verses.find(item => item?.verse === verseNumber);
+            const mappedWord = mappedVerse?.words?.[segmentIndex];
+            if (!mappedChapter || !mappedVerse || !mappedWord || !Number.isInteger(mappedWord.originIndex) || mappedWord.originIndex < 0) return false;
+            const parentChapter = mappedVerse.originChapter ?? mappedChapter.origin;
+            const parentVerse = mappedVerse.originVerse;
+            const parent = ancestorData[level - 1];
+            const key = `${level - 1}:${parentChapter}:${parentVerse}`;
+            let matrix = matrices.get(key);
+            if (!matrix) {
+              const parentIndex = findSourceVerse(parent.sourceBook, parentChapter, parentVerse);
+              const parentText = parent.sourceBook.chapters[parentIndex.chapterIndex].verses[parentIndex.verseIndex].text;
+              matrix = dataService.splitIntoMatrix(parent.language, metadataService.parsePattern(parent.metadata.patterns, parent.language), parentText);
+              matrices.set(key, matrix);
+            }
+            const word = matrix.find(item => item.segments.some(segment => segment.index === mappedWord.originIndex));
+            return Boolean(word && (
+              metadataService.getScriptureMetadataWordOfGod(parent.metadata, parent.language, { book, chapter: parentChapter }, parentVerse, word)
+              || word.segments.some(segment => inheritedWordOfGod(level - 1, segment.index, parentChapter, parentVerse))
+            ));
+          };
+          const level = pathToSource.length - 1;
+          const fromRelated = (segmentIndex: number) => inheritedWordOfGod(level, segmentIndex, current.chapter, sourceVerse.verse);
+          const ownWordOfGod = (word: typeof words[number]) => bookMetadata !== null && metadataService.getScriptureMetadataWordOfGod(bookMetadata, language, current, sourceVerse.verse, word);
+          const original = words.flatMap(word => [
+            ...word.segments.map(segment => ({
+              text: segment.word, color: color(segment.index),
+              ...(mode === 'wordOfGod' ? { wordOfGod: ownWordOfGod({ segments: [segment] }) || fromRelated(segment.index) } : {})
+            })),
+            ...(word.separator ? [{ text: word.separator, color: 0, ...(mode === 'wordOfGod' ? { wordOfGod: false } : {}) }] : [])
+          ]);
           const pieces = translationService.splitCustomTranslation(verse);
-          for (const id of selectedIds) {
-            for (let i = 0; i < pieces.length; i++) translationService.updateVariationValue(current, i, verse.variations, id, '');
+          const buildLine = (selections: VariationSelection[]) => {
+            const inputs = pieces.map((piece, i) => ({
+              text: piece.segment,
+              variations: Object.fromEntries(selections.map(({ id }) => [id, verse.variations?.[id]?.[String(i)]]))
+            }));
+            const resolved = composeVariationPieces(inputs.flatMap((piece, i) => [
+              piece,
+              ...(pieces[i].hasTrailingSpace ? [{ text: ' ', variations: {} }] : [])
+            ]), selections);
+            let cursor = 0;
+            return pieces.map((piece, i) => {
+              const linked = getSerializedSegmentIndex(verse.metadata[i]?.value ?? '');
+              const sourceWord = linked === null ? undefined : words.find(word => word.segments.some(segment => segment.index === linked));
+              const text = resolved[cursor++].text + (piece.hasTrailingSpace ? resolved[cursor++].text : '');
+              return {
+                text,
+                color: linked === null ? 0 : color(linked),
+                ...(mode === 'wordOfGod' ? {
+                  wordOfGod: Boolean(verse.metadata[i]?.isWordOfGod)
+                    || Boolean(sourceWord && ownWordOfGod(sourceWord))
+                    || (linked !== null && fromRelated(linked))
+                } : {})
+              };
+            });
+          };
+          const lines = [
+            { id: 'original', name: source, pieces: original },
+            { id: 'custom', name: 'Custom translation', pieces: buildLine(command === 'read-translation' ? selected : []) },
+            ...(command === 'read-all-translations'
+              ? Object.entries(translation.variations).map(([id, variation]) => ({ id, name: variation.name, pieces: buildLine([{ id, mode: 'overwrite' }]) }))
+              : [])
+          ];
+          if (options['passage'] !== undefined) {
+            const previous = selectedPositions[positionIndex - 1];
+            const previousIndex = previous ? positions.findIndex(item =>
+              item.chapter === previous.chapter && item.verse === previous.verse) : -1;
+            const currentIndex = positions.findIndex(item => item.chapter === position.chapter && item.verse === position.verse);
+            passageResults.push({ ...position, omissionBefore: Boolean(previous && currentIndex > previousIndex + 1), lines });
+            continue;
+          }
+          if (!process.stdout.isTTY) output(lines);
+          else printTranslationLines(lines, mode);
+          return;
+        }
+        if (['set-translation-size', 'remove-translation-span', 'set-translation-scripture', 'set-translation-word-of-god', 'remove-translation-word-of-god', 'set-variation-value', 'remove-variation-value', 'list-variation-suggestions'].includes(command)) {
+          const span = indexOption(options, 'span');
+          const pieces = translationService.splitCustomTranslation(verse);
+          if (span >= pieces.length) throw new Error(`Unknown translation span: ${span}`);
+          if (command === 'list-variation-suggestions') {
+            const id = required(options, 'variation');
+            if (!Object.hasOwn(translation.variations, id)) throw new Error(`Unknown variation: ${id}`);
+            const suggestions = translationService.getVariationDataListOptions(translation, verse.metadata[span]?.value ?? '', id);
+            outputList(suggestions, ['VALUE'], suggestions.map(value => [value]));
+            return;
+          }
+          if (command === 'set-translation-size') {
+            const size = indexOption(options, 'size');
+            if (!size) throw new Error('Size must be positive; use remove-translation-span to remove a span');
+            let start = 0;
+            for (const metadata of verse.metadata.slice(0, span)) {
+              start += metadata.size;
+              start += verse.text.slice(start).match(/^ */)?.[0].length ?? 0;
+            }
+            const available = verse.text.length - start;
+            if (size > available) throw new Error(`Size exceeds remaining translation text (${available} UTF-16 units)`);
+            translationService.onChangeWordSpan(current, verse, span, { value: String(size) });
+          } else if (command === 'remove-translation-span') {
+            if (!verse.metadata[span]) throw new Error('Translation span has no metadata to remove');
+            translationService.removeWordSpan(current, verse, span);
+          } else if (command === 'set-translation-scripture') {
+            const value = required(options, 'scripture');
+            if (value !== 'none' && !scriptures.some(item => item.value === value)) throw new Error(`Unknown scripture: ${value}`);
+            if (!verse.metadata[span]) throw new Error('Set the span size before assigning a scripture');
+            translationService.saveCustomTranslationInterlinearMetadata(sourceBook, sourceVerse, translation, current, value === 'none' ? '' : value, span);
+          } else if (command === 'set-translation-word-of-god' || command === 'remove-translation-word-of-god') {
+            if (!verse.metadata[span]) throw new Error('Set the span size before changing its Word of God override');
+            translationService.setAsWordOfGodOverriding(sourceBook, sourceVerse, translation, current, command === 'set-translation-word-of-god', span);
+          } else {
+            const id = required(options, 'variation');
+            if (!Object.hasOwn(translation.variations, id)) throw new Error(`Unknown variation: ${id}`);
+            translationService.updateVariationValue(current, span, verse.variations, id, command === 'set-variation-value' ? positional[0] : '');
+          }
+          await save(file, translation);
+          output({ span, metadata: verse.metadata[span] ?? null, variations: verse.variations });
+          return;
+        }
+        if (command === 'clean-translation' || command === 'clean-translation-interlinear' || command === 'clean-translation-variation') {
+          if (command === 'clean-translation') {
+            translationService.cleanCustomTranslation(sourceBook, { value: verse.text }, translation, current, sourceVerse);
+          } else if (command === 'clean-translation-interlinear') {
+            translationService.cleanInterlinear(sourceBook, translation, current, sourceVerse);
+          } else {
+            const selectedIds = ids(options);
+            for (const id of selectedIds) if (!translation.variations[id]) throw new Error(`Unknown variation: ${id}`);
+            const pieces = translationService.splitCustomTranslation(verse);
+            for (const id of selectedIds) {
+              for (let i = 0; i < pieces.length; i++) translationService.updateVariationValue(current, i, verse.variations, id, '');
+            }
+          }
+          await save(file, translation);
+          output({ cleared: command });
+        }
+      }
+      if (options['passage'] !== undefined) {
+        if (!process.stdout.isTTY) output(passageResults);
+        else {
+          for (const result of passageResults) {
+            if (result.omissionBefore) console.log('[...]');
+            console.log(`${book} ${result.chapter}:${result.verse}`);
+            printTranslationLines(result.lines, options['mode'] ?? 'prismatic');
           }
         }
-        await save(file, translation);
-        output({ cleared: command });
       }
     }
     return;

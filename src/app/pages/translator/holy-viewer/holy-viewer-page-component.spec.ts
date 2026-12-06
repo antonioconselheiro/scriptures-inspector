@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { Project } from '@domain/project-model';
 import { ProjectUserSettingsStore } from '@shared/project/project-user-settings-store';
@@ -24,6 +25,7 @@ describe('HolyViewerPageComponent', () => {
       value: {
         setPreviewActive,
         readOptionalJsonFile: jasmine.createSpy('readOptionalJsonFile').and.resolveTo(null),
+        readJsonFile: jasmine.createSpy('readJsonFile'),
         onOpenProjectMenuAction: (callback: (action: 'return-to-editor') => void) => {
           menuAction = callback;
           return removeMenuListener;
@@ -82,6 +84,7 @@ describe('HolyViewerPageComponent', () => {
 
     TestBed.configureTestingModule({
       providers: [
+        provideHttpClient(),
         {
           provide: ActivatedRoute,
           useValue: {
@@ -462,8 +465,158 @@ describe('HolyViewerPageComponent', () => {
         Reflect.deleteProperty(navigator, 'clipboard');
       }
     }
+    fixture.componentInstance.onPassageDraftChange('2:1');
+    expect(fixture.componentInstance.draftVerses?.map(item => item.chapter)).toEqual([2]);
+    expect(fixture.componentInstance.verses.every(item => item.chapter === 1)).toBeTrue();
+    await fixture.componentInstance.onConfigChange({ ...fixture.componentInstance.config, passage: '1:1; 2:1' });
+    fixture.detectChanges();
+    expect(fixture.componentInstance.verses.some(item => item.chapter === 2)).toBeTrue();
+    expect(root.querySelector('.passageTitle')?.textContent).toContain('GEN 1:1; 2:1');
+    expect(root.querySelectorAll('.passageOmission').length).toBe(1);
+    expect(userSettings.save.calls.mostRecent().args[2]).toEqual(jasmine.objectContaining({ passageBook: 'GEN' }));
+    queryParamMap.next(convertToParamMap({ passage: '1:2; 2:1' }));
+    fixture.detectChanges();
+    expect(root.querySelector('.passageTitle')?.textContent).toContain('GEN 1:2; 2:1');
+    queryParamMap.next(convertToParamMap({ passage: '2:1; 1:1' }));
+    fixture.detectChanges();
+    expect(root.querySelector('.settingsMessage')?.textContent).toContain('Invalid passage');
+    expect(fixture.componentInstance.config.passage).toBe('1:2; 2:1');
+    menuAction('return-to-editor');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/translator/book/GEN/chapter/1?verse=2');
     fixture.destroy();
     expect(removeMenuListener).toHaveBeenCalledTimes(1);
     expect(setPreviewActive).toHaveBeenCalledWith(false);
+  });
+
+  it('loads codex books for a draft and navigates only on apply, preserving the edited passage and settings', async () => {
+    const project: Project = {
+      name: 'Test', path: '/test', target: { language: 'portuguese' },
+      structures: [{ source: 'original', metadataTarget: 'original-metadata' }]
+    };
+    spyOn(sessionStorage, 'getItem').and.returnValue(JSON.stringify(project));
+    const codex = {
+      original: { name: 'Original', language: 'hebrew', books: { GEN: { name: 'Genesis' }, EXO: { name: 'Exodus' } } }
+    };
+    const metadata = { chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} };
+    const gen = { chapters: [{ chapter: 1, verses: [{ verse: 1, text: 'אב' }] }] };
+    const exo = { chapters: [{ chapter: 2, verses: [{ verse: 1, text: 'גד' }, { verse: 2, text: 'אב' }] }] };
+    const routeData = (source: typeof gen) => ({
+      sources: { original: source }, targets: { 'original-metadata': metadata }
+    });
+    const params = new BehaviorSubject({ book: 'GEN', chapter: '1' });
+    const data = new BehaviorSubject(routeData(gen));
+    const queryParamMap = new BehaviorSubject(convertToParamMap({}));
+    const snapshot = { data: routeData(gen), queryParamMap: convertToParamMap({}) };
+    let navigationSucceeds = false;
+    const navigateByUrl = jasmine.createSpy('navigateByUrl').and.callFake(async (url: string) => {
+      expect(url).toBe('/translator/preview/book/EXO/chapter/2?passage=2%3A1%3B%202%3A2');
+      if (!navigationSucceeds) return false;
+      snapshot.data = routeData(exo);
+      snapshot.queryParamMap = convertToParamMap({ passage: '2:1; 2:2' });
+      params.next({ book: 'EXO', chapter: '2' });
+      data.next(routeData(exo));
+      queryParamMap.next(snapshot.queryParamMap);
+      return true;
+    });
+    const api = window.api as unknown as { readJsonFile: jasmine.Spy };
+    api.readJsonFile.and.resolveTo(exo);
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            params, data, queryParamMap, queryParams: of({}), snapshot,
+            parent: { snapshot: { data: { codex } } }
+          }
+        },
+        { provide: Router, useValue: { navigateByUrl } },
+        { provide: CollectionsStatefull, useValue: { currentValue: [], data$: of([]), update: jasmine.createSpy('update') } },
+        { provide: ProjectUserSettingsStore, useValue: userSettings }
+      ]
+    });
+    const fixture = TestBed.createComponent(HolyViewerPageComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    let finishLoad!: (value: typeof exo) => void;
+    api.readJsonFile.and.returnValue(new Promise(resolve => finishLoad = resolve));
+    const pending = fixture.componentInstance.onBookDraftChange('EXO');
+    expect(fixture.componentInstance.draftBookLoading).toBeTrue();
+    await fixture.componentInstance.onBookDraftChange('GEN');
+    finishLoad(exo);
+    await pending;
+    expect(fixture.componentInstance.draftBookLoading).toBeFalse();
+    expect(fixture.componentInstance.draftPassagePositions).toBeNull();
+    spyOn(console, 'error');
+    api.readJsonFile.and.rejectWith(new Error('Read failed'));
+    await fixture.componentInstance.onBookDraftChange('EXO');
+    expect(fixture.componentInstance.draftBookError).toContain('Unable to load');
+    api.readJsonFile.and.resolveTo(exo);
+    root.querySelector<HTMLButtonElement>('[aria-label="Configure Holy Viewer"]')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const select = root.querySelector<HTMLSelectElement>('select[name="book"]')!;
+    expect(Array.from(select.options).map(option => option.value)).toEqual(['GEN', 'EXO']);
+    const size = root.querySelector<HTMLInputElement>('input[name="fontSize"]')!;
+    size.value = '32';
+    size.dispatchEvent(new Event('input'));
+    api.readJsonFile.and.rejectWith(new Error('Read failed'));
+    select.value = 'EXO';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    expect(root.querySelector('#passageError')?.textContent).toContain('Unable to load');
+    api.readJsonFile.and.resolveTo(exo);
+    Array.from(root.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Retry loading book')!.click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    expect(navigateByUrl).not.toHaveBeenCalled();
+    expect(root.querySelector('#passageError')?.textContent).toContain('Chapter 1');
+    root.querySelector<HTMLButtonElement>('.dialogActions button')!.click();
+    fixture.detectChanges();
+    expect(navigateByUrl).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.config.fontSize).toBe(28);
+    root.querySelector<HTMLButtonElement>('[aria-label="Configure Holy Viewer"]')!.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const nextSelect = root.querySelector<HTMLSelectElement>('select[name="book"]')!;
+    const nextSize = root.querySelector<HTMLInputElement>('input[name="fontSize"]')!;
+    nextSize.value = '32';
+    nextSize.dispatchEvent(new Event('input'));
+    nextSelect.value = 'EXO';
+    nextSelect.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    const nextPassage = root.querySelector<HTMLInputElement>('input[name="passage"]')!;
+    nextPassage.value = '2:1; 2:2';
+    nextPassage.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const apply = Array.from(root.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Apply')!;
+    expect(apply.disabled).toBeFalse();
+    apply.click();
+    await fixture.whenStable();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    expect(navigateByUrl).toHaveBeenCalledTimes(1);
+    expect(root.querySelector('[role="alert"]')?.textContent).toContain('Unable to open');
+    expect(root.querySelector<HTMLInputElement>('input[name="passage"]')?.value).toBe('2:1; 2:2');
+    expect(root.querySelector<HTMLInputElement>('input[name="fontSize"]')?.value).toBe('32');
+    expect(userSettings.save).not.toHaveBeenCalled();
+    navigationSucceeds = true;
+    apply.click();
+    await fixture.whenStable();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    fixture.detectChanges();
+    expect(navigateByUrl).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.passageTitle')?.textContent).toContain('Exodus 2:1; 2:2');
+    expect(fixture.componentInstance.config.fontSize).toBe(32);
+    expect(userSettings.save.calls.mostRecent().args[2]).toEqual(jasmine.objectContaining({
+      passageBook: 'EXO', passage: '2:1; 2:2', fontSize: 32
+    }));
+    fixture.destroy();
   });
 });

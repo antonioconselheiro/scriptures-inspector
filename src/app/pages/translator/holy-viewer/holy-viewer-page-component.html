@@ -6,8 +6,12 @@
   <span>Return to editor</span>
 </button>
 <app-project-navigation-toolbox [project]="project" [preview]="true"></app-project-navigation-toolbox>
-<app-holy-viewer [verses]="verses" [config]="config" [variationOptions]="variationOptions" [configurable]="true"
-  (configChange)="onConfigChange($event)"></app-holy-viewer>
+<app-holy-viewer [verses]="verses" [draftVerses]="draftVerses" [availablePassagePositions]="availablePassagePositions"
+  [books]="books" [currentBook]="currentBook" [draftPassagePositions]="draftPassagePositions"
+  [draftBookLoading]="draftBookLoading" [draftBookError]="draftBookError"
+  [config]="config" [variationOptions]="variationOptions" [configurable]="true"
+  (bookDraftChange)="onBookDraftChange($event)" (passageDraftChange)="onPassageDraftChange($event)"
+  (bookConfigChange)="onBookConfigChange($event)" (configChange)="onConfigChange($event)"></app-holy-viewer>
 <button type="button" class="exportConfig" (click)="exportConfig()">Export config to clipboard as JSON</button>
 @if (settingsMessage) {
   <p class="settingsMessage" role="status">{{settingsMessage}}</p>

@@ -8,6 +8,8 @@ export type HolyViewerAlignment = 'left' | 'center' | 'right' | 'justify';
 export type HolyViewerVariationMode = 'overwrite' | 'merge';
 
 export interface HolyViewerConfig {
+  passage?: string;
+  passageBook?: string;
   scope: 'verse' | 'range' | 'chapter';
   verse: number;
   startVerse: number;

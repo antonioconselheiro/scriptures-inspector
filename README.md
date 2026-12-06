@@ -573,6 +573,37 @@ variation IDs without a mode suffix; `overwrite` is the default.
 translation, and does not create or derive an unsaved translation. Unknown
 variation IDs and missing translation verses are errors.
 
+### Holy Viewer passages
+
+The Holy Viewer passage field accepts ordered references in the current book:
+`2` selects a whole chapter, `2:1` one verse, and `2:1-5` an inclusive
+range. Separate non-overlapping selections with semicolons, for example
+`2:1; 2:8; 2:12; 2:18; 3:1; 3:7`. References must be in ascending order
+and their chapters and endpoints must exist. The viewer shows `[...]` between
+selections when verses are omitted; adjacent verses have no marker. The
+passage builder beside the field produces the same text and does not save
+separate data; it is collapsed by default. The book selector lists books from
+the project's source codices. Selecting another book checks the passage against
+that book and navigates only when the settings are applied. Existing verse,
+range, and chapter settings remain readable.
+Navigating to a different book, chapter, or verse selects the destination.
+Links may also specify a URL-encoded `passage` query parameter; it takes
+precedence over the legacy `verse` parameter.
+
+The CLI accepts the same syntax for the existing `read-translation` command:
+
+```sh
+si read-translation --project . --target hebrew-stuttgartensia --book GEN \
+  --passage '1:1; 1:3-5; 2:1'
+```
+
+`--passage` cannot be combined with `--chapter` or `--verse`. All selected
+verses must have a saved custom translation. When output is redirected, the
+result is an array of `{chapter, verse, omissionBefore, lines}` objects;
+`lines` has the same structure as the existing single-verse output.
+Terminal output identifies each verse and prints `[...]` at omissions.
+Existing invocations and their JSON output remain unchanged.
+
 ### Patterns and lexicals
 
 Global pattern types are `prefix`, `suffix` and `lexeme`; `distinct.segment` patterns

@@ -153,6 +153,33 @@
   margin: 0.75rem 0;
 }
 
+.passageInput,
+.passageBuilderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.passageInput label {
+  flex: 1;
+}
+
+.passageInput input {
+  min-width: 0;
+  flex: 1;
+}
+
+.passageBuilderRow input {
+  width: 4rem;
+}
+
+.passageError {
+  height: 3.5em;
+  margin: 0;
+  overflow: auto;
+}
+
 .alignmentSettings {
   margin: 0.75rem 0;
 }

@@ -55,9 +55,9 @@
   },
   "holyViewer": {
     "scope": "verse",
-    "verse": 18,
+    "verse": 1,
     "startVerse": 1,
-    "endVerse": 2,
+    "endVerse": 1,
     "displayMode": "prismatic",
     "fontSize": 28,
     "showLineLabels": false,
@@ -121,6 +121,8 @@
           "numerology": false
         }
       }
-    }
+    },
+    "passage": "1:1-2; 1:5",
+    "passageBook": "GEN"
   }
 }

@@ -87,6 +87,35 @@ function translationText(...args) {
   return lines[1].pieces.map(piece => piece.text).join('');
 }
 
+test('reads an ordered passage across chapters and rejects invalid references', () => {
+  const sourcePath = path.join(project, 'sources/hebrew-stuttgartensia/GEN.json');
+  const sourceBook = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+  sourceBook.chapters = sourceBook.chapters.slice(0, 2);
+  sourceBook.chapters[0].verses = sourceBook.chapters[0].verses.slice(0, 3);
+  sourceBook.chapters[1].verses = sourceBook.chapters[1].verses.slice(0, 1);
+  fs.writeFileSync(sourcePath, JSON.stringify(sourceBook));
+  for (const [chapter, number] of [[1, 1], [1, 2], [1, 3], [2, 1]]) {
+    success('set-translation', `Text ${chapter}:${number}`, ...target,
+      '--chapter', String(chapter), '--verse', String(number));
+  }
+  const result = JSON.parse(success('read-translation', ...target, '--passage', '1:1; 1:3; 2:1'));
+  assert.deepEqual(result.map(item => [item.chapter, item.verse, item.omissionBefore]), [
+    [1, 1, false], [1, 3, true], [2, 1, false]
+  ]);
+  assert.equal(result[1].lines[1].pieces.map(piece => piece.text).join(''), 'Text 1:3');
+  assert.deepEqual(JSON.parse(success('read-translation', ...target, '--passage', '1'))
+    .map(item => item.verse), [1, 2, 3]);
+  assert.deepEqual(JSON.parse(success('read-translation', ...target, '--passage', '1:2-3; 2:1'))
+    .map(item => item.omissionBefore), [false, false, false]);
+  for (const args of [
+    ['--passage', '2:1; 1:1'], ['--passage', '1:999'],
+    ['--passage', '1:1;', ...verse], ['--passage', '1:1-0'],
+    ['--passage', '1:1', ...verse]
+  ]) {
+    assert.notEqual(run('read-translation', ...target, ...args).status, 0, args.join(' '));
+  }
+});
+
 test('help documents every command without a project and supports a command topic', () => {
   const result = run('help');
   assert.equal(result.status, 0, result.stderr);

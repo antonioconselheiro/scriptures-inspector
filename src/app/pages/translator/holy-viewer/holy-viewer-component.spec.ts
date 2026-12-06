@@ -33,6 +33,92 @@ describe('HolyViewerComponent', () => {
     expect(component.visibleVerses.length).toBe(3);
   });
 
+  it('validates, builds and renders an ordered multi-chapter passage with omissions only between gaps', async () => {
+    const fixture = TestBed.createComponent(HolyViewerComponent);
+    const viewer = fixture.componentInstance;
+    viewer.config = structuredClone(defaultHolyViewerConfig);
+    viewer.verses = [...component.verses,
+      { id: 'GEN-2-1', bookName: 'Genesis', chapter: 2, verse: 1, lines: [] },
+      { id: 'GEN-2-2', bookName: 'Genesis', chapter: 2, verse: 2, lines: [] }];
+    viewer.configurable = true;
+    fixture.detectChanges();
+    viewer.openSettings();
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const input = root.querySelector<HTMLInputElement>('input[name="passage"]')!;
+    input.value = '2:1; 1:1';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(root.querySelector('#passageError')?.textContent).toContain('ascending');
+    expect(Array.from(root.querySelectorAll('button')).find(button => button.textContent?.trim() === 'Apply')!.disabled).toBeTrue();
+    viewer.openPassageBuilder();
+    viewer.passageRows = [
+      { chapter: 1, start: 1, end: null },
+      { chapter: 1, start: 3, end: null },
+      { chapter: 2, start: 1, end: null }
+    ];
+    viewer.applyPassageBuilder();
+    expect(viewer.draftConfig!.passage).toBe('1:1; 1:3; 2:1');
+    expect(viewer.passageError).toBe('');
+    viewer.saveSettings();
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(root.querySelector('.passageTitle')?.textContent).toContain('Genesis 1:1; 1:3; 2:1');
+    expect(Array.from(root.querySelectorAll('.holyVerse')).map(element => element.getAttribute('data-verse')))
+      .toEqual(['1', '3', '1']);
+    expect(root.querySelectorAll('.passageOmission').length).toBe(1);
+  });
+
+  it('keeps the builder collapsed and codex controls stable while the passage is invalid', async () => {
+    const fixture = TestBed.createComponent(HolyViewerComponent);
+    const viewer = fixture.componentInstance;
+    viewer.config = structuredClone(defaultHolyViewerConfig);
+    viewer.verses = [{
+      ...component.verses[0],
+      lines: [
+        { type: 'original', source: 'source', label: 'Original', pieces: [] },
+        { type: 'spelling', source: 'source', label: 'Spelling', pieces: [] }
+      ]
+    }];
+    viewer.configurable = true;
+    fixture.detectChanges();
+    viewer.openSettings();
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    const builder = root.querySelector<HTMLButtonElement>('[aria-controls="passageBuilder"]')!;
+    expect(builder.getAttribute('aria-expanded')).toBe('false');
+    expect(root.querySelector('#passageBuilder')).toBeNull();
+    const tab = root.querySelector('[role="tab"]');
+    const checkbox = root.querySelector<HTMLInputElement>('input[name="showOriginal"]');
+    const spelling = root.querySelector('fieldset legend');
+    const size = root.querySelector<HTMLInputElement>('input[name="fontSize"]');
+    const before = size!.getBoundingClientRect().top;
+    const input = root.querySelector<HTMLInputElement>('input[name="passage"]')!;
+    input.value = '1:';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(input.placeholder).toContain('3:8-12');
+    expect(root.querySelector('#passageError')?.textContent).not.toBe('');
+    expect(root.querySelector('[role="tab"]')).toBe(tab);
+    expect(root.querySelector('input[name="showOriginal"]')).toBe(checkbox);
+    expect(root.querySelector('fieldset legend')).toBe(spelling);
+    expect(size!.getBoundingClientRect().top).toBe(before);
+    builder.click();
+    fixture.detectChanges();
+    expect(builder.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('#passageBuilder')).not.toBeNull();
+    builder.click();
+    fixture.detectChanges();
+    expect(root.querySelector('#passageBuilder')).toBeNull();
+    viewer.closeSettings();
+    viewer.openSettings();
+    expect(viewer.passageBuilderOpen).toBeFalse();
+  });
+
   it('renders a passage title and superscript verse numbers for each selected scope', () => {
     const fixture = TestBed.createComponent(HolyViewerComponent);
     const viewer = fixture.componentInstance;
@@ -49,16 +135,14 @@ describe('HolyViewerComponent', () => {
     expect(numbers()).toEqual(['1', '2', '3']);
 
     viewer.openSettings();
-    viewer.draftConfig!.scope = 'range';
-    viewer.draftConfig!.startVerse = 3;
-    viewer.draftConfig!.endVerse = 2;
+    viewer.draftConfig!.passage = '1:2-3';
     viewer.saveSettings();
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
     expect(title()).toBe('Genesis 1:2-3');
     expect(numbers()).toEqual(['2', '3']);
 
-    viewer.config = { ...viewer.config, scope: 'verse', verse: 2 };
+    viewer.config = { ...viewer.config, passage: undefined, scope: 'verse', verse: 2 };
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
     expect(title()).toBe('Genesis 1:2');
@@ -256,6 +340,7 @@ describe('HolyViewerComponent', () => {
     const fixture = TestBed.createComponent(HolyViewerComponent);
     const viewer = fixture.componentInstance;
     viewer.config = structuredClone(defaultHolyViewerConfig);
+    viewer.verses = component.verses;
     delete viewer.config.textAlignment;
     viewer.configurable = true;
     fixture.detectChanges();
@@ -266,7 +351,7 @@ describe('HolyViewerComponent', () => {
     viewer.openSettings();
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    for (const name of ['scope', 'displayMode']) {
+    for (const name of ['displayMode']) {
       const select = root.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!;
       expect(getComputedStyle(select.parentElement!).flexDirection).toBe('row');
     }
@@ -379,13 +464,11 @@ describe('HolyViewerComponent', () => {
     component.draftCodexConfig('samaritan').showOriginal = false;
     expect(component.availableCodices).toEqual(['hebrew', 'samaritan']);
 
-    component.draftConfig!.verse = 2;
+    component.draftConfig!.passage = '1:2';
     expect(component.availableCodices).toEqual(['hebrew', 'greek']);
-    component.draftConfig!.scope = 'range';
-    component.draftConfig!.startVerse = 2;
-    component.draftConfig!.endVerse = 3;
+    component.draftConfig!.passage = '1:2-3';
     expect(component.availableCodices).toEqual(['hebrew', 'greek']);
-    component.draftConfig!.scope = 'chapter';
+    component.draftConfig!.passage = '1';
     expect(component.availableCodices).toEqual(['hebrew', 'samaritan', 'greek']);
     expect(component.draftCodexConfig('samaritan').showOriginal).toBeFalse();
     expect(component.draftCodexConfig('greek').showOriginal).toBeTrue();
