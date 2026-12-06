@@ -5,7 +5,35 @@
 ></app-project-navigation-toolbox>
 
 @if (current) {
-  <app-add-pattern-context-menu #addPatternMenuRef [current]="current" [project]="project!"></app-add-pattern-context-menu>
+  <app-add-pattern-context-menu #addPatternMenuRef [current]="current" [project]="project!"
+    (findReferences)="showReferences($event)"></app-add-pattern-context-menu>
+  @if (references; as result) {
+    <section class="referencePopover" role="dialog" aria-labelledby="referenceTitle"
+      appDraggablePanel #referenceDrag="draggablePanel" [class.positioned]="referenceDrag.position"
+      [style.left.px]="referenceDrag.position?.left" [style.top.px]="referenceDrag.position?.top">
+      <header (pointerdown)="referenceDrag.startDragging($event)">
+        <h2 id="referenceTitle">{{result.items.length}} occurrences of {{result.term}}</h2>
+        <button type="button" aria-label="Close references" (click)="references = null">×</button>
+      </header>
+      <table>
+        <thead><tr><th scope="col">Reference</th><th scope="col">Verse</th></tr></thead>
+        <tbody>
+          @for (reference of result.items; track $index) {
+            <tr>
+              <td>
+                @if (reference.destination) {
+                  <a [href]="referenceHref(reference)" (click)="openReference($event, reference)">{{current.book}} {{reference.chapter}}:{{reference.verse}}</a>
+                } @else {
+                  {{current.book}} {{reference.chapter}}:{{reference.verse}} (not mapped)
+                }
+              </td>
+              <td>{{reference.before}}<strong>{{reference.match}}</strong>{{reference.after}}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
   <app-define-field-morpheme-rule-context-menu #defineMorphemeRef [current]="current"></app-define-field-morpheme-rule-context-menu>
   <app-interlinear-tools-context-menu #interlinearToolsRef [current]="current"></app-interlinear-tools-context-menu>
   <app-pending-lexicon-navigation-toolbox

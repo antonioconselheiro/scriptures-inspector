@@ -56,6 +56,7 @@
 
           <td [colSpan]="wordListValue.length" [appAddPatternContextMenuTrigger]="addPatternMenuRef"
             [sourceLanguage]="sourceLanguage" [bookTarget]="bookTarget" [patternWordMatrix]="wordMatrixValue"
+            [sourceBook]="sourceBook" [referenceSource]="structure.source"
             [attr.lang]="languageMetadataRecord[sourceLanguage].label">
             @for (word of wordMatrixValue; track $index; let wordIndex = $index) {
               @for (segment of word.segments; track segment.index) {
@@ -80,6 +81,8 @@
           [sourceLanguage]="sourceLanguage"
           [bookTarget]="bookTarget"
           [patternWordMatrix]="wordMatrixValue"
+          [sourceBook]="sourceBook"
+          [referenceSource]="structure.source"
           [attr.lang]="languageMetadataRecord[sourceLanguage].label">
 
           @for (word of wordMatrixValue; track $index; let wordIndex = $index) {

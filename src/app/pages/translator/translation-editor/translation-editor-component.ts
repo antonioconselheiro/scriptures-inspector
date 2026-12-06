@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { AsyncPipe } from '@angular/common';
-import { Component, ElementRef, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { AsyncPipe, Location } from '@angular/common';
+import { afterEveryRender, Component, ElementRef, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Data, Router } from '@angular/router';
 import { AsyncModalModule, ModalService } from '@belomonte/async-modal-ngx';
@@ -29,6 +29,7 @@ import { loadCodexMetadataFn } from '@shared/project/load-codex-metadata-fn';
 import { loadSourceBookFn } from '@shared/project/load-source-book-fn';
 import { SystemService } from '@shared/system/system-service';
 import { ToolboxVisibilityService } from '@shared/toolbox/toolbox-visibility-service';
+import { DraggablePanelDirective } from '@shared/toolbox/draggable-panel.directive';
 import { LoadingObservable } from '@shared/loading/loading-observable';
 import { debounceTime, Subscription } from 'rxjs';
 import { AddPatternContextMenu } from '../add-pattern-context-menu/add-pattern-context-menu';
@@ -43,6 +44,7 @@ import { InterlinearToolsContextMenu } from '../interlinear-tools-context-menu/i
 import { PinnedRowsFooter } from './pinned-rows-footer/pinned-rows-footer';
 import { PinnedRowsService } from './pinned-rows-service';
 import { PendingLexicalChaptersDialog } from '../pending-lexical-chapters-dialog/pending-lexical-chapters-dialog';
+import { findReferenceField, findReferences, mapReferenceDestinations, Reference } from './references';
 
 @Component({
   selector: 'app-translation-editor-component',
@@ -56,7 +58,8 @@ import { PendingLexicalChaptersDialog } from '../pending-lexical-chapters-dialog
     DefineFieldMorphemeRuleContextMenu,
     InterlinearToolsContextMenu,
     PinnedRowsFooter,
-    PendingLexiconNavigationToolbox
+    PendingLexiconNavigationToolbox,
+    DraggablePanelDirective
 ],
   providers: [PinnedRowsService],
   templateUrl: './translation-editor-component.html',
@@ -91,9 +94,15 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
   private activeSave: Promise<void> | null = null;
   private focusedLexicalField: HTMLInputElement | null = null;
   private lastFocusedLexicalField: HTMLInputElement | null = null;
+  private pendingReferenceFocus: {
+    source: string; chapter: number; verse: number; offset: number; term: string;
+  } | null = null;
+  private referenceFocusGeneration = 0;
+  references: { source: string; term: string; items: Reference[] } | null = null;
 
   constructor(
     private router: Router,
+    private location: Location,
     private httpClient: HttpClient,
     private activatedRoute: ActivatedRoute,
     private modalService: ModalService,
@@ -102,7 +111,9 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
     private elementRef: ElementRef<HTMLElement>,
     private pinnedRows: PinnedRowsService,
     readonly toolboxVisibility: ToolboxVisibilityService
-  ) { }
+  ) {
+    afterEveryRender(() => this.focusReferenceAfterRender());
+  }
 
   ngOnInit(): void {
     this.removeImmediateSaveHandler = this.systemService.registerImmediateSaveHandler(
@@ -121,6 +132,20 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
       }
     }));
     this.subscribeData();
+    this.subscriptions.add(this.activatedRoute.queryParams.subscribe(params => {
+      this.referenceFocusGeneration++;
+      const chapter = Number(params['referenceChapter']);
+      const verse = Number(params['referenceVerse']);
+      const offset = Number(params['referenceOffset']);
+      const source = params['referenceSource'];
+      const term = params['referenceTerm'];
+      this.pendingReferenceFocus = typeof source === 'string' && source
+        && typeof term === 'string' && term
+        && Number.isInteger(chapter) && chapter > 0
+        && Number.isInteger(verse) && verse > 0
+        && params['referenceOffset'] !== undefined && Number.isInteger(offset) && offset >= 0
+        ? { source, chapter, verse, offset, term } : null;
+    }));
     this.subscribeSaveBookMetadata();
     this.subscribeSaveBookInterlinear();
     this.subscribeSaveBookCustomTranslation();
@@ -469,6 +494,130 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
     return target instanceof HTMLInputElement
       && target.matches('input[name^="fieldLexical"]')
       && this.elementRef.nativeElement.contains(target);
+  }
+
+  showReferences(selection: { source: string; book: SourceBook; language: LanguageUnionType; term: string }): void {
+    if (!this.project) {
+      return;
+    }
+    const normalize = getProjectLanguageFn(this.project, selection.language).normalizeFn ?? ((text: string) => text);
+    const term = normalize(selection.term);
+    if (!term) {
+      alert('The selected text is empty after normalization.');
+      return;
+    }
+    const items = findReferences(selection.book, selection.term, normalize);
+    mapReferenceDestinations(items, selection.source, this.project, this.projectData, this.sourceBookRecord);
+    this.references = { source: selection.source, term, items };
+  }
+
+  referenceUrl(reference: Reference): string {
+    if (!this.current || !this.references || !reference.destination) {
+      return '';
+    }
+    return this.router.serializeUrl(this.router.createUrlTree(
+      ['/translator/book', this.current.book, 'chapter', reference.destination.chapter],
+      { queryParams: {
+        verse: reference.destination.verse,
+        referenceSource: this.references.source,
+        referenceChapter: reference.chapter,
+        referenceVerse: reference.verse,
+        referenceOffset: reference.offset,
+        referenceTerm: this.references.term
+      } }
+    ));
+  }
+
+  referenceHref(reference: Reference): string {
+    return this.location.prepareExternalUrl(this.referenceUrl(reference));
+  }
+
+  async openReference(event: MouseEvent, reference: Reference): Promise<void> {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    if (!this.current || !reference.destination) {
+      return;
+    }
+    const url = this.referenceUrl(reference);
+    try {
+      if (reference.destination.chapter !== this.current.chapter) {
+        await this.systemService.saveCurrentPageImmediately();
+      }
+      const sameUrl = this.router.url === url;
+      if (!await this.router.navigateByUrl(url, { onSameUrlNavigation: 'reload' })) {
+        throw new Error('The reference route was not activated.');
+      }
+      if (sameUrl && this.references) {
+        this.pendingReferenceFocus = {
+          source: this.references.source, chapter: reference.chapter, verse: reference.verse,
+          offset: reference.offset, term: this.references.term
+        };
+      }
+      this.references = null;
+    } catch (error) {
+      console.error('Unable to navigate to reference:', error);
+      alert('Unable to open the reference. Check the console for details.');
+    }
+  }
+
+  private focusReferenceAfterRender(): void {
+    const pending = this.pendingReferenceFocus;
+    if (!pending || !this.project || !this.current || !this.data
+      || this.current.chapter !== Number(this.activatedRoute.snapshot.paramMap.get('chapter'))) {
+      return;
+    }
+    this.pendingReferenceFocus = null;
+    const book = this.sourceBookRecord[pending.source];
+    const language = this.codexMetadataRecord?.[pending.source]?.language;
+    const verse = book?.chapters.find(item => item.chapter === pending.chapter)
+      ?.verses.find(item => item.verse === pending.verse);
+    if (!verse || !language) {
+      console.error('Unable to locate the reference source or verse:', pending);
+      alert('Unable to locate the reference. Check the console for details.');
+      return;
+    }
+    const normalize = getProjectLanguageFn(this.project, language).normalizeFn ?? ((text: string) => text);
+    if (normalize(verse.text).slice(pending.offset, pending.offset + pending.term.length) !== pending.term) {
+      console.error('The reference no longer matches the source text:', pending);
+      alert('The reference no longer matches the source text.');
+      return;
+    }
+    const field = findReferenceField(
+      this.elementRef.nativeElement, pending.source, pending.chapter, pending.verse,
+      pending.offset, pending.term.length, verse.text, normalize
+    );
+    if (!field) {
+      console.error('Unable to locate the lexical field for reference:', pending);
+      alert('Unable to locate the lexical field for this reference. Check the console for details.');
+      return;
+    }
+    const fieldset = field.closest<HTMLElement>('fieldset.fieldsetMinifiable.minified');
+    fieldset?.querySelector<HTMLButtonElement>(':scope > button')?.click();
+    let container: HTMLElement | null = field;
+    while (container) {
+      if (container.matches('.tableMinifiable.minified')) {
+        container.querySelector<HTMLButtonElement>(':scope > button')?.click();
+      }
+      container = container.parentElement;
+    }
+    const generation = this.referenceFocusGeneration;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!field.isConnected || generation !== this.referenceFocusGeneration) {
+        return;
+      }
+      field.classList.add('referenceFocus');
+      field.addEventListener('blur', () => field.classList.remove('referenceFocus'), { once: true });
+      field.focus();
+      if (document.activeElement !== field) {
+        field.classList.remove('referenceFocus');
+        console.error('Unable to focus the lexical field for reference:', pending);
+        alert('Unable to focus the lexical field for this reference. Check the console for details.');
+        return;
+      }
+      field.scrollIntoView({ block: 'center' });
+    }));
   }
 
   openPendingLexicalChaptersDialog(): void {

@@ -19,3 +19,41 @@ strong.verseTitle {
 .textCenter {
   text-align: center;
 }
+
+.referencePopover {
+  position: fixed;
+  z-index: 1100;
+  top: 10vh;
+  right: 1rem;
+  width: min(45rem, calc(100vw - 2rem));
+  max-height: 80vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 1rem 2rem;
+  background: white;
+  border: 1px solid #aaa;
+  box-shadow: 0 2px 6px #0003;
+
+  &.positioned {
+    right: auto;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  td, th {
+    padding: .3rem;
+    text-align: start;
+  }
+}

@@ -13,6 +13,17 @@ expressing their relationship to translations. It associates original-language
 segments with lexical values, morphological patterns, custom translations and
 interlinear alignments.
 
+## Finding references in a book
+
+Select source text in the translator, right-click it, and choose **Find
+references**. The list counts individual occurrences in the selected source
+book using the project's language normalization. Select a reference to open
+its verse and temporarily focus the corresponding lexical field; the highlight
+disappears when the field loses focus. In the results, each matching passage
+is shown in bold with its original spelling. Drag the results by their header
+to reposition them. Interlinear references without an
+alignment to a visible origin verse are marked as not mapped.
+
 ## Linux installation
 
 Install the project's Debian package with your package manager. It registers

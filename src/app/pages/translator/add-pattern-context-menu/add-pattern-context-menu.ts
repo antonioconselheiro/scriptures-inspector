@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
 import { CurrentChapter } from '@domain/current-chapter-model';
 import { LanguageUnionType } from '@domain/language-union-type';
 import { Project } from '@domain/project-model';
+import { SourceBook } from '@domain/source-book-model';
 import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
 import { SystemService } from '@shared/system/system-service';
@@ -27,6 +28,10 @@ export class AddPatternContextMenu {
   @Input({ required: true })
   project!: Project;
 
+  @Output() findReferences = new EventEmitter<{ source: string; book: SourceBook; language: LanguageUnionType; term: string }>();
+
+  source = '';
+  sourceBook!: SourceBook;
   selectedWord = '';
   selectedSegment = '';
   selectedFullWord = '';
@@ -58,6 +63,13 @@ export class AddPatternContextMenu {
       this.systemService.triggerSaveCurrentBookInterlinear(this.current);
     }
 
+    this.visible = false;
+  }
+
+  onFindReferences(): void {
+    this.findReferences.emit({
+      source: this.source, book: this.sourceBook, language: this.sourceLanguage, term: this.selectedWord
+    });
     this.visible = false;
   }
 

@@ -2,6 +2,7 @@ import { Directive, HostListener, Input } from '@angular/core';
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
 import { LanguageUnionType } from '@domain/language-union-type';
 import { Word } from '@domain/word-model';
+import { SourceBook } from '@domain/source-book-model';
 import { AddPatternContextMenu } from './add-pattern-context-menu';
 
 @Directive({
@@ -20,6 +21,12 @@ export class AddPatternContextMenuTrigger {
 
   @Input({ required: true })
   patternWordMatrix!: Word[];
+
+  @Input({ required: true })
+  sourceBook!: SourceBook;
+
+  @Input({ required: true })
+  referenceSource!: string;
 
   @HostListener('contextmenu', ['$event'])
   onRightClick(event: MouseEvent) {
@@ -73,6 +80,8 @@ export class AddPatternContextMenuTrigger {
       this.contextMenu.visible = true;
       this.contextMenu.sourceLanguage = this.sourceLanguage;
       this.contextMenu.bookTarget = this.bookTarget;
+      this.contextMenu.sourceBook = this.sourceBook;
+      this.contextMenu.source = this.referenceSource;
     } else {
       this.contextMenu.visible = false;
     }

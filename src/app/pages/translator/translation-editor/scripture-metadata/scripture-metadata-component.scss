@@ -11,6 +11,11 @@
     display: inline-block;
     border: 1px inset lightgray;
 
+    &.referenceFocus:focus {
+      outline: 3px solid #e8a000;
+      background-color: #fff3bd;
+    }
+
     &.prefix {
       padding-right: 10px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='20' viewBox='0 0 7 20'%3E%3Cpath d='M7 0 L7 20 L0 10 Z' fill='black'/%3E%3C/svg%3E");

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
 import { BookTranslationTarget } from '@domain/book-translation-target-model';
@@ -51,6 +51,17 @@ import { SegmentationChanges } from '../shared/segmentation-changes';
   styleUrl: './scripture-metadata-component.scss'
 })
 export class ScriptureMetadataComponent extends AbstractTranslatableDirective {
+
+  @HostBinding('attr.data-reference-source')
+  get referenceSource(): string { return this.structure?.source; }
+
+  @HostBinding('attr.data-reference-chapter')
+  get referenceChapter(): number | undefined {
+    return this.sourceBook?.chapters.find(chapter => chapter.verses.includes(this.sourceVerse))?.chapter;
+  }
+
+  @HostBinding('attr.data-reference-verse')
+  get referenceVerse(): number { return this.sourceVerse?.verse; }
 
   @Input()
   title = 'Metadata';
