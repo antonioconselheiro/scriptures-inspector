@@ -16,6 +16,7 @@ TODO
 [ ] - (não mvp) Pode-se incluir mecanica que narra palavra por palavra, já vi algo assim do geez;
 [REPRODUZIR] - Há situações onde um segmento está como sufixo por ter sido quebrado sequentes vezes como prefixo, mas nestes casos este sufixo não está manifestando o valor para "somente no contexto de sufixo", ele fica no modo de "todos os contextos" e não assume o valor que deveria, o exemplo do defeito está em Gênesis 1.28, com o termo לָהֶ֜ם, que pode ser segmentado em três letras: "para", como prefixo, artigo definido, como "o" ou "a", ainda como prefixo e então "ele" ou "dele" como terceira pessoal do singular, que está manifesto como "em todos contexto" mas só assume o valor de "ele" no contexto de sufixo, que se aplicaria nesta situação e deve se manifestar assim;  
 [FALSEAR] - Validar se a estrutura de versículos e capítulos estão coerentes no hebraico, grego da septuaginta e geez, para verificar se há numeração de versículos duplicada, como ocorre no cantares de salomão capítulo 8 com dois versículos 14
+[PRÓXIMO] - Quando um lexema está no meio da palavra ele não está sendo discernido pelo algoritmo como lexema, talvez a identificação do lexema deva ser a primeira coisa a ser segmentado no algoritmo, o exemplo é de Gênesis, 2:4 com problema com a palavra בְּהִבָּֽרְאָ֑ם
 [ ] - Precisa haver uma forma de indicar que um texto não se relaciona de nenhuma maneira no interlinear com uma fonte: o texto massorético e a septuaginta/geez contém situações onde não há relação interlinear de tradução, como 2 Crônicas 35 e 36, onde há reformulações e inserções do livro de Reis
 [REPRODUZIR] - não está sendo possível separar o lexema de ወሀበ em ወወሀበቶ em Gênesis, 3:6
 [ACESSO GITHUB] - Os repositórios devem ser servidos e consumidos como githubpages para evitar problemas de proxy
@@ -42,18 +43,18 @@ TODO
 - Mäṣḥafä Kidan I / Dominos I (Livro do Pacto I);
 - Mäṣḥafä Kidan II / Dominos II (Livro do Pacto II);
 - Didesqelya / Didascalia (Didascália Etíope);
+[ ] - (não mvp) Repositório com os manuscritos do mar morto (transcrição, tradução, http://www.moellerhaus.com/index.htm);
 [ ] - (não mvp) criar tela de versiculator para criação de novos projetos ou edição de projetos existentes
 [ ] - (não mvp) Repositório com apocrifos com suas versões em seus idiomas mais antigos e também as traduções para o português (https://pseudepigrapha.org/index.html, https://messianiclearning.org/commentary/apocrypha/tobit/index.html#title&gsc.tab=0);
-[ ] - (não mvp) Repositório com mahabarata em sanscrito, hindi e inglês, comparáveis;
-[ ] - (não mvp) Repositório com Rigveda, Samaveda, Yajurveda e Atharvaveda em hindi e sanscrito;
-[ ] - (não mvp) Repositório com Brahmanas, Aranyakas, Upanishads em hindi e sanscrito;
-[ ] - (não mvp) Falsear minha versão do mahabarata com esta outra versão: https://www.wisdomlib.org/hinduism/book/mahabharata-sanskrit
-[ ] - (não mvp) Repositório com os manuscritos do mar morto (transcrição, tradução, http://www.moellerhaus.com/index.htm);
-[ ] - (não mvp) Repositório com Bhagavatam (
+[ACESSO GITHUB] - (não mvp) Repositório com mahabarata em sanscrito, hindi e inglês, comparáveis;
+[ACESSO GITHUB] - (não mvp) Repositório com Rigveda, Samaveda, Yajurveda e Atharvaveda em hindi e sanscrito;
+[ACESSO GITHUB] - (não mvp) Repositório com Brahmanas, Aranyakas, Upanishads em hindi e sanscrito;
+[ACESSO GITHUB] - (não mvp) Falsear minha versão do mahabarata com esta outra versão: https://www.wisdomlib.org/hinduism/book/mahabharata-sanskrit
+[ACESSO GITHUB] - (não mvp) Repositório com Bhagavatam (
   sanscrito: https://sanskritdocuments.org/doc_purana/bhagpur-01.html,
   transliterado: https://gita.srimadbhagavatam.org/downloads/SB-Sanskrit/SB-Sanskrit1.html,
   traduzido para inglês: https://gita.srimadbhagavatam.org/canto1/chapter1.html
 )
-[ ] - (não mvp) Repositório com os Puranas (Brahma Puraṇa, Padma Puraṇa, Vishnu Puraṇa, Shiva Puraṇa, Bhagavata Puraṇa, Narada Puraṇa, Markandeya Puraṇa, Agni Puraṇa, Bhavishya Puraṇa, Brahmavaivarta Puraṇa, Linga Puraṇa, Varaha Puraṇa, Skanda Puraṇa, Vamana Puraṇa, Kurma Puraṇa, Matsya Puraṇa, Garuda Puraṇa, Brahmanda Puraṇa)
-[ ] - (não mvp) Repositório com os Upapuraṇas (Sanatkumāra Puraṇa, Narasimha Puraṇa, Bṛhannāradīya Puraṇa, Śiva-rahasya Puraṇa, Durvāsa Puraṇa, Kapila Puraṇa, Vāmana Puraṇa, Bhārgava Puraṇa, Varuṇa Puraṇa, Kālika Puraṇa, Sāmba Puraṇa, Nandi Puraṇa, Sūrya/Saura Puraṇa, Parāśara Puraṇa, Vasiṣṭha Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Haṃsa Puraṇa)
-[ ] - (não mvp) Repositório com outros puranas (Devī Bhāgavata Puraṇa, Kālika Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Sūrya/Saura Puraṇa, Narasimha Puraṇa, Viṣṇudharma Puraṇa, Viṣṇudharmottara Puraṇa, Śivadharma Puraṇa, Bṛhaddharma Puraṇa, Samba Puraṇa, Saura Puraṇa, Parāśara Puraṇa, Brahmāṇḍa Puraṇa, Aditya Puraṇa, Ekamra Puraṇa, Kalki Puraṇa, Dattātreya/Dattā Puraṇa, Tripurā Puraṇa, Maheshvara Puraṇa)
+[ACESSO GITHUB] - (não mvp) Repositório com os Puranas (Brahma Puraṇa, Padma Puraṇa, Vishnu Puraṇa, Shiva Puraṇa, Bhagavata Puraṇa, Narada Puraṇa, Markandeya Puraṇa, Agni Puraṇa, Bhavishya Puraṇa, Brahmavaivarta Puraṇa, Linga Puraṇa, Varaha Puraṇa, Skanda Puraṇa, Vamana Puraṇa, Kurma Puraṇa, Matsya Puraṇa, Garuda Puraṇa, Brahmanda Puraṇa)
+[ACESSO GITHUB] - (não mvp) Repositório com os Upapuraṇas (Sanatkumāra Puraṇa, Narasimha Puraṇa, Bṛhannāradīya Puraṇa, Śiva-rahasya Puraṇa, Durvāsa Puraṇa, Kapila Puraṇa, Vāmana Puraṇa, Bhārgava Puraṇa, Varuṇa Puraṇa, Kālika Puraṇa, Sāmba Puraṇa, Nandi Puraṇa, Sūrya/Saura Puraṇa, Parāśara Puraṇa, Vasiṣṭha Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Haṃsa Puraṇa)
+[ACESSO GITHUB] - (não mvp) Repositório com outros puranas (Devī Bhāgavata Puraṇa, Kālika Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Sūrya/Saura Puraṇa, Narasimha Puraṇa, Viṣṇudharma Puraṇa, Viṣṇudharmottara Puraṇa, Śivadharma Puraṇa, Bṛhaddharma Puraṇa, Samba Puraṇa, Saura Puraṇa, Parāśara Puraṇa, Brahmāṇḍa Puraṇa, Aditya Puraṇa, Ekamra Puraṇa, Kalki Puraṇa, Dattātreya/Dattā Puraṇa, Tripurā Puraṇa, Maheshvara Puraṇa)

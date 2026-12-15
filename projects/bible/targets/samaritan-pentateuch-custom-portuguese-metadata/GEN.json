@@ -555,6 +555,143 @@
               "isWordOfGod": true
             }
           }
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "verse": 29,
+          "metadata": {
+            "16-KL": {
+              "segment": "KL",
+              "isWordOfGod": true
+            },
+            "4-HNH": {
+              "segment": "HNH",
+              "isWordOfGod": true
+            },
+            "5-NTTJ": {
+              "segment": "NTTJ",
+              "isWordOfGod": true
+            },
+            "6-L": {
+              "segment": "L",
+              "isWordOfGod": true
+            },
+            "7-KM": {
+              "segment": "KM",
+              "isWordOfGod": true
+            },
+            "8->T": {
+              "segment": ">T",
+              "isWordOfGod": true
+            },
+            "9-KL": {
+              "segment": "KL",
+              "isWordOfGod": true
+            },
+            "10-<FB": {
+              "segment": "<FB",
+              "isWordOfGod": true
+            },
+            "11-ZR<": {
+              "segment": "ZR<",
+              "isWordOfGod": true
+            },
+            "12-ZR<": {
+              "segment": "ZR<",
+              "isWordOfGod": true
+            },
+            "13->CR": {
+              "segment": ">CR",
+              "isWordOfGod": true
+            },
+            "14-<L": {
+              "segment": "<L",
+              "isWordOfGod": true
+            },
+            "15-PNJ": {
+              "segment": "PNJ",
+              "isWordOfGod": true
+            },
+            "34-L": {
+              "segment": "L",
+              "isWordOfGod": true
+            },
+            "35->KLH": {
+              "segment": ">KLH",
+              "isWordOfGod": true
+            },
+            "17-H": {
+              "segment": "H",
+              "isWordOfGod": true
+            },
+            "18->RY": {
+              "segment": ">RY",
+              "isWordOfGod": true
+            },
+            "19-W": {
+              "segment": "W",
+              "isWordOfGod": true
+            },
+            "20->T": {
+              "segment": ">T",
+              "isWordOfGod": true
+            },
+            "21-KL": {
+              "segment": "KL",
+              "isWordOfGod": true
+            },
+            "22-<Y": {
+              "segment": "<Y",
+              "isWordOfGod": true
+            },
+            "23->CR": {
+              "segment": ">CR",
+              "isWordOfGod": true
+            },
+            "24-B": {
+              "segment": "B",
+              "isWordOfGod": true
+            },
+            "25-W": {
+              "segment": "W",
+              "isWordOfGod": true
+            },
+            "26-PRJ": {
+              "segment": "PRJ",
+              "isWordOfGod": true
+            },
+            "27-<Y": {
+              "segment": "<Y",
+              "isWordOfGod": true
+            },
+            "28-ZR<": {
+              "segment": "ZR<",
+              "isWordOfGod": true
+            },
+            "29-ZR<": {
+              "segment": "ZR<",
+              "isWordOfGod": true
+            },
+            "30-L": {
+              "segment": "L",
+              "isWordOfGod": true
+            },
+            "31-KM": {
+              "segment": "KM",
+              "isWordOfGod": true
+            },
+            "32-J": {
+              "segment": "J",
+              "isWordOfGod": true
+            },
+            "33-HJH": {
+              "segment": "HJH",
+              "isWordOfGod": true
+            }
+          }
         }
       ]
     },
@@ -616,7 +753,13 @@
       "BHMH",
       "KLW",
       "JM",
-      "THW"
+      "THW",
+      "HNH",
+      "JRQ",
+      "TWLDT",
+      "JHWH",
+      "HCQH",
+      "J<LH"
     ],
     "distinct": {
       "segment": {
@@ -664,6 +807,20 @@
         },
         "KBCWH": {
           "suffix": "H"
+        },
+        "YB>M": {
+          "suffix": "M"
+        },
+        "MQDM": {
+          "prefix": "M"
+        }
+      },
+      "word": {
+        "LMJNJHM": {
+          "suffix": "HM"
+        },
+        "JHJH": {
+          "suffix": "HJH"
         }
       }
     }
@@ -925,7 +1082,7 @@
       "value": "asa"
     },
     "HM": {
-      "suffix": "deles"
+      "suffix": "seus|deles"
     },
     "MJNJ": {
       "value": "espécies"
@@ -949,10 +1106,10 @@
       "value": "besta"
     },
     ">DM": {
-      "value": "terrestre"
+      "value": "terreno"
     },
     "HW": {
-      "value": "seu|dele(a)"
+      "value": "seu|dele"
     },
     "N": {
       "prefix": "nós"
@@ -1000,9 +1157,6 @@
     "M>D": {
       "value": "muito"
     },
-    "HCCJ": {
-      "value": "sexto"
-    },
     "YB>": {
       "value": "exércitos"
     },
@@ -1029,9 +1183,6 @@
     },
     ">LHJM": {
       "value": "Divos"
-    },
-    "TWLDT": {
-      "value": "suas gerações|suas origens"
     },
     ">LH": {
       "value": "estes|estas"
@@ -1073,7 +1224,7 @@
       "value": "desde|de"
     },
     "HCQH": {
-      "value": "regava"
+      "value": "embebia"
     },
     "YR": {
       "value": "formar"
@@ -1088,7 +1239,7 @@
       "value": "nariz|narina"
     },
     "NCMT": {
-      "value": "sopro de"
+      "value": "fôlego de"
     },
     "V<": {
       "value": "plantar"
@@ -1328,7 +1479,7 @@
       "value": "varoa"
     },
     ">JC": {
-      "value": "varão"
+      "value": "senhor"
     },
     ">B": {
       "value": "papai"
@@ -1340,7 +1491,7 @@
       "value": "aderir"
     },
     ">CT": {
-      "value": "varoa"
+      "value": "senhora"
     },
     "TBCCW": {
       "value": "envergonhavam"
@@ -1394,7 +1545,7 @@
       "value": "morrais"
     },
     "KM": {
-      "suffix": "vós"
+      "value": "vós"
     },
     "D<": {
       "value": "saber"
@@ -1489,6 +1640,15 @@
     },
     "KLW": {
       "value": "concluiu"
+    },
+    "CCJ": {
+      "value": "sexto"
+    },
+    "TWLDT": {
+      "value": "suas gerações"
+    },
+    "XJJM": {
+      "value": "vidas"
     }
   }
 }

@@ -88,14 +88,6 @@
               "segment": "ለ",
               "isWordOfGod": true
             },
-            "5-ይ": {
-              "segment": "ይ",
-              "isWordOfGod": true
-            },
-            "6-ትጋባእ": {
-              "segment": "ትጋባእ",
-              "isWordOfGod": true
-            },
             "7-ማይ": {
               "segment": "ማይ",
               "isWordOfGod": true
@@ -131,6 +123,48 @@
             "15-ያስተርኢ": {
               "segment": "ያስተርኢ",
               "isWordOfGod": true
+            },
+            "29-የብስ": {
+              "segment": "የብስ"
+            },
+            "17-ወ": {
+              "segment": "ወ"
+            },
+            "18-ኮነ": {
+              "segment": "ኮነ"
+            },
+            "19-ከማ": {
+              "segment": "ከማ"
+            },
+            "20-ሁ": {
+              "segment": "ሁ"
+            },
+            "21-ወ": {
+              "segment": "ወ"
+            },
+            "22-ተጋብአ": {
+              "segment": "ተጋብአ"
+            },
+            "23-ማይ": {
+              "segment": "ማይ"
+            },
+            "24-ውስተ": {
+              "segment": "ውስተ"
+            },
+            "25-ምእላዲ": {
+              "segment": "ምእላዲ"
+            },
+            "26-ሁ": {
+              "segment": "ሁ"
+            },
+            "27-ወ": {
+              "segment": "ወ"
+            },
+            "28-አስተርአየ": {
+              "segment": "አስተርአየ"
+            },
+            "30-።": {
+              "segment": "።"
             }
           }
         },
@@ -364,7 +398,115 @@
         null,
         null,
         null,
-        null,
+        {
+          "verse": 20,
+          "metadata": {
+            "24-ሰማይ": {
+              "segment": "ሰማይ",
+              "isWordOfGod": true
+            },
+            "4-ለ": {
+              "segment": "ለ",
+              "isWordOfGod": true
+            },
+            "5-ታ": {
+              "segment": "ታ",
+              "isWordOfGod": true
+            },
+            "6-ውጽእ": {
+              "segment": "ውጽእ",
+              "isWordOfGod": true
+            },
+            "7-ማይ": {
+              "segment": "ማይ",
+              "isWordOfGod": true
+            },
+            "8-ዘ": {
+              "segment": "ዘ",
+              "isWordOfGod": true
+            },
+            "9-ይት": {
+              "segment": "ይት",
+              "isWordOfGod": true
+            },
+            "10-ሐወስ": {
+              "segment": "ሐወስ",
+              "isWordOfGod": true
+            },
+            "11-ዘ": {
+              "segment": "ዘ",
+              "isWordOfGod": true
+            },
+            "12-ቦ": {
+              "segment": "ቦ",
+              "isWordOfGod": true
+            },
+            "13-መንፈሰ": {
+              "segment": "መንፈሰ",
+              "isWordOfGod": true
+            },
+            "14-ሕይወት": {
+              "segment": "ሕይወት",
+              "isWordOfGod": true
+            },
+            "15-ወ": {
+              "segment": "ወ",
+              "isWordOfGod": true
+            },
+            "16-አዕዋፈ": {
+              "segment": "አዕዋፈ",
+              "isWordOfGod": true
+            },
+            "17-ዘ": {
+              "segment": "ዘ",
+              "isWordOfGod": true
+            },
+            "18-ይ": {
+              "segment": "ይ",
+              "isWordOfGod": true
+            },
+            "19-ሠርር": {
+              "segment": "ሠርር",
+              "isWordOfGod": true
+            },
+            "20-መልዕልተ": {
+              "segment": "መልዕልተ",
+              "isWordOfGod": true
+            },
+            "21-ምድር": {
+              "segment": "ምድር",
+              "isWordOfGod": true
+            },
+            "22-ወ": {
+              "segment": "ወ",
+              "isWordOfGod": true
+            },
+            "23-መትሕት": {
+              "segment": "መትሕት",
+              "isWordOfGod": true
+            },
+            "25-ወ": {
+              "segment": "ወ",
+              "isWordOfGod": true
+            },
+            "26-ኮነ": {
+              "segment": "ኮነ",
+              "isWordOfGod": true
+            },
+            "27-ከማ": {
+              "segment": "ከማ",
+              "isWordOfGod": true
+            },
+            "28-ሁ": {
+              "segment": "ሁ",
+              "isWordOfGod": true
+            },
+            "29-።": {
+              "segment": "።",
+              "isWordOfGod": true
+            }
+          }
+        },
         null,
         {
           "verse": 22,
@@ -504,6 +646,59 @@
               "isWordOfGod": true
             }
           }
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "verse": 29,
+          "metadata": {
+            "11-ዘ": {
+              "segment": "ዘ",
+              "isWordOfGod": true
+            },
+            "12-ይ": {
+              "segment": "ይ",
+              "isWordOfGod": true
+            },
+            "13-ዘራ": {
+              "segment": "ዘራ",
+              "isWordOfGod": true
+            },
+            "14-እ": {
+              "segment": "እ",
+              "isWordOfGod": true
+            },
+            "4-ናሁ": {
+              "segment": "ናሁ",
+              "isWordOfGod": true
+            },
+            "5-ወ": {
+              "segment": "ወ",
+              "isWordOfGod": true
+            },
+            "6-ሀብ": {
+              "segment": "ሀብ",
+              "isWordOfGod": true
+            },
+            "7-ኩ": {
+              "segment": "ኩ",
+              "isWordOfGod": true
+            },
+            "8-ክሙ": {
+              "segment": "ክሙ",
+              "isWordOfGod": true
+            },
+            "9-ኵሎ": {
+              "segment": "ኵሎ",
+              "isWordOfGod": true
+            },
+            "10-ሣዕረ": {
+              "segment": "ሣዕረ",
+              "isWordOfGod": true
+            }
+          }
         }
       ]
     }
@@ -520,7 +715,8 @@
       "ይ",
       "ዘ",
       "እም",
-      "እመ"
+      "እመ",
+      "ይት"
     ],
     "suffix": [
       "ሁ",
@@ -528,7 +724,8 @@
       "እ",
       "ኒ",
       "ሂ",
-      "ሙ"
+      "ሙ",
+      "ክሙ"
     ],
     "lexeme": [
       "ታሕተ",
@@ -538,7 +735,13 @@
       "ወጽእ",
       "ይምልክ",
       "ውጽእ",
-      "ዘመደ"
+      "ዘመደ",
+      "ጋባእ",
+      "ናሁ",
+      "በቍል",
+      "እምነ",
+      "ሰብእ",
+      "በሊዕ"
     ],
     "distinct": {
       "segment": {
@@ -556,6 +759,17 @@
         },
         "አምሳሊነ": {
           "suffix": "ነ"
+        },
+        "ቅንይዋ": {
+          "suffix": "ዋ"
+        },
+        "ሀብኩ": {
+          "prefix": "ሀብ"
+        }
+      },
+      "word": {
+        "ወኰንንዎሙ": {
+          "suffix": "ዎሙ"
         }
       }
     }
@@ -688,9 +902,6 @@
     "ይ": {
       "prefix": "ele(s)|é|se"
     },
-    "ትጋባእ": {
-      "value": "reunam"
-    },
     "ቤ": {
       "value": "dizer"
     },
@@ -711,9 +922,6 @@
     },
     "የብስ": {
       "value": "solo seco"
-    },
-    "ተጋብአ": {
-      "value": "reuniram-se"
     },
     "ምእላዲ": {
       "value": "local"
@@ -740,7 +948,7 @@
       "value": "verdejante"
     },
     "ምድር": {
-      "value": "terra|solo|campo"
+      "value": "solo|campo"
     },
     "ሣዕር": {
       "value": "erva"
@@ -898,9 +1106,6 @@
     "ውጽእ": {
       "value": "produza"
     },
-    "ትሐወስ": {
-      "value": "move|agita"
-    },
     "ቦ": {
       "value": "possui"
     },
@@ -1031,7 +1236,7 @@
       "value": "peixe"
     },
     "ኵሉ": {
-      "value": "cada|inteiro|todo"
+      "value": "todo"
     },
     "ናሁ": {
       "value": "eis"
@@ -1144,9 +1349,6 @@
     },
     "ሐቅል": {
       "value": "campo"
-    },
-    "ይብቈል": {
-      "value": "brote"
     },
     "ያዝነመ": {
       "value": "choveu"
@@ -1458,7 +1660,7 @@
       "value": "dentre"
     },
     "ብእሲ": {
-      "value": "varão"
+      "value": "senhor"
     },
     "ዝንቱ": {
       "value": "este"
@@ -1664,6 +1866,30 @@
     },
     "ዐበይተ": {
       "value": "grandiosos"
+    },
+    "ጋባእ": {
+      "value": "reunir"
+    },
+    "ሐወስ": {
+      "value": "agitar"
+    },
+    "ይት": {
+      "prefix": "se"
+    },
+    "ተ": {
+      "prefix": ""
+    },
+    "ተጋብአ": {
+      "value": "reunam-se"
+    },
+    "ኩ": {
+      "value": "eu"
+    },
+    "ብቈል": {
+      "value": "brotar"
+    },
+    "እምነ": {
+      "value": "desde a"
     }
   }
 }

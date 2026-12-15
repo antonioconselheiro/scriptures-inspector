@@ -86,11 +86,11 @@ A decisão é manter “mares” e “dias” segundo cada contexto, sem apagar 
 - [Gênesis 1:26 no Pentateuco Samaritano](https://samaritantorah.com/gn1-26), para **HJM**, “o mar”.
 - A coleção de texto crítico usada pelo projeto tem como fonte [DT-UCPH/sp](https://github.com/DT-UCPH/sp); as equivalências Unicode acima seguem o mapeamento samaritano implementado no software.
 
-### Gênesis 3:1 e 3:7 — Safados e Pelados
+### Gênesis 3:1 e 3:7 — Astuto e Desnutos
 
 | Referência | Forma consonantal samaritana | Decisão |
 |---|---|---|
-| Gênesis 3:1 | `<RWM` — ࠏࠓࠅࠌ | safado/pelado |
-| Gênesis 3:7 | `<RMJM` — ࠏࠓࠌࠉࠌ | pelados |
+| Gênesis 3:1 | `<RWM` — ࠏࠓࠅࠌ | astuto |
+| Gênesis 3:7 | `<RMJM` — ࠏࠓࠌࠉࠌ | desnutos |
 
-Mantém-se “safado/pelados” para preservar, em português, a aproximação entre as formas e o efeito de leitura adotado para os termos correspondentes no hebraico. Esta nota registra apenas a correspondência e a decisão samaritana; a justificativa lexical, o jogo de palavras, as fontes rabínicas e as ressalvas filológicas estão em [Gênesis 2:25; 3:1; 3:7 da nota hebraica](./hebrew-stuttgartensia.md#genesis-3-1-e-3-7). Não se pressupõe que os dois termos tenham sentido lexical idêntico.
+“Astuto/desnutos” preserva, em português, a aproximação sonora entre as formas samaritana e hebraica sem pressupor que os termos tenham sentido lexical idêntico. “Desnuto” é uma forma poética adotada para expressar “nu” e aproximar os sons de “astuto”. A explicação do jogo de palavras e das ressalvas filológicas está em [Gênesis 2:25; 3:1; 3:7 da nota hebraica](./hebrew-stuttgartensia.md#genesis-3-1-e-3-7).

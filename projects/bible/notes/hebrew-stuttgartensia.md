@@ -235,66 +235,31 @@ Assim, a escolha preserva a função de retomada pronominal como convenção tra
 - [Gênesis 2:25 no texto hebraico](https://www.sefaria.org/Genesis.2.25?lang=bi), com **אִשְׁתּוֹ** (“sua mulher/esposa”).
 
 <a id="genesis-3-1-e-3-7"></a>
-## Gênesis 2:25; 3:1; 3:7 — Safados e Pelados
+## Gênesis 2:25; 3:1; 3:7 — Astuto e Desnutos
 
 ### Decisão de tradução
 
 | Referência | Forma massorética | Forma consonantal | Decisão |
 |---|---|---|---|
-| Gênesis 2:25 | עֲרוּמִּים (*ʿărummîm*) | ערומים | pelados |
-| Gênesis 3:1 | עָרוּם (*ʿārûm*) | ערום | safado |
-| Gênesis 3:7 | עֵירֻמִּם (*ʿērummim*) | עירמם | pelados |
+| Gênesis 2:25 | עֲרוּמִּים (*ʿărummîm*) | ערומים | desnutos |
+| Gênesis 3:1 | עָרוּם (*ʿārûm*) | ערום | astuto |
+| Gênesis 3:7 | עֵירֻמִּם (*ʿērummim*) | עירמם | desnutos |
 
 **Correção de referência:** a forma עֲרוּמִּים ocorre em Gênesis 2:25, não em 3:1. Em 3:1, o adjetivo aplicado à serpente é עָרוּם; em 3:7, o narrador volta à nudez do casal com עֵירֻמִּם. Gênesis 2:25 precisa ser considerado junto com 3:1 porque a proximidade entre os dois versículos é a base do jogo de palavras.
 
-“Pelados” preserva o sentido corporal de “nus” e, por seu registro coloquial, prepara o contraste com “safado”. Em português contemporâneo, “safado” pode sugerir alguém sem pudor, malicioso ou sexualmente atrevido. A escolha para עָרוּם é, portanto, **interpretativa e marcada**: não afirma que “sexualmente licencioso” seja o sentido lexical primário do adjetivo hebraico. A tradução usual “astuto”, “sagaz” ou “prudente” representa melhor seu sentido lexical corrente, mas não deixa visível a associação narrativa e exegética entre a nudez do casal e a intenção da serpente. “Safado” foi escolhido para tornar esse subtexto perceptível em português; esta nota registra a razão e o custo semântico da escolha.
+“Astuto” traduz o sentido de עָרוּם no versículo 3:1. “Desnuto” é uma forma poética adotada nesta tradução para עֲרוּמִּים e עֵירֻמִּם, com o sentido de “nu” ou “desnudo”; sua semelhança sonora com “astuto” torna perceptível em português o jogo de palavras presente na sequência. “Desnuto” é uma escolha de tradução que aproxima os sons sem confundir os sentidos.
 
 ### Base filológica: proximidade sonora, não identidade etimológica necessária
 
 No texto consonantal, Gênesis 2:25 עֲרוּמִּים e 3:1 עָרוּם compartilham a sequência consonantal ערומ (ʿ-r-w-m), com flexão plural e singular respectivamente. A forma de 3:7, עירמם, inclui um *yod* na grafia plena. A vocalização massorética diferencia as formas e os sentidos: a primeira e a terceira significam “nus”; a forma de 3:1 descreve a serpente como “astuta/sagaz”.
 
-É mais seguro descrever a relação como **paronomásia** (jogo de palavras por semelhança de som e grafia) do que afirmar que “nudez” e “astúcia” são um único sentido ou derivam da mesma raiz. O léxico BDB registra separadamente a palavra para “nu” e a palavra para “astuto”, e discute uma derivação distinta para o primeiro grupo. Ibn Ezra também observa que עָרוּם e עֲרוּמִּים têm significados diferentes, mas entende a proximidade como recurso poético da Escritura. Em contraste, a própria sequência dos versículos e a nota filológica da NET Bible reconhecem o jogo entre “nus” em 2:25 e “astuta” em 3:1. A proposta “pelados/safado” traduz deliberadamente essa ligação formal e acrescenta a leitura sensual apoiada pela tradição interpretativa abaixo.
-
-### Tradição interpretativa sensual sobre a serpente
-
-O apoio mais direto para “safado” como escolha contextual vem de **Bereshit Rabbah 18:6**. Ao explicar por que a narrativa da serpente aparece logo depois de dizer que o casal estava nu, Rabi Yehoshua ben Korḥa afirma que a serpente viu os dois “ocupados no caminho da natureza” (*mitʿasqin be-derekh eretz*) e “desejou-a” (*ve-nitʾavah lah*). O sujeito do desejo é a serpente, e “ela” é Eva. Neste contexto, a interpretação entende a astúcia da serpente como ligada a desejo sexual, e não apenas a esperteza.
-
-[Rashi sobre Gênesis 3:1](https://www.sefaria.org/Rashi_on_Genesis.3.1) preserva explicitamente essa leitura de Bereshit Rabbah: a serpente viu o casal nu e envolvido no ato sexual diante de todos, e desejou Eva. Rashi, portanto, é testemunho medieval da recepção desse midrash; não é uma evidência lexical independente.
-
-Outras fontes ajudam a graduar a força da leitura:
-
-- **Tosefta Sotah 4:5** e o paralelo em **Talmud Babilônico, Sotah 9b** dizem que a serpente queria matar Adão e casar-se com Eva. São testemunhos explícitos de desejo possessivo e intenção de união; por si sós, não dizem necessariamente que a serpente consumou uma relação sexual.
-- **Talmud Babilônico, Shabbat 146a** (com paralelos que Sergey Minov lista em Yevamot 103b e Avodah Zarah 22b) desenvolve a tradição de que a serpente “veio sobre” Eva e lhe transmitiu impureza. Aqui a interpretação é mais forte: a sedução é figurada como contato sexual.
-- **Bereshit Rabbah 20:11 e 22:2** preservam jogos aramaicos entre Eva e “serpente” e tratam Eva como causa da queda de Adão. São paralelos para a associação simbólica, não prova de que o hebraico ערום signifique “safado”.
-- **4 Macabeus 18:7–9**, obra judaica antiga, põe na fala da mãe dos mártires a afirmação de que nem sedutor nem “serpente enganadora” violou a pureza de sua virgindade. Sergey Minov considera esse trecho um possível indício de que o motivo sexual já circulava no período do Segundo Templo, mas isso é uma hipótese de história da tradição: a passagem não comenta diretamente Gênesis 3 nem identifica expressamente a serpente com a personagem de Eva.
-- O **Apocalipse de Moisés**, recensão grega da família textual mais ampla conhecida como **Vida de Adão e Eva** (capítulos 15–21), expande a narrativa de Gênesis: Satanás age pela boca da serpente, engana Eva e, no capítulo 19, põe no fruto seu “veneno” ou “desejo” (*epithymia*; traduzido em algumas versões como “luxúria”). Depois de comer, Eva percebe sua nudez. Isso aproxima desejo, serpente e nudez na recepção narrativa, mas o texto grego principal não relata claramente uma relação sexual de Eva com Satanás; a “luxúria” pode significar desejo/cobiça ou ser entendida sexualmente conforme a interpretação.
-- O **Zohar, Bereshit 44:455**, associa a serpente a Samael/Satan e reúne tradições de sedução, nudez e relação sexual com Eva. É um desenvolvimento místico medieval posterior, útil como testemunho de recepção, não como testemunho do sentido original do vocábulo.
-
-#### Apocalipse de Moisés e a avaliação de E. Earle Ellis
-
-A dissertação de E. Earle Ellis arquivada localmente, *The Use of the Old Testament in the Pauline Epistles* (Universidade de Edimburgo, 1955), discute em “The Nature of Eve’s Sin” (pp. 78–80) tanto as tradições rabínicas sobre a serpente e Eva quanto o Apocalipse de Moisés. Ellis observa que o apócrifo apresenta a serpente/Satan colocando no fruto o “veneno da luxúria” e Eva comendo-o; ressalva, porém, que “luxúria” não precisa significar desejo sexual. Ele também considera muito incerta a tentativa de fazer dessa tradição a explicação da analogia de Paulo em 2 Coríntios 11:3.
-
-Esse cuidado é importante para a presente decisão. Em 2 Coríntios 11:3, Paulo compara a sedução de Eva pela serpente à possibilidade de a comunidade ser desviada; a analogia pode evocar fidelidade conjugal (cf. 2 Coríntios 11:2), mas não especifica que a tentação de Gênesis foi uma relação sexual. Ellis considera gratuita a inferência de que a analogia paulina estabeleça a natureza sexual do pecado de Eva e observa que a leitura da “Eva impudica” se desenvolve em tradições posteriores. Portanto, Ellis **não valida** “safado” como sentido lexical de עָרוּם; sua discussão acrescenta contexto para a história da interpretação e reforça a necessidade de apresentar “safado” como escolha tradutória interpretativa.
-
-Também é necessário distinguir as diferentes recensões da **Vida de Adão e Eva**, em vez de tratar o título como se designasse um texto único e uniforme. J. R. C. Cousland conclui, em estudo das versões grega e latina, que o texto grego e seu arquétipo não sustentam que Satanás tenha mantido relação sexual com Eva; há uma interpolação em um manuscrito grego e diferenças entre as recensões latinas, com a versão latina P sendo mais explícita. A interpretação sexual da “luxúria” do capítulo 19 é discutível e não deve ser confundida com uma afirmação narrativa inequívoca de coito.
+É mais seguro descrever a relação como **paronomásia** (jogo de palavras por semelhança de som e grafia) do que afirmar que “nudez” e “astúcia” são um único sentido ou derivam da mesma raiz. O léxico BDB registra separadamente a palavra para “nu” e a palavra para “astuto”, e discute uma derivação distinta para o primeiro grupo. Ibn Ezra também observa que עָרוּם e עֲרוּמִּים têm significados diferentes, mas entende a proximidade como recurso poético da Escritura. A sequência dos versículos e a nota filológica da NET Bible reconhecem o jogo entre “nus” em 2:25 e “astuta” em 3:1; “desnuto/astuto” procura reproduzir esse efeito poético em português sem atribuir sentido idêntico às palavras hebraicas.
 
 #### Referências
 
-- [Texto hebraico de Bereshit Rabbah 18:6 e tradução](https://www.sefaria.org/Bereshit_Rabbah.18.6).
-- [Rashi sobre Gênesis 3:1](https://www.sefaria.org/Rashi_on_Genesis.3.1).
-- [Tosefta Sotah 4:5](https://www.sefaria.org/Tosefta_Sotah.4.5) e [Talmud Babilônico, Sotah 9b](https://www.sefaria.org/Sotah.9b).
-- [Talmud Babilônico, Shabbat 146a](https://www.sefaria.org/Shabbat.146a).
-- [Bereshit Rabbah 20:11](https://www.sefaria.org/Bereshit_Rabbah.20.11) e [22:2](https://www.sefaria.org/Bereshit_Rabbah.22.2).
-- [4 Macabeus 18](https://www.biblegateway.com/passage/?search=4%20Maccabees%2018&version=NRSVUE), especialmente 18:7–9.
-- [Apocalipse de Moisés 19](https://intertextual.bible/read/apocalypse-of-moses/19), no contexto dos capítulos 15–21.
-- [Zohar, Bereshit 44:455](https://www.sefaria.org/Zohar%2C_Bereshit.44.455).
-- [Pirkei de-Rabbi Eliezer 21](https://www.sefaria.org/Pirkei_DeRabbi_Eliezer.21), outra referência rabínica sobre a serpente e Eva, catalogada por Minov entre as tradições de relação sexual.
 - [Ibn Ezra sobre Gênesis 3:1](https://www.sefaria.org/Ibn_Ezra_on_Genesis.3.1): reconhece o uso poético da semelhança entre “nu” e “astuto”, apesar da diferença de sentido.
 - Brown, Driver e Briggs, verbetes [עֵירֹם](https://www.sefaria.org/BDB%2C_%D7%A2%D6%B5%D7%99%D7%A8%D6%B9%D7%9D) e עָרוּם; [NET Bible, notas a Gênesis 3](https://bible.org/netbible/gen3_notes.htm), nota sobre o jogo de palavras em 2:25–3:1.
 - Zvi Ron, [“Wordplay in Genesis 2:25–3:1”](https://www.jewishbible.org/articles/wordplay-in-genesis-2-25-3-1/), *Jewish Bible Quarterly* 42:1 (2014): discute Ibn Ezra, a paronomásia, a distinção lexical e leituras alternativas do efeito literário.
-- E. Earle Ellis, *The Use of the Old Testament in the Pauline Epistles* (dissertação de doutorado, University of Edinburgh, 1955), pp. 78–80, “The Nature of Eve’s Sin”. A cópia consultada está em [references](./references/THE%20USE%20OP%20THE%20OLD%20TESTAMENT%20IN%20THE%20PATJLINE%20EPISTLES%20-%20EllisEE_1955redux.txt); o nome do arquivo preserva erros de OCR no título.
-- J. R. C. Cousland, [“Adam and Evel: Did Satan Sleep with Eve in the Greek and Latin Lives of Adam and Eve?”](https://doi.org/10.1093/jts/flaa001), *The Journal of Theological Studies* 71:1 (2020), pp. 134–157.
-- Sergey Minov, [“‘Serpentine’ Eve in Syriac Christian Literature of Late Antiquity”](https://publications.hse.ru/chapters/968682266), em Daphna V. Arbel e Andrei A. Orlov (orgs.), *With Letters of Light: Studies in the Dead Sea Scrolls, Early Jewish Apocalypticism, Magic, and Mysticism in Honor of Rachel Elior* (De Gruyter, 2010), pp. 92–114, especialmente pp. 94–97. A cópia local está em [references](./references/Studies%20in%20The%20Dead%20Sea%20Scrolls%20Early%20Jewish%20Apocalypticism%20Magic%20and%20Mysticism%20Daphna%20V.%20Arbel%20Andrei%20A.%20Orlov%20With%20Letters%20of%20Light.txt).
 
 <a id="adam-terrestrial"></a>
 ## אָדָם e אֲדָמָה — “terrestre” e “terreno”

@@ -718,128 +718,132 @@
               "segment": "זֹרֵ֣עַ",
               "isWordOfGod": true
             },
-            "29-עץ": {
-              "segment": "עֵ֖ץ",
-              "isWordOfGod": true
-            },
             "30-זרע": {
               "segment": "זֹרֵ֣עַ",
               "isWordOfGod": true
             },
-            "31-זרע": {
-              "segment": "זָ֑רַע",
-              "isWordOfGod": true
-            },
-            "32-ל": {
-              "segment": "לָ",
-              "isWordOfGod": true
-            },
-            "33-כם": {
-              "segment": "כֶ֥ם",
-              "isWordOfGod": true
-            },
-            "35-ה": {
-              "segment": "ה",
-              "isWordOfGod": true
-            },
-            "26-ב": {
-              "segment": "בּ֥",
-              "isWordOfGod": true
-            },
-            "27-ו": {
-              "segment": "וֹ",
-              "isWordOfGod": true
-            },
-            "6-נתתי": {
-              "segment": "נָתַ֨תִּי",
-              "isWordOfGod": true
-            },
-            "7-ל": {
-              "segment": "לָ",
-              "isWordOfGod": true
-            },
-            "8-כם": {
-              "segment": "כֶ֜ם",
-              "isWordOfGod": true
-            },
-            "9-את": {
-              "segment": "אֶת",
-              "isWordOfGod": true
-            },
-            "10-כל": {
-              "segment": "כָּל",
-              "isWordOfGod": true
-            },
-            "11-עשב": {
-              "segment": "עֵ֣שֶׂב",
-              "isWordOfGod": true
-            },
-            "13-זרע": {
-              "segment": "זֶ֗רַע",
-              "isWordOfGod": true
-            },
-            "14-אשר": {
-              "segment": "אֲשֶׁר֙",
-              "isWordOfGod": true
-            },
-            "15-על": {
-              "segment": "עַל",
-              "isWordOfGod": true
-            },
-            "16-פני": {
-              "segment": "פְּנֵ֣י",
-              "isWordOfGod": true
-            },
-            "17-כל": {
-              "segment": "כָל",
-              "isWordOfGod": true
-            },
-            "18-ה": {
-              "segment": "הָ",
-              "isWordOfGod": true
-            },
-            "19-ארץ": {
-              "segment": "אָ֔רֶץ",
-              "isWordOfGod": true
-            },
-            "20-ו": {
-              "segment": "וְ",
-              "isWordOfGod": true
-            },
-            "21-את": {
-              "segment": "אֶת",
-              "isWordOfGod": true
-            },
-            "22-כל": {
-              "segment": "כָּל",
-              "isWordOfGod": true
-            },
-            "23-ה": {
-              "segment": "הָ",
-              "isWordOfGod": true
-            },
-            "24-עץ": {
-              "segment": "עֵ֛ץ",
-              "isWordOfGod": true
-            },
-            "25-אשר": {
+            "24-אשר": {
               "segment": "אֲשֶׁר",
               "isWordOfGod": true
             },
-            "38-ל": {
+            "4-הנה": {
+              "segment": "הִנֵּה֩",
+              "isWordOfGod": true
+            },
+            "5-נתתי": {
+              "segment": "נָתַ֨תִּי",
+              "isWordOfGod": true
+            },
+            "6-ל": {
+              "segment": "לָ",
+              "isWordOfGod": true
+            },
+            "7-כם": {
+              "segment": "כֶ֜ם",
+              "isWordOfGod": true
+            },
+            "8-את": {
+              "segment": "אֶת",
+              "isWordOfGod": true
+            },
+            "9-כל": {
+              "segment": "כָּל",
+              "isWordOfGod": true
+            },
+            "10-עשב": {
+              "segment": "עֵ֣שֶׂב",
+              "isWordOfGod": true
+            },
+            "11-זרע": {
+              "segment": "זֹרֵ֣עַ",
+              "isWordOfGod": true
+            },
+            "13-אשר": {
+              "segment": "אֲשֶׁר֙",
+              "isWordOfGod": true
+            },
+            "14-על": {
+              "segment": "עַל",
+              "isWordOfGod": true
+            },
+            "15-פני": {
+              "segment": "פְּנֵ֣י",
+              "isWordOfGod": true
+            },
+            "16-כל": {
+              "segment": "כָל",
+              "isWordOfGod": true
+            },
+            "17-ה": {
+              "segment": "הָ",
+              "isWordOfGod": true
+            },
+            "18-ארץ": {
+              "segment": "אָ֔רֶץ",
+              "isWordOfGod": true
+            },
+            "19-ו": {
+              "segment": "וְ",
+              "isWordOfGod": true
+            },
+            "20-את": {
+              "segment": "אֶת",
+              "isWordOfGod": true
+            },
+            "21-כל": {
+              "segment": "כָּל",
+              "isWordOfGod": true
+            },
+            "22-ה": {
+              "segment": "הָ",
+              "isWordOfGod": true
+            },
+            "23-עץ": {
+              "segment": "עֵ֛ץ",
+              "isWordOfGod": true
+            },
+            "25-ב": {
+              "segment": "בּ֥",
+              "isWordOfGod": true
+            },
+            "26-ו": {
+              "segment": "וֹ",
+              "isWordOfGod": true
+            },
+            "27-פרי": {
+              "segment": "פְרִי",
+              "isWordOfGod": true
+            },
+            "28-עץ": {
+              "segment": "עֵ֖ץ",
+              "isWordOfGod": true
+            },
+            "29-זרע": {
+              "segment": "זֹרֵ֣עַ",
+              "isWordOfGod": true
+            },
+            "31-ל": {
+              "segment": "לָ",
+              "isWordOfGod": true
+            },
+            "32-כם": {
+              "segment": "כֶ֥ם",
+              "isWordOfGod": true
+            },
+            "33-י": {
+              "segment": "יִֽ",
+              "isWordOfGod": true
+            },
+            "35-ל": {
               "segment": "לְ",
               "isWordOfGod": true
             },
-            "39-אכלה": {
+            "36-אכלה": {
               "segment": "אָכְלָֽה",
               "isWordOfGod": true
             },
-            "40-׃": {
+            "37-׃": {
               "segment": "׃",
-              "isWordOfGod": true
-            },
-            "28-פרי": {
-              "segment": "פְרִי",
               "isWordOfGod": true
             }
           }
@@ -928,10 +932,25 @@
         },
         "כִבְשֻׁ֑הָ": {
           "suffix": "ה"
+        },
+        "צְבָאָֽם": {
+          "suffix": "ם"
+        },
+        "מִקֶּ֑דֶם": {
+          "prefix": "מ"
         }
       },
       "word": {
         "לָהֶ֜ם": {
+          "suffix": "ם"
+        },
+        "עֲרוּמִּ֔ים": {
+          "suffix": "ים"
+        },
+        "יִֽהְיֶ֖ה": {
+          "suffix": "היה"
+        },
+        "בְּהִבָּֽרְאָ֑ם": {
           "suffix": "ם"
         }
       }
@@ -947,8 +966,7 @@
       "׃",
       "ו",
       "הו",
-      "הם",
-      "נו"
+      "הם"
     ],
     "lexeme": [
       "ברא",
@@ -969,7 +987,16 @@
       "ברך",
       "בהמה",
       "כלו",
-      "ים"
+      "ים",
+      "הנה",
+      "ירק",
+      "יהוה",
+      "הברא",
+      "תולדות",
+      "השקה",
+      "יעלה",
+      "יצר",
+      "ישם"
     ]
   },
   "lexical": {
@@ -1156,7 +1183,7 @@
       "value": "estação"
     },
     "ימים": {
-      "value": "dias|mares"
+      "value": "aguadias"
     },
     "גדל": {
       "value": "grande"
@@ -1213,7 +1240,7 @@
       "value": "quinto"
     },
     "ב": {
-      "prefix": "em|no(a)"
+      "prefix": "quando|em|no(a)"
     },
     "ה": {
       "prefix": "(d)o(a)(s)",
@@ -1249,7 +1276,7 @@
       "prefix": "nós"
     },
     "אדם": {
-      "value": "terrestre"
+      "value": "terreno"
     },
     "צלמנ": {
       "value": "imagem"
@@ -1283,9 +1310,6 @@
     },
     "אכלה": {
       "value": "alimento"
-    },
-    "הששי": {
-      "value": "sexto"
     },
     "שנ": {
       "value": "ano"
@@ -1345,17 +1369,11 @@
     "עשות": {
       "value": "fazer"
     },
-    "אלהים": {
-      "value": "Divos"
-    },
     "שמים": {
       "value": "céus"
     },
     "אלה": {
       "value": "estes|estas"
-    },
-    "תולדות": {
-      "value": "suas gerações|suas origens"
     },
     "יהוה": {
       "value": "Jeová"
@@ -1394,10 +1412,10 @@
       "value": "desde|de"
     },
     "השקה": {
-      "value": "regava"
+      "value": "embebia"
     },
     "יצר": {
-      "value": "formou"
+      "value": "formar"
     },
     "עפר": {
       "value": "pó"
@@ -1406,7 +1424,7 @@
       "value": "assoprar"
     },
     "נשמת": {
-      "value": "sopro de"
+      "value": "fôlego de"
     },
     "אפי": {
       "value": "nariz|narina"
@@ -1421,7 +1439,7 @@
       "value": "Éden"
     },
     "שם": {
-      "value": "ali|nome"
+      "value": "acolá|nome"
     },
     "מ": {
       "prefix": "de|desde"
@@ -1457,7 +1475,7 @@
       "value": "separa"
     },
     "היה": {
-      "value": "torna-se|era"
+      "value": "serão"
     },
     "ארבעה": {
       "value": "quatro"
@@ -1616,7 +1634,7 @@
       "value": "costela"
     },
     "איש": {
-      "value": "varão"
+      "value": "senhor"
     },
     "אשה": {
       "value": "varoa"
@@ -1694,10 +1712,10 @@
       "value": "aderir"
     },
     "אשת": {
-      "value": "varoa"
+      "value": "senhora"
     },
     "ערומ": {
-      "value": "pelado"
+      "value": "desnuto"
     },
     "תבששו": {
       "value": "envergonhavam"
@@ -1757,7 +1775,7 @@
       "value": "saber"
     },
     "כם": {
-      "suffix": "vós"
+      "value": "vós"
     },
     "ממ": {
       "prefix": "a partir de"
@@ -1857,6 +1875,21 @@
     },
     "ם": {
       "suffix": "ele|dele|seu"
+    },
+    "אלהים": {
+      "value": "Divos"
+    },
+    "ששי": {
+      "value": "sexto"
+    },
+    "תולדות": {
+      "value": "suas gerações"
+    },
+    "חיים": {
+      "value": "vidas"
+    },
+    "ישם": {
+      "value": "acolou"
     }
   }
 }
