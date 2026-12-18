@@ -499,7 +499,7 @@
       "value": "Deus"
     },
     "τὸν": {
-      "value": "o"
+      "value": "o|por"
     },
     "οὐρανὸν": {
       "value": "céu"
@@ -514,7 +514,7 @@
       "value": "terra"
     },
     "ἡ": {
-      "value": "a"
+      "value": "a|na qual"
     },
     "δὲ": {
       "value": "porém|então|e"
@@ -556,7 +556,7 @@
       "value": "para|do(a)"
     },
     "ὕδατος": {
-      "value": "águas"
+      "value": "hidráulico|de água"
     },
     "εἶπεν": {
       "value": "disse"
@@ -568,7 +568,7 @@
       "value": "haja"
     },
     "φῶς": {
-      "value": "luz"
+      "value": "fotoluz"
     },
     "ἐγένετο": {
       "value": "houve|aconteceu"
@@ -583,7 +583,7 @@
       "value": "que"
     },
     "καλόν": {
-      "value": "bela"
+      "value": "boa"
     },
     "διεχώρισεν": {
       "value": "separou"
@@ -595,7 +595,7 @@
       "value": "meio"
     },
     "φωτὸς": {
-      "value": "luz"
+      "value": "fotoluz"
     },
     "σκότους": {
       "value": "trevas"
@@ -646,20 +646,20 @@
       "value": "firmamento"
     },
     "οὐρανόν": {
-      "value": "Céu"
+      "value": "céu"
     },
     "δευτέρα": {
       "value": "segundo"
     },
     "συν": {},
     "συναχθήτω": {
-      "value": "reuna-se"
+      "value": "sinagoguem-se|reuna-se"
     },
     "συναγωγὴν": {
-      "value": "reunião"
+      "value": "sinagoga|reunião"
     },
     "ὕδωρ": {
-      "value": "água"
+      "value": "hidráulicos|das águas"
     },
     "οὐρανοῦ": {
       "value": "céu"
@@ -677,13 +677,13 @@
       "value": "terra seca"
     },
     "συνήχθη": {
-      "value": "reuniu-se"
+      "value": "sinagogou-se|reuniu-se"
     },
     "τὰς": {
       "value": "as"
     },
     "συναγωγὰς": {
-      "value": "reunião"
+      "value": "sinagoga|reunião"
     },
     "αὐτῶν": {
       "value": "dela"
@@ -692,7 +692,7 @@
       "value": "apareceu"
     },
     "ξηρὰν": {
-      "value": "seca"
+      "value": "terra seca"
     },
     "τὰ": {
       "value": "as|os"
@@ -704,7 +704,7 @@
       "value": "do(a)s"
     },
     "ὑδάτων": {
-      "value": "águas"
+      "value": "hidráguas"
     },
     "θαλάσσας": {
       "value": "mares"
@@ -716,7 +716,7 @@
       "value": "vegetação"
     },
     "χόρτου": {
-      "value": "de erva"
+      "value": "de hortoerva"
     },
     "σπεῖρον": {
       "value": "semeando|que semeia"
@@ -737,7 +737,7 @@
       "value": "semelhança"
     },
     "ξύλον": {
-      "value": "árvore"
+      "value": "árvore|madeira"
     },
     "κάρπιμον": {
       "value": "frutífera"
@@ -773,7 +773,7 @@
       "value": "surja"
     },
     "φωστῆρες": {
-      "value": "luminares"
+      "value": "fotoluminares"
     },
     "στερεώματι": {
       "value": "do firmamento"
@@ -782,7 +782,7 @@
       "value": "o"
     },
     "φαῦσιν": {
-      "value": "iluminar"
+      "value": "fotoiluminar"
     },
     "διαχωρίζειν": {
       "value": "separar"
@@ -809,7 +809,7 @@
       "value": "de modo que"
     },
     "φαίνειν": {
-      "value": "ilumine"
+      "value": "fotoilumine"
     },
     "τοὺς": {
       "value": "os"
@@ -818,19 +818,19 @@
       "value": "dois"
     },
     "φωστῆρας": {
-      "value": "luminares"
+      "value": "fotoluminares"
     },
     "μεγάλους": {
-      "value": "grande"
+      "value": "megas"
     },
     "φωστῆρα": {
-      "value": "luminar"
+      "value": "fotoluminar"
     },
     "μέγαν": {
-      "value": "grande"
+      "value": "mega"
     },
     "ἀρχὰς": {
-      "value": "começar|governar"
+      "value": "principiar"
     },
     "ἐλάσσω": {
       "value": "menor"
@@ -848,7 +848,7 @@
       "value": "eles"
     },
     "ἄρχειν": {
-      "value": "começar|governar"
+      "value": "principar"
     },
     "τετάρτη": {
       "value": "quarto"
@@ -857,13 +857,13 @@
       "value": "produza"
     },
     "ὕδατα": {
-      "value": "águas"
+      "value": "hidrágua"
     },
     "ἑρπετὰ": {
-      "value": "répteis"
+      "value": "rastejante"
     },
     "ψυχῶν": {
-      "value": "alma"
+      "value": "psico"
     },
     "ζωσῶν": {
       "value": "vivente"
@@ -878,7 +878,7 @@
       "value": "monstros marinhos"
     },
     "μεγάλα": {
-      "value": "grande"
+      "value": "megas"
     },
     "πᾶσαν": {
       "value": "cada|toda"
@@ -887,7 +887,7 @@
       "value": "psique"
     },
     "ζῴων": {
-      "value": "animal"
+      "value": "vivente"
     },
     "ἑρπετῶν": {
       "value": "rastejante"
@@ -962,7 +962,7 @@
       "value": "façamos"
     },
     "ἄνθρωπον": {
-      "value": "homem"
+      "value": "humano"
     },
     "κατ᾽": {
       "value": "conforme|segundo"
@@ -977,7 +977,7 @@
       "value": "semelhança"
     },
     "ἀρχέτωσαν": {
-      "value": "governem"
+      "value": "principiem"
     },
     "ἰχθύων": {
       "value": "peixes"
@@ -986,7 +986,7 @@
       "value": "mar"
     },
     "πετεινῶν": {
-      "value": "aves"
+      "value": "voador"
     },
     "κτηνῶν": {
       "value": "gado"
@@ -1013,7 +1013,7 @@
       "value": "eles|os"
     },
     "ἄρχετε": {
-      "value": "governai|começai"
+      "value": "principiai"
     },
     "κατακυριεύσατε": {
       "value": "dominai"
@@ -1031,7 +1031,7 @@
       "value": "a vós|a vocês"
     },
     "χόρτον": {
-      "value": "erva|herbáceo"
+      "value": "hortoerva"
     },
     "σπόριμον": {
       "value": "sementeira"
@@ -1073,7 +1073,7 @@
       "value": "os"
     },
     "πετεινοῖς": {
-      "value": "pássaros"
+      "value": "voadores"
     },
     "παντὶ": {
       "value": "a todo"
@@ -1088,13 +1088,13 @@
       "value": "viva|vida"
     },
     "χλωρὸν": {
-      "value": "verde"
+      "value": "cloroverde"
     },
     "ὅσα": {
       "value": "tudo quanto"
     },
     "καλὰ": {
-      "value": "belas"
+      "value": "bons|boas"
     },
     "λίαν": {
       "value": "muito"
@@ -1175,7 +1175,7 @@
       "value": "quando"
     },
     "ᾗ": {
-      "value": "na qual"
+      "value": "a|na qual"
     },
     "ἀγροῦ": {
       "value": "do campo"
@@ -1199,7 +1199,7 @@
       "value": "choveu|regou"
     },
     "ἄνθρωπος": {
-      "value": "ser humano"
+      "value": "hominídeos"
     },
     "οὐκ": {
       "value": "não"
@@ -1244,7 +1244,7 @@
       "value": "senhor"
     },
     "παράδεισον": {
-      "value": "jardim"
+      "value": "paradisíaco jardim"
     },
     "ἀνατολὰς": {
       "value": "orientes"
@@ -1271,13 +1271,13 @@
       "value": "bom"
     },
     "παραδείσῳ": {
-      "value": "jardim"
+      "value": "paradisíaco jardim"
     },
     "εἰδέναι": {
-      "value": "saber|conhecer"
+      "value": "conhecer"
     },
     "γνωστὸν": {
-      "value": "conhecimento"
+      "value": "gnosapienciência"
     },
     "καλοῦ": {
       "value": "bem"
@@ -1292,10 +1292,10 @@
       "value": "para fora"
     },
     "ἐξ": {
-      "value": "do"
+      "value": "de|do"
     },
     "ποτίζειν": {
-      "value": "para regar|regar"
+      "value": "irrigar"
     },
     "ἐκεῖθεν": {
       "value": "dali"
@@ -1337,7 +1337,7 @@
       "value": "brasante"
     },
     "πράσινος": {
-      "value": "verde"
+      "value": "verdejante"
     },
     "λίθος": {
       "value": "pedra"
@@ -1403,7 +1403,7 @@
       "value": "terceiro"
     },
     "πορευόμενος": {
-      "value": "que vai"
+      "value": "que vai|indo ao"
     },
     "κατέναντι": {
       "value": "diante de"
@@ -1442,7 +1442,7 @@
       "value": "mal"
     },
     "γινώσκειν": {
-      "value": "conhecimento"
+      "value": "gnosaber"
     },
     "φάγεσθε": {
       "value": "comereis"
@@ -1490,7 +1490,7 @@
       "value": "se encontrou"
     },
     "βοηθὸς": {
-      "value": "auxiliar"
+      "value": "ajudante"
     },
     "ὅμοιος": {
       "value": "semelhante"
@@ -1502,7 +1502,7 @@
       "value": "êxtase"
     },
     "ὕπνωσεν": {
-      "value": "adormeceu"
+      "value": "hipsonou|adormeceu"
     },
     "πλευρῶν": {
       "value": "costelas"
@@ -1598,7 +1598,7 @@
       "value": "estavam|eram"
     },
     "γυμνοί": {
-      "value": "nus"
+      "value": "desnudos"
     },
     "τε": {
       "value": "como"
@@ -1613,7 +1613,7 @@
       "value": "serpente"
     },
     "φρονιμώτατος": {
-      "value": "muito sensato"
+      "value": "sensatíssimo"
     },
     "θηρίων": {
       "value": "feras"
@@ -1631,7 +1631,7 @@
       "value": "serpente"
     },
     "παραδείσου": {
-      "value": "jardim"
+      "value": "paradisíaco jardim"
     },
     "καρποῦ": {
       "value": "fruto"
@@ -1661,7 +1661,7 @@
       "value": "de vós"
     },
     "ὀφθαλμοί": {
-      "value": "olhos"
+      "value": "opticolhos"
     },
     "ἔσεσθε": {
       "value": "sereis"
@@ -1673,19 +1673,19 @@
       "value": "deuses"
     },
     "γινώσκοντες": {
-      "value": "conhecendo"
+      "value": "gnosabendo"
     },
     "ἀρεστὸν": {
       "value": "agradável"
     },
     "ὀφθαλμοῖς": {
-      "value": "olhos"
+      "value": "opticolhos"
     },
     "ἰδεῖν": {
       "value": "ver"
     },
     "ὡραῖόν": {
-      "value": "atraente"
+      "value": "agradável"
     },
     "κατανοῆσαι": {
       "value": "discernir"
@@ -1715,13 +1715,13 @@
       "value": "foram abertos"
     },
     "ὀφθαλμοὶ": {
-      "value": "olhos"
+      "value": "opticolhos"
     },
     "ἔγνωσαν": {
       "value": "reconheceram"
     },
     "γυμνοὶ": {
-      "value": "nus"
+      "value": "desnudos"
     },
     "ἔρραψαν": {
       "value": "costuraram"
@@ -1742,7 +1742,7 @@
       "value": "tangas"
     },
     "φωνὴν": {
-      "value": "voz"
+      "value": "fonovoz"
     },
     "ἤκουσαν": {
       "value": "ouviram"
@@ -1751,7 +1751,7 @@
       "value": "senhor"
     },
     "περιπατοῦντος": {
-      "value": "caminhando"
+      "value": "passeando"
     },
     "δειλινόν": {
       "value": "entardecer"
@@ -1767,6 +1767,45 @@
     },
     "εἶ": {
       "value": "estás"
+    },
+    "γέγονεν": {
+      "value": "tornou-se"
+    },
+    "εἷς": {
+      "value": "um"
+    },
+    "ἡμῶν": {
+      "value": "nós"
+    },
+    "μήποτε": {
+      "value": "talvez"
+    },
+    "ἐκτείνῃ": {
+      "value": "estenda"
+    },
+    "χεῖρα": {
+      "value": "mão"
+    },
+    "λάβῃ": {
+      "value": "tome"
+    },
+    "ζήσεται": {
+      "value": "viverá"
+    },
+    "αἰῶνα": {
+      "value": "éons"
+    },
+    "καλέσει": {
+      "value": "chamará"
+    },
+    "αὐτά": {
+      "value": "eles"
+    },
+    "ἐὰν": {
+      "value": "qualquer que"
+    },
+    "αὐτὸ": {
+      "value": "ele"
     }
   }
 }

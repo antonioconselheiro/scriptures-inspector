@@ -715,8 +715,7 @@
       "ይ",
       "ዘ",
       "እም",
-      "እመ",
-      "ይት"
+      "እመ"
     ],
     "suffix": [
       "ሁ",
@@ -741,7 +740,12 @@
       "በቍል",
       "እምነ",
       "ሰብእ",
-      "በሊዕ"
+      "በሊዕ",
+      "ይእቲ",
+      "ወርቃ",
+      "ካልእ",
+      "ኢትዮጵያ",
+      "እምታ"
     ],
     "distinct": {
       "segment": {
@@ -765,11 +769,62 @@
         },
         "ሀብኩ": {
           "prefix": "ሀብ"
+        },
+        "አርባዕቱ": {
+          "suffix": "ቱ"
+        },
+        "የዐውድ": {
+          "prefix": "የ"
+        },
+        "ትብላዕ": {
+          "prefix": "ት"
+        },
+        "ትበልዑ": {
+          "prefix": "ት"
+        },
+        "ትመውቱ": {
+          "prefix": "ት"
+        },
+        "አምጽኦ": {
+          "prefix": "አ"
+        },
+        "አዳምሰ": {
+          "suffix": "ሰ"
+        },
+        "ዐጽምየ": {
+          "suffix": "የ"
+        },
+        "ሥጋየ": {
+          "suffix": "የ"
+        },
+        "ትኩነ": {
+          "prefix": "ት"
+        },
+        "ትልዋ": {
+          "suffix": "ዋ"
         }
       },
       "word": {
         "ወኰንንዎሙ": {
           "suffix": "ዎሙ"
+        },
+        "እምኔሁ": {
+          "suffix": "ኔሁ"
+        },
+        "ሎቱ": {
+          "prefix": "ሎ",
+          "suffix": "ቱ"
+        },
+        "አስማቲሆሙ": {
+          "prefix": "አ",
+          "suffix": "ሆሙ"
+        },
+        "ብእሲትየ": {
+          "suffix": "የ"
+        },
+        "ክልኤሆሙ": {
+          "prefix": "ክልኤ",
+          "suffix": "ሆሙ"
         }
       }
     }
@@ -794,7 +849,7 @@
       "prefix": "e"
     },
     "በ": {
-      "prefix": "em|cada|qual",
+      "prefix": "em|no(a)|cada|qual",
       "value": "em|cada|qual"
     },
     "እግዚአ": {},
@@ -884,7 +939,7 @@
       "value": "abaixo"
     },
     "ውእቱ": {
-      "value": "é"
+      "value": "ele"
     },
     "ርእየ": {
       "value": "viu"
@@ -1008,7 +1063,7 @@
       "value": "àquele"
     },
     "ት": {
-      "prefix": "ela haver|havia",
+      "prefix": "ele|ela",
       "suffix": "ela",
       "value": "e"
     },
@@ -1125,7 +1180,7 @@
       "value": "monstros"
     },
     "ኵሎ": {
-      "value": "todo"
+      "value": "todo(s)"
     },
     "ነፍሰ": {
       "value": "garganta"
@@ -1276,7 +1331,7 @@
     },
     "ኩን": {
       "prefix": "para",
-      "value": "haja|exista"
+      "value": "haja|exista|foi"
     },
     "ጥቀ": {
       "value": "muito"
@@ -1666,10 +1721,10 @@
       "value": "este"
     },
     "ብእሲት": {
-      "value": "varoa"
+      "value": "senhora"
     },
     "ብእሲቱ": {
-      "value": "sua varoa"
+      "value": "sua senhora"
     },
     "ኅድግ": {
       "value": "deixar"
@@ -1855,7 +1910,7 @@
       "suffix": "-o"
     },
     "ሰመ": {
-      "value": "chamou"
+      "value": "nomeou"
     },
     "ዘራ": {
       "value": "semente"
@@ -1890,6 +1945,33 @@
     },
     "እምነ": {
       "value": "desde a"
+    },
+    "ኔሁ": {
+      "suffix": "dele"
+    },
+    "አ": {
+      "prefix": "os"
+    },
+    "ምጽኦ": {
+      "value": "trouxe"
+    },
+    "ርአይ": {
+      "value": "ver"
+    },
+    "ምንተ": {
+      "value": "que"
+    },
+    "ሰምዮ": {
+      "value": "nomeará"
+    },
+    "ስሞ": {
+      "value": "nomeado"
+    },
+    "ስማቲ": {
+      "value": "nomeou"
+    },
+    "ረድኤቱ": {
+      "value": "ajudante"
     }
   }
 }

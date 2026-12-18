@@ -759,7 +759,22 @@
       "TWLDT",
       "JHWH",
       "HCQH",
-      "J<LH"
+      "J<LH",
+      "HJH",
+      "HHJ>",
+      "BDLX",
+      "HW>",
+      "HLK",
+      "HBR>",
+      "YW",
+      "L>",
+      "HJWT",
+      "BD",
+      "B>",
+      "JCN",
+      "BFR",
+      "BN",
+      "BJ>"
     ],
     "distinct": {
       "segment": {
@@ -813,6 +828,36 @@
         },
         "MQDM": {
           "prefix": "M"
+        },
+        "M<DN": {
+          "prefix": "M"
+        },
+        "MCM": {
+          "prefix": "M"
+        },
+        "R>CJM": {
+          "suffix": "JM"
+        },
+        "<BDH": {
+          "suffix": "H"
+        },
+        "CMRH": {
+          "suffix": "H"
+        },
+        "M<Y": {
+          "prefix": "M"
+        },
+        ">KLK": {
+          "suffix": "K"
+        },
+        "MYL<TJ": {
+          "prefix": "M"
+        },
+        "YL<T": {
+          "suffix": "T"
+        },
+        "MCNJHM": {
+          "suffix": "HM"
         }
       },
       "word": {
@@ -821,6 +866,36 @@
         },
         "JHJH": {
           "suffix": "HJH"
+        },
+        "MMNW": {
+          "suffix": "NW"
+        },
+        "><FH": {
+          "prefix": ">",
+          "suffix": "H"
+        },
+        "MYL<TJW": {
+          "suffix": "JW"
+        },
+        "TXTJH": {
+          "suffix": "JH"
+        },
+        "M<YMJ": {
+          "prefix": "M",
+          "suffix": "J"
+        },
+        "MBFRJ": {
+          "prefix": "M",
+          "suffix": "J"
+        },
+        "M>JCH": {
+          "prefix": "M"
+        },
+        "LQXH": {
+          "suffix": "H"
+        },
+        "MCNJHM": {
+          "prefix": "M"
         }
       }
     }
@@ -847,14 +922,14 @@
       "suffix": "(d)o(a)(s) tal(is)"
     },
     "H": {
-      "suffix": "seu|dele|vos|-o(a)",
+      "suffix": "sua|dela|-a",
       "prefix": "(d)o(a)(s)"
     },
     ">RY": {
       "value": "terra"
     },
     "HJTH": {
-      "value": "era"
+      "value": "o era"
     },
     "THW": {
       "value": "disforme"
@@ -1058,7 +1133,7 @@
       "value": "populem"
     },
     "CRY": {
-      "value": "seres|proliferar"
+      "value": "proliferar"
     },
     "NPC": {
       "value": "garganta"
@@ -1109,7 +1184,7 @@
       "value": "terreno"
     },
     "HW": {
-      "value": "seu|dele"
+      "value": "seu|dele|-o"
     },
     "N": {
       "prefix": "nós"
@@ -1164,7 +1239,7 @@
       "value": "obras"
     },
     "CBT": {
-      "value": "repouso"
+      "value": "sabadar"
     },
     "CBJ<J": {
       "value": "sétimo"
@@ -1254,10 +1329,10 @@
       "value": "oriente"
     },
     "FM": {
-      "value": "colocar"
+      "value": "acolou"
     },
     "CM": {
-      "value": "ali|nome"
+      "value": "acolá|nome"
     },
     "NXMD": {
       "value": "desejável"
@@ -1287,7 +1362,7 @@
       "value": "separa"
     },
     "HJH": {
-      "value": "torna-se|era"
+      "value": "torna-se|serão"
     },
     ">RB<H": {
       "value": "quatro"
@@ -1353,7 +1428,7 @@
       "value": "gerar"
     },
     "BN": {
-      "value": "filho|formar"
+      "value": "gerar|gerado"
     },
     "BNWT": {
       "value": "filhas"
@@ -1377,7 +1452,7 @@
       "value": "Eufrates"
     },
     "HLK": {
-      "value": "que vai"
+      "value": "que vai|indo ao"
     },
     "QX": {
       "value": "tomar"
@@ -1405,12 +1480,6 @@
     },
     "<ZR": {
       "value": "ajudante"
-    },
-    "HJWT": {
-      "value": "ser"
-    },
-    "BDW": {
-      "value": "só|sozinho"
     },
     "><F": {
       "value": "farei"
@@ -1467,7 +1536,7 @@
       "value": "esta"
     },
     "P<M": {
-      "value": "momento"
+      "value": "momento|agora"
     },
     "<YM": {
       "value": "ossos"
@@ -1476,13 +1545,10 @@
       "value": "deixar"
     },
     ">C": {
-      "value": "varoa"
+      "value": "senhora"
     },
     ">JC": {
       "value": "senhor"
-    },
-    ">B": {
-      "value": "papai"
     },
     ">M": {
       "value": "mamãe"
@@ -1503,7 +1569,7 @@
       "value": "serpente"
     },
     "<RWM": {
-      "value": "safado|pelado"
+      "value": "astuto|desnuto"
     },
     "XJT": {
       "value": "criatura de"
@@ -1518,7 +1584,7 @@
       "value": "caído"
     },
     "HJW": {
-      "value": "sejam|eram"
+      "value": "o sejam|o eram"
     },
     "HHM": {
       "value": "aqueles"
@@ -1557,7 +1623,7 @@
       "value": "olho"
     },
     "HJJTM": {
-      "value": "sereis"
+      "value": "o sereis"
     },
     "T>WH": {
       "value": "era-lhe atraente"
@@ -1614,7 +1680,7 @@
       "value": "eu"
     },
     ">": {
-      "prefix": "",
+      "prefix": "eu",
       "value": "e"
     },
     ">XB>": {
@@ -1622,9 +1688,6 @@
     },
     "QW": {
       "value": "reunir"
-    },
-    "<FH": {
-      "value": "faça"
     },
     ">JR": {
       "value": "iluminar"
@@ -1649,6 +1712,48 @@
     },
     "XJJM": {
       "value": "vidas"
+    },
+    "CQWT": {
+      "value": "embeber"
+    },
+    "QDMT": {
+      "value": "oriente"
+    },
+    "NW": {
+      "value": "(d)o tal"
+    },
+    "MM": {
+      "value": "desde"
+    },
+    "HJWT": {
+      "value": "ser|existir"
+    },
+    "BD": {
+      "value": "só"
+    },
+    "MH": {
+      "value": "como"
+    },
+    "R>WT": {
+      "value": "ver"
+    },
+    "CMWT": {
+      "value": "nomeada"
+    },
+    "MY>": {
+      "value": "encontrou"
+    },
+    "<FH": {
+      "value": "faça|fez"
+    },
+    ">CH": {
+      "value": "senhora"
+    },
+    ">JCH": {
+      "value": "seu senhor"
+    },
+    ">BJ": {
+      "value": "papai"
     }
   }
 }

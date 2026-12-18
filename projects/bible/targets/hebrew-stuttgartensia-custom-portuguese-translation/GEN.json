@@ -2244,6 +2244,139 @@
               "value": "49-׃"
             }
           ]
+        },
+        null,
+        null,
+        null,
+        null,
+        {
+          "verse": 24,
+          "text": "Sobre assim deixai senhor AZ papai do tal e AZ mamãe do tal e aderir na senhora do tal e servirão os tais como carne única.",
+          "variations": {
+            "fc5ca031-196a-4f7e-aca5-808369ed3b93": {},
+            "46dd6cb6-96ba-4ed1-a965-c37880f4bb4d": {
+              "5": {
+                "value": "ⱯƵ"
+              },
+              "9": {
+                "value": "ⱯƵ"
+              }
+            },
+            "4e5f9b02-385c-4192-bde4-1b5739dc797c": {
+              "5": {
+                "value": "➜"
+              },
+              "9": {
+                "value": "➜"
+              }
+            },
+            "8b8cd1ca-38e1-42f1-ba14-a08f215bb4e3": {
+              "5": {
+                "value": "➜"
+              },
+              "9": {
+                "value": "➜"
+              }
+            }
+          },
+          "metadata": [
+            {
+              "size": 5,
+              "value": "0-על"
+            },
+            {
+              "size": 5,
+              "value": "1-כן"
+            },
+            {
+              "size": 4,
+              "value": "3-עזב"
+            },
+            {
+              "size": 2,
+              "value": "2-י"
+            },
+            {
+              "size": 6,
+              "value": "4-איש"
+            },
+            {
+              "size": 2,
+              "value": "5-את"
+            },
+            {
+              "size": 5,
+              "value": "6-אבי"
+            },
+            {
+              "size": 6,
+              "value": "7-ו"
+            },
+            {
+              "size": 1,
+              "value": "8-ו"
+            },
+            {
+              "size": 2,
+              "value": "9-את"
+            },
+            {
+              "size": 5,
+              "value": "10-אמ"
+            },
+            {
+              "size": 6,
+              "value": "11-ו"
+            },
+            {
+              "size": 1,
+              "value": "12-ו"
+            },
+            {
+              "size": 6,
+              "value": "13-דבק"
+            },
+            {
+              "size": 2,
+              "value": "14-ב"
+            },
+            {
+              "size": 7,
+              "value": "15-אשת"
+            },
+            {
+              "size": 6,
+              "value": "16-ו"
+            },
+            {
+              "size": 1,
+              "value": "17-ו"
+            },
+            {
+              "size": 8,
+              "value": "18-הי"
+            },
+            {
+              "size": 7,
+              "value": "19-ו"
+            },
+            {
+              "size": 4,
+              "value": "20-ל"
+            },
+            {
+              "size": 5,
+              "value": "21-בשר"
+            },
+            {
+              "size": 5,
+              "value": "22-אחד"
+            },
+            {
+              "size": 1,
+              "value": "23-׃"
+            }
+          ]
         }
       ]
     },

@@ -938,6 +938,39 @@
         },
         "מִקֶּ֑דֶם": {
           "prefix": "מ"
+        },
+        "מֵעֵ֔דֶן": {
+          "prefix": "מ"
+        },
+        "הִשְׁקָ֖ה": {
+          "prefix": "ה"
+        },
+        "מִשָּׁם֙": {
+          "prefix": "מ"
+        },
+        "רָאשִֽׁים": {
+          "suffix": "ים"
+        },
+        "עָבְדָ֖הּ": {
+          "suffix": "ה"
+        },
+        "שָׁמְרָֽהּ": {
+          "suffix": "ה"
+        },
+        "מֵעֵ֗ץ": {
+          "prefix": "מ"
+        },
+        "אֲכָלְךָ֥": {
+          "suffix": "ך"
+        },
+        "מִצַּלְעֹתָ֔י": {
+          "prefix": "מ"
+        },
+        "צַּלְעֹתָ֔": {
+          "suffix": "ת"
+        },
+        "תַּחְתֶּֽנָּה": {
+          "suffix": "נה"
         }
       },
       "word": {
@@ -952,6 +985,30 @@
         },
         "בְּהִבָּֽרְאָ֑ם": {
           "suffix": "ם"
+        },
+        "מִמֶּ֑נּוּ": {
+          "suffix": "נו"
+        },
+        "אֶֽעֱשֶׂהּ": {
+          "prefix": "א",
+          "suffix": "ה"
+        },
+        "מִצַּלְעֹתָ֔יו": {
+          "suffix": "יו"
+        },
+        "מֵֽעֲצָמַ֔י": {
+          "prefix": "מ",
+          "suffix": "י"
+        },
+        "מִבְּשָׂרִ֑י": {
+          "prefix": "מ",
+          "suffix": "י"
+        },
+        "מֵאִ֖ישׁ": {
+          "prefix": "מ"
+        },
+        "לֻֽקֳחָה": {
+          "suffix": "ה"
         }
       }
     },
@@ -996,7 +1053,21 @@
       "השקה",
       "יעלה",
       "יצר",
-      "ישם"
+      "ישם",
+      "היה",
+      "שהם",
+      "ההוא",
+      "בדלח",
+      "הוא",
+      "הלך",
+      "צו",
+      "לא",
+      "היות",
+      "בד",
+      "בא",
+      "ישן",
+      "בשר",
+      "בן"
     ]
   },
   "lexical": {
@@ -1162,7 +1233,7 @@
       "value": "fruta"
     },
     "עשה": {
-      "value": "faça"
+      "value": "faça|fez"
     },
     "מינ": {
       "value": "espécie"
@@ -1244,7 +1315,7 @@
     },
     "ה": {
       "prefix": "(d)o(a)(s)",
-      "suffix": "seu|dele|-o(a)"
+      "suffix": "sua|dela|-a"
     },
     "י": {
       "prefix": "então ele",
@@ -1411,9 +1482,6 @@
     "מן": {
       "value": "desde|de"
     },
-    "השקה": {
-      "value": "embebia"
-    },
     "יצר": {
       "value": "formar"
     },
@@ -1475,7 +1543,7 @@
       "value": "separa"
     },
     "היה": {
-      "value": "serão"
+      "value": "torna-se|serão"
     },
     "ארבעה": {
       "value": "quatro"
@@ -1487,7 +1555,7 @@
       "value": "Pisom"
     },
     "הוא": {
-      "value": "ele|este"
+      "value": "ele|este é"
     },
     "סבב": {
       "value": "que rodeia"
@@ -1574,7 +1642,7 @@
       "value": "oriente"
     },
     "הלך": {
-      "value": "que vai"
+      "value": "que vai|indo ao"
     },
     "פרת": {
       "value": "Eufrates"
@@ -1602,12 +1670,6 @@
     },
     "מות": {
       "value": "morrer"
-    },
-    "היות": {
-      "value": "ser"
-    },
-    "בדו": {
-      "value": "só|sozinho"
     },
     "אעש": {
       "value": "farei"
@@ -1637,7 +1699,7 @@
       "value": "senhor"
     },
     "אשה": {
-      "value": "varoa"
+      "value": "senhora"
     },
     "מלכי": {
       "value": "rei de mim"
@@ -1685,13 +1747,13 @@
       "value": "comereis"
     },
     "בן": {
-      "value": "formar"
+      "value": "gerar"
     },
     "זאת": {
       "value": "esta"
     },
     "פעם": {
-      "value": "momento"
+      "value": "momento|agora"
     },
     "עצם": {
       "value": "osso"
@@ -1701,9 +1763,6 @@
     },
     "עזב": {
       "value": "deixar"
-    },
-    "אב": {
-      "value": "papai"
     },
     "אמ": {
       "value": "mamãe"
@@ -1724,7 +1783,7 @@
       "value": "serpente"
     },
     "ערום": {
-      "value": "safado"
+      "value": "astuto"
     },
     "חית": {
       "value": "criatura de"
@@ -1760,7 +1819,7 @@
       "value": "antiguidade"
     },
     "אנש": {
-      "value": "varão"
+      "value": "senhor"
     },
     "גע": {
       "value": "tocar"
@@ -1778,7 +1837,8 @@
       "value": "vós"
     },
     "ממ": {
-      "prefix": "a partir de"
+      "prefix": "a partir de",
+      "value": "desde"
     },
     "פקח": {
       "value": "abrir"
@@ -1800,9 +1860,6 @@
     },
     "עמ": {
       "value": "com"
-    },
-    "עירמם": {
-      "value": "pelados"
     },
     "תפר": {
       "value": "costurar"
@@ -1827,7 +1884,7 @@
     },
     "ית": {
       "prefix": "então ele se",
-      "value": "então ele"
+      "value": "então ele se"
     },
     "אי": {
       "value": "onde?",
@@ -1840,13 +1897,13 @@
       "value": "voz"
     },
     "עירם": {
-      "value": "pelado"
+      "value": "desnuto"
     },
     "אנכי": {
       "value": "eu"
     },
     "א": {
-      "prefix": "me",
+      "prefix": "eu",
       "value": "e"
     },
     "אדמה": {
@@ -1890,6 +1947,37 @@
     },
     "ישם": {
       "value": "acolou"
+    },
+    "שקות": {
+      "value": "embeber"
+    },
+    "שקה": {
+      "value": "embebia"
+    },
+    "נח": {
+      "value": "colocar"
+    },
+    "נו": {
+      "value": "(d)o tal"
+    },
+    "היות": {
+      "value": "ser|existir"
+    },
+    "בד": {
+      "value": "só"
+    },
+    "ראות": {
+      "value": "ver"
+    },
+    "ות": {},
+    "שמות": {
+      "value": "nomeada"
+    },
+    "מצא": {
+      "value": "encontrou"
+    },
+    "אבי": {
+      "value": "papai"
     }
   }
 }
