@@ -2380,7 +2380,180 @@
         }
       ]
     },
-    null,
+    {
+      "chapter": 3,
+      "verses": [
+        {
+          "verse": 1,
+          "text": "E a serpente tornou-se astuto desde toda criatura do campo quais fez Jeová Divos e disse para a senhora: \"porventura que disse Divos: não comereis das tais desde toda árvore do jardim?\"",
+          "variations": {
+            "1389d4a7-688a-473d-89bb-372656f9a73b": {
+              "13": {
+                "value": "Deus"
+              }
+            },
+            "fc5ca031-196a-4f7e-aca5-808369ed3b93": {
+              "2": {
+                "value": "nahas"
+              },
+              "13": {
+                "value": "Elohim"
+              }
+            }
+          },
+          "metadata": [
+            {
+              "size": 1,
+              "value": "0-ו"
+            },
+            {
+              "size": 1,
+              "value": "1-ה"
+            },
+            {
+              "size": 8,
+              "value": "2-נחש"
+            },
+            {
+              "size": 9,
+              "value": "3-היה"
+            },
+            {
+              "size": 6,
+              "value": "4-ערום"
+            },
+            {
+              "size": 5,
+              "value": "5-מ"
+            },
+            {
+              "size": 4,
+              "value": "6-כל"
+            },
+            {
+              "size": 10,
+              "value": "7-חית"
+            },
+            {
+              "size": 1,
+              "value": "8-ה"
+            },
+            {
+              "size": 5,
+              "value": "9-שדה"
+            },
+            {
+              "size": 5,
+              "value": "10-אשר"
+            },
+            {
+              "size": 3,
+              "value": "11-עשה"
+            },
+            {
+              "size": 5,
+              "value": "12-יהוה"
+            },
+            {
+              "size": 5,
+              "value": "13-אלהים"
+            },
+            {
+              "size": 1,
+              "value": "14-ו"
+            },
+            {
+              "size": 3,
+              "value": "16-אמר"
+            },
+            {
+              "size": 2,
+              "value": "15-י"
+            },
+            {
+              "size": 4,
+              "value": "17-אל"
+            },
+            {
+              "size": 1,
+              "value": "18-ה"
+            },
+            {
+              "size": 7,
+              "value": "19-אשה"
+            },
+            {
+              "size": 1,
+              "value": ""
+            },
+            {
+              "size": 1,
+              "value": ""
+            },
+            {
+              "size": 10,
+              "value": "20-אף"
+            },
+            {
+              "size": 3,
+              "value": "21-כי"
+            },
+            {
+              "size": 5,
+              "value": "22-אמר"
+            },
+            {
+              "size": 5,
+              "value": "23-אלהים"
+            },
+            {
+              "size": 1,
+              "value": ""
+            },
+            {
+              "size": 3,
+              "value": "24-לא"
+            },
+            {
+              "size": 8,
+              "value": "25-תאכל"
+            },
+            {
+              "size": 8,
+              "value": "26-ו"
+            },
+            {
+              "size": 5,
+              "value": "27-מ"
+            },
+            {
+              "value": "28-כל",
+              "size": 4
+            },
+            {
+              "value": "29-עץ",
+              "size": 6
+            },
+            {
+              "size": 2,
+              "value": "30-ה"
+            },
+            {
+              "size": 6,
+              "value": "31-גן"
+            },
+            {
+              "size": 1,
+              "value": "32-׃"
+            },
+            {
+              "size": 1,
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
     null,
     {
       "chapter": 5,

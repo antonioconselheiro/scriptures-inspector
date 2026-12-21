@@ -974,6 +974,9 @@
         },
         "הִבָּֽרְאָ֑": {
           "prefix": "ה"
+        },
+        "מִכֹּל֙": {
+          "prefix": "מ"
         }
       },
       "word": {
@@ -1438,9 +1441,6 @@
     },
     "שבת": {
       "value": "sabadar"
-    },
-    "מכל": {
-      "value": "de toda|desde toda"
     },
     "קדש": {
       "value": "consagrar"

@@ -864,6 +864,12 @@
         },
         "HBR>": {
           "prefix": "H"
+        },
+        "<RMJM": {
+          "suffix": "JM"
+        },
+        "MKL": {
+          "prefix": "M"
         }
       },
       "word": {
@@ -905,6 +911,9 @@
         },
         "WJBJ>H": {
           "suffix": "H"
+        },
+        "CNJHM": {
+          "suffix": "HM"
         }
       }
     }
@@ -1253,9 +1262,6 @@
     "CBJ<J": {
       "value": "sétimo"
     },
-    "MKL": {
-      "value": "de toda|desde toda"
-    },
     "QDC": {
       "value": "consagrar"
     },
@@ -1569,7 +1575,7 @@
       "value": "senhora"
     },
     "<RM": {
-      "value": "pelado"
+      "value": "desnuto"
     },
     "NXC": {
       "value": "serpente"
