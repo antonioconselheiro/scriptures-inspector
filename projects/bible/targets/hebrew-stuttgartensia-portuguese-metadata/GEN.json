@@ -1073,6 +1073,49 @@
         },
         "תֹּאכַ֑ל": {
           "prefix": "ת"
+        },
+        "מחלבהן": {
+          "prefix": "מ",
+          "suffix": "הן"
+        },
+        "מעצבון": {
+          "prefix": "מ"
+        },
+        "מחוץ": {
+          "prefix": "מ"
+        },
+        "פצעי": {
+          "suffix": "י"
+        },
+        "מוראכם": {
+          "suffix": "כם"
+        },
+        "חתכם": {
+          "suffix": "כם"
+        },
+        "דמכם": {
+          "suffix": "כם"
+        },
+        "זרעכם": {
+          "suffix": "כם"
+        },
+        "פיה": {
+          "suffix": "ה"
+        },
+        "אחריכם": {
+          "suffix": "יכם"
+        },
+        "מנשא": {
+          "prefix": "מ"
+        },
+        "מעוף": {
+          "prefix": "מ"
+        },
+        "פניך": {
+          "suffix": "ך"
+        },
+        "אליך": {
+          "suffix": "יך"
         }
       },
       "word": {
@@ -1117,6 +1160,46 @@
         },
         "לָ֑ךְ": {
           "suffix": "ך"
+        },
+        "אחי": {
+          "suffix": "י"
+        },
+        "אחיך": {
+          "suffix": "יך"
+        },
+        "אחיו": {
+          "suffix": "יו"
+        },
+        "מעולם": {
+          "prefix": "מ"
+        },
+        "מבית": {
+          "prefix": "מ"
+        },
+        "מקץ": {
+          "prefix": "מ"
+        },
+        "רוחי": {
+          "suffix": "י"
+        },
+        "כחה": {
+          "suffix": "ה"
+        },
+        "עוני": {
+          "suffix": "י"
+        },
+        "קולי": {
+          "suffix": "י"
+        },
+        "מבכרות": {
+          "prefix": "מ",
+          "suffix": "ות"
+        },
+        "מהעוף": {
+          "prefix": "מה"
+        },
+        "כצלמו": {
+          "prefix": "כ"
         }
       }
     },
@@ -1177,7 +1260,27 @@
       "בשר",
       "בן",
       "נהר",
-      "אדם"
+      "אדם",
+      "ברזל",
+      "בית",
+      "חוץ",
+      "חלב",
+      "עולם",
+      "עון",
+      "קץ",
+      "פצע",
+      "לדת",
+      "בכר",
+      "ברית",
+      "הרגתי",
+      "צלם",
+      "ויולד",
+      "בריתי",
+      "נשא",
+      "ברוך",
+      "בידכם",
+      "מידך",
+      "הולידו"
     ]
   },
   "lexical": {
@@ -1505,7 +1608,7 @@
       "value": "imagem"
     },
     "צלם": {
-      "value": "semelhança"
+      "value": "semelhança|imagem"
     },
     "הנה": {
       "value": "eis"
@@ -1701,7 +1804,7 @@
       "value": "depois de"
     },
     "הולידו": {
-      "value": "gerar"
+      "value": "gerar|gerou"
     },
     "שמנה": {
       "value": "oito"
@@ -1791,7 +1894,8 @@
       "value": "trazer|vir"
     },
     "מה": {
-      "value": "como"
+      "value": "como",
+      "prefix": "do|da|dos|das"
     },
     "שמ": {
       "value": "nome"
@@ -1938,7 +2042,8 @@
       "value": "saber"
     },
     "כם": {
-      "value": "vós"
+      "value": "vós",
+      "suffix": "vós|vosso(s)"
     },
     "ממ": {
       "prefix": "a partir de",
@@ -2073,7 +2178,9 @@
     "ראות": {
       "value": "ver"
     },
-    "ות": {},
+    "ות": {
+      "suffix": "s"
+    },
     "שמות": {
       "value": "nomeada"
     },
@@ -2181,6 +2288,813 @@
     },
     "עצבון": {
       "value": "aflição|sofrimento"
+    },
+    "תהר": {
+      "value": "engravidou"
+    },
+    "תלד": {
+      "value": "pariu"
+    },
+    "קניתי": {
+      "value": "adquiri"
+    },
+    "תסף": {
+      "value": "acrescentou"
+    },
+    "רעה": {
+      "value": "pastor"
+    },
+    "צאן": {
+      "value": "rebanho"
+    },
+    "קץ": {
+      "value": "fim"
+    },
+    "מנחה": {
+      "value": "oferta"
+    },
+    "מנחת": {
+      "value": "oferta"
+    },
+    "שעה": {
+      "value": "olhou|atentou"
+    },
+    "חרה": {
+      "value": "irritou-se"
+    },
+    "תיטיב": {
+      "value": "fizeres o bem"
+    },
+    "פתח": {
+      "value": "entrada|abertura"
+    },
+    "חטאת": {
+      "value": "pecado"
+    },
+    "רבץ": {
+      "value": "espreita"
+    },
+    "תמשל": {
+      "value": "dominarás"
+    },
+    "קם": {
+      "value": "levantou-se"
+    },
+    "דמי": {
+      "value": "sangue de"
+    },
+    "צעק": {
+      "value": "clamou|gritou"
+    },
+    "פצתה": {
+      "value": "abriu"
+    },
+    "תעבד": {
+      "value": "cultivar"
+    },
+    "תת": {
+      "value": "dar"
+    },
+    "כח": {
+      "value": "força"
+    },
+    "נע": {
+      "value": "errante"
+    },
+    "נד": {
+      "value": "fugitivo"
+    },
+    "תהיה": {
+      "value": "será|tornar-se"
+    },
+    "גדול": {
+      "value": "grande"
+    },
+    "עון": {
+      "value": "culpa"
+    },
+    "גרשת": {
+      "value": "expulsaste"
+    },
+    "אתי": {
+      "value": "comigo"
+    },
+    "אסתר": {
+      "value": "esconderei"
+    },
+    "מפניך": {
+      "value": "da tua presença"
+    },
+    "שבעתים": {
+      "value": "sete vezes"
+    },
+    "אות": {
+      "value": "sinal"
+    },
+    "מלפני": {
+      "value": "diante de"
+    },
+    "שב": {
+      "value": "habitou|residiu|voltou|retornou"
+    },
+    "עיר": {
+      "value": "cidade"
+    },
+    "שנית": {
+      "value": "segunda|outra"
+    },
+    "נשים": {
+      "value": "mulheres"
+    },
+    "אהל": {
+      "value": "tenda"
+    },
+    "מקנה": {
+      "value": "rebanho|gado"
+    },
+    "תפש": {
+      "value": "tocar|manejar"
+    },
+    "כנור": {
+      "value": "lira"
+    },
+    "עוגב": {
+      "value": "flauta"
+    },
+    "חרש": {
+      "value": "artesão"
+    },
+    "נחשת": {
+      "value": "bronze|cobre"
+    },
+    "ברזל": {
+      "value": "ferro"
+    },
+    "אחות": {
+      "value": "irmã"
+    },
+    "נשי": {
+      "value": "esposas de"
+    },
+    "שמען": {
+      "value": "escutai"
+    },
+    "אזנה": {
+      "value": "ouvi"
+    },
+    "אמרתי": {
+      "value": "minha fala"
+    },
+    "פצע": {
+      "value": "ferida"
+    },
+    "חברתי": {
+      "value": "minha ferida"
+    },
+    "שבעים": {
+      "value": "setenta"
+    },
+    "שבעה": {
+      "value": "sete"
+    },
+    "עוד": {
+      "value": "ainda|novamente"
+    },
+    "תקרא": {
+      "value": "chamarás"
+    },
+    "אחר": {
+      "value": "outro|depois"
+    },
+    "אז": {
+      "value": "então"
+    },
+    "זה": {
+      "value": "este|esta"
+    },
+    "ספר": {
+      "value": "livro|registro"
+    },
+    "תולדת": {
+      "value": "gerações|genealogia"
+    },
+    "דמות": {
+      "value": "semelhança"
+    },
+    "שלשים": {
+      "value": "trinta"
+    },
+    "תשע": {
+      "value": "nove"
+    },
+    "מאות": {
+      "value": "centenas"
+    },
+    "מת": {
+      "value": "morreu"
+    },
+    "חמש": {
+      "value": "cinco"
+    },
+    "שבע": {
+      "value": "sete"
+    },
+    "עשרה": {
+      "value": "dez"
+    },
+    "תשעים": {
+      "value": "noventa"
+    },
+    "ארבעים": {
+      "value": "quarenta"
+    },
+    "עשר": {
+      "value": "dez"
+    },
+    "שלש": {
+      "value": "três"
+    },
+    "שמונים": {
+      "value": "oitenta"
+    },
+    "אררה": {
+      "value": "amaldiçoou"
+    },
+    "מאה": {
+      "value": "cem"
+    },
+    "טבת": {
+      "value": "belas|boas"
+    },
+    "עשרים": {
+      "value": "vinte"
+    },
+    "גברים": {
+      "value": "valentes"
+    },
+    "אנשי": {
+      "value": "homens de"
+    },
+    "רעת": {
+      "value": "maldade"
+    },
+    "מחשבת": {
+      "value": "pensamento"
+    },
+    "רק": {
+      "value": "somente"
+    },
+    "נחם": {
+      "value": "lamentou|arrependeu-se"
+    },
+    "תעצב": {
+      "value": "afligir"
+    },
+    "אמחה": {
+      "value": "apagarei"
+    },
+    "ראתי": {
+      "value": "vi"
+    },
+    "נחמתי": {
+      "value": "arrependi-me"
+    },
+    "עשיתם": {
+      "value": "fizestes"
+    },
+    "חן": {
+      "value": "favor|graça"
+    },
+    "צדיק": {
+      "value": "justo"
+    },
+    "תמים": {
+      "value": "íntegro|irrepreensível"
+    },
+    "דרתי": {
+      "value": "gerações"
+    },
+    "שלשה": {
+      "value": "três"
+    },
+    "תשחת": {
+      "value": "corromper|ser corrompido"
+    },
+    "תמלא": {
+      "value": "encher"
+    },
+    "חמס": {
+      "value": "violência"
+    },
+    "נשחתה": {
+      "value": "foi corrompida"
+    },
+    "שחית": {
+      "value": "destruição|corrupção"
+    },
+    "מלאה": {
+      "value": "cheia"
+    },
+    "משחיתם": {
+      "value": "destruindo-os"
+    },
+    "תבת": {
+      "value": "arca"
+    },
+    "עצי": {
+      "value": "madeira"
+    },
+    "קנים": {
+      "value": "compartimentos"
+    },
+    "תעשה": {
+      "value": "farás"
+    },
+    "תבה": {
+      "value": "arca"
+    },
+    "כפרת": {
+      "value": "betume"
+    },
+    "בית": {
+      "value": "casa"
+    },
+    "חוץ": {
+      "value": "fora|exterior"
+    },
+    "כפר": {
+      "value": "cobrir com betume"
+    },
+    "אמה": {
+      "value": "côvado"
+    },
+    "ארך": {
+      "value": "comprimento"
+    },
+    "חמשים": {
+      "value": "cinquenta"
+    },
+    "רחבה": {
+      "value": "largura"
+    },
+    "קומתה": {
+      "value": "altura"
+    },
+    "צדה": {
+      "value": "lado"
+    },
+    "תשים": {
+      "value": "colocarás"
+    },
+    "תחתים": {
+      "value": "inferiores"
+    },
+    "אני": {
+      "value": "eu"
+    },
+    "מביא": {
+      "value": "trazer|estou trazendo"
+    },
+    "מבול": {
+      "value": "dilúvio"
+    },
+    "שחת": {
+      "value": "destruir|corrupção"
+    },
+    "גוע": {
+      "value": "perecer"
+    },
+    "אתך": {
+      "value": "contigo"
+    },
+    "תביא": {
+      "value": "trazerás"
+    },
+    "חיות": {
+      "value": "animais"
+    },
+    "אספת": {
+      "value": "reunirás"
+    },
+    "ככל": {
+      "value": "conforme tudo"
+    },
+    "צוה": {
+      "value": "ordenou"
+    },
+    "דור": {
+      "value": "geração"
+    },
+    "טהורה": {
+      "value": "limpa"
+    },
+    "טהרה": {
+      "value": "limpa"
+    },
+    "ממטיר": {
+      "value": "fazer chover"
+    },
+    "מחיתי": {
+      "value": "apaguei"
+    },
+    "עשיתי": {
+      "value": "fiz"
+    },
+    "שש": {
+      "value": "seis"
+    },
+    "כאשר": {
+      "value": "como|conforme"
+    },
+    "שבעת": {
+      "value": "sete"
+    },
+    "שנת": {
+      "value": "ano"
+    },
+    "חדש": {
+      "value": "mês"
+    },
+    "נבקע": {
+      "value": "rompeu-se"
+    },
+    "מעינת": {
+      "value": "fontes"
+    },
+    "ארבת": {
+      "value": "janelas"
+    },
+    "נפתח": {
+      "value": "abriu-se"
+    },
+    "גשם": {
+      "value": "chuva"
+    },
+    "שלשת": {
+      "value": "três"
+    },
+    "צפור": {
+      "value": "ave"
+    },
+    "שאר": {
+      "value": "restante"
+    },
+    "גבהים": {
+      "value": "alturas"
+    },
+    "מלמעלה": {
+      "value": "por cima|do alto"
+    },
+    "חרבה": {
+      "value": "terra seca"
+    },
+    "מאדם": {
+      "value": "do homem"
+    },
+    "אך": {
+      "value": "mas|somente"
+    },
+    "סכר": {
+      "value": "fechou|cessou"
+    },
+    "כלא": {
+      "value": "cessou|reteve"
+    },
+    "חסר": {
+      "value": "diminuir|faltar"
+    },
+    "מקצה": {
+      "value": "extremidade|fim"
+    },
+    "תנח": {
+      "value": "repousou"
+    },
+    "עשירי": {
+      "value": "décimo"
+    },
+    "נרא": {
+      "value": "apareceu"
+    },
+    "ראשי": {
+      "value": "topos"
+    },
+    "חלון": {
+      "value": "janela"
+    },
+    "מצאה": {
+      "value": "encontrou"
+    },
+    "מנוח": {
+      "value": "repouso"
+    },
+    "כף": {
+      "value": "sola"
+    },
+    "רגלה": {
+      "value": "seu pé"
+    },
+    "תשב": {
+      "value": "voltou|retornou"
+    },
+    "קחה": {
+      "value": "tomou"
+    },
+    "אחרים": {
+      "value": "outros"
+    },
+    "תבא": {
+      "value": "veio|entrará"
+    },
+    "עת": {
+      "value": "tempo"
+    },
+    "זית": {
+      "value": "oliveira|azeitona"
+    },
+    "טרף": {
+      "value": "recém-colhida|arrancada"
+    },
+    "פי": {
+      "value": "boca"
+    },
+    "ראשון": {
+      "value": "primeiro"
+    },
+    "סר": {
+      "value": "retirou-se"
+    },
+    "מכסה": {
+      "value": "cobertura"
+    },
+    "דבר": {
+      "value": "palavra|falar"
+    },
+    "משפחתי": {
+      "value": "famílias"
+    },
+    "מזבח": {
+      "value": "altar"
+    },
+    "טהר": {
+      "value": "limpo|purificar"
+    },
+    "עלת": {
+      "value": "holocaustos"
+    },
+    "ריח": {
+      "value": "aroma|cheiro"
+    },
+    "ניחח": {
+      "value": "agradável"
+    },
+    "אסף": {
+      "value": "reunir"
+    },
+    "קלל": {
+      "value": "amaldiçoar"
+    },
+    "מנערי": {
+      "value": "desde a juventude"
+    },
+    "קציר": {
+      "value": "colheita"
+    },
+    "קר": {
+      "value": "frio"
+    },
+    "קיץ": {
+      "value": "verão"
+    },
+    "חרף": {
+      "value": "inverno"
+    },
+    "תרמש": {
+      "value": "rastejar"
+    },
+    "דגי": {
+      "value": "peixes de"
+    },
+    "כירק": {
+      "value": "como a erva verde"
+    },
+    "דמ": {
+      "value": "sangue"
+    },
+    "נפשתיכם": {
+      "value": "vidas"
+    },
+    "אדרש": {
+      "value": "requererei"
+    },
+    "מיד": {
+      "value": "da mão"
+    },
+    "שפך": {
+      "value": "derramar"
+    },
+    "דם": {
+      "value": "sangue"
+    },
+    "נני": {
+      "value": "eis"
+    },
+    "מקם": {
+      "value": "estabeleço"
+    },
+    "אתכם": {
+      "value": "convosco"
+    },
+    "כרת": {
+      "value": "fazer|cortar"
+    },
+    "נתן": {
+      "value": "deu"
+    },
+    "דרת": {
+      "value": "gerações"
+    },
+    "קשתי": {
+      "value": "meu arco"
+    },
+    "ענן": {
+      "value": "nuvem"
+    },
+    "ענני": {
+      "value": "nuvens"
+    },
+    "קשת": {
+      "value": "arco|arco-íris"
+    },
+    "זכרתי": {
+      "value": "lembrei"
+    },
+    "ראיתיה": {
+      "value": "eu a vi"
+    },
+    "צאים": {
+      "value": "os que saem"
+    },
+    "מאלה": {
+      "value": "destes"
+    },
+    "נפצה": {
+      "value": "espalhou-se"
+    },
+    "כרם": {
+      "value": "vinha"
+    },
+    "שכר": {
+      "value": "vinho"
+    },
+    "תגל": {
+      "value": "descobriu"
+    },
+    "אהלה": {
+      "value": "tenda"
+    },
+    "ערות": {
+      "value": "nudez"
+    },
+    "גד": {
+      "value": "contou|declarou"
+    },
+    "שמלה": {
+      "value": "manto|roupa"
+    },
+    "שכם": {
+      "value": "ombro"
+    },
+    "אחרנית": {
+      "value": "de costas|para trás"
+    },
+    "עבדים": {
+      "value": "servos"
+    },
+    "ברוך": {
+      "value": "bendito"
+    },
+    "אלהי": {
+      "value": "Deus de"
+    },
+    "אהלי": {
+      "value": "tendas"
+    },
+    "נפרד": {
+      "value": "separou-se"
+    },
+    "איי": {
+      "value": "ilhas|litorais"
+    },
+    "גוים": {
+      "value": "nações"
+    },
+    "ארצתם": {
+      "value": "suas terras"
+    },
+    "משפחתם": {
+      "value": "suas famílias"
+    },
+    "גוי": {
+      "value": "nação"
+    },
+    "משפחות": {
+      "value": "famílias"
+    },
+    "כנעני": {
+      "value": "cananeus"
+    },
+    "גבול": {
+      "value": "fronteira|limite"
+    },
+    "ממלכת": {
+      "value": "reino"
+    },
+    "נפלגה": {
+      "value": "foi dividida"
+    },
+    "מושבם": {
+      "value": "morada"
+    },
+    "משפחת": {
+      "value": "família de"
+    },
+    "תולדתם": {
+      "value": "suas gerações"
+    },
+    "אח": {
+      "value": "irmão"
+    },
+    "חלב": {
+      "value": "gordura"
+    },
+    "חת": {
+      "value": "temor"
+    },
+    "מורא": {
+      "value": "temor"
+    },
+    "בכר": {
+      "value": "primogênito"
+    },
+    "ברית": {
+      "value": "aliança"
+    },
+    "לדת": {
+      "value": "dar à luz"
+    },
+    "שמנים": {
+      "value": "oitenta"
+    },
+    "שתי": {
+      "value": "duas"
+    },
+    "ראיתי": {
+      "value": "vi"
+    },
+    "צאנ": {
+      "value": "rebanho de"
+    },
+    "הן": {
+      "suffix": "delas"
+    },
+    "יכם": {
+      "suffix": "vós|vosso(s)"
+    },
+    "יך": {
+      "suffix": "teu"
+    },
+    "הרגתי": {
+      "value": "matei"
+    },
+    "ויולד": {
+      "value": "gerou"
+    },
+    "בריתי": {
+      "value": "minha aliança"
+    },
+    "מקים": {
+      "value": "estabelece"
+    },
+    "אדרשנ": {
+      "value": "exigirei"
+    },
+    "נשא": {
+      "value": "carregar"
+    },
+    "צעקים": {
+      "value": "clamam"
+    },
+    "דעתי": {
+      "value": "soube"
+    },
+    "עונ": {
+      "value": "culpa"
+    },
+    "בידכם": {
+      "value": "em vossas mãos"
+    },
+    "מידך": {
+      "value": "da tua mão"
     }
   }
 }

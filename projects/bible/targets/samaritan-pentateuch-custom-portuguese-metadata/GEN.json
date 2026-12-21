@@ -777,7 +777,15 @@
       "BJ>",
       "NHR",
       ">DM",
-      ">DMH"
+      ">DMH",
+      "WLD",
+      "BNWT",
+      "LDT",
+      "WLJD",
+      "JLD",
+      "JMT",
+      "JMX",
+      "JMXW"
     ],
     "distinct": {
       "segment": {
@@ -966,6 +974,9 @@
         },
         "<JNJM": {
           "suffix": "JM"
+        },
+        ">XJ": {
+          "suffix": "J"
         }
       },
       "word": {
@@ -1013,6 +1024,42 @@
         },
         "LK": {
           "suffix": "K"
+        },
+        "QWLJ": {
+          "suffix": "J"
+        },
+        "PJH": {
+          "suffix": "H"
+        },
+        "KXH": {
+          "suffix": "H"
+        },
+        "<WNJ": {
+          "suffix": "J"
+        },
+        "RWXJ": {
+          "suffix": "J"
+        },
+        "QCTJ": {
+          "suffix": "J"
+        },
+        "BGWJHM": {
+          "suffix": "HM"
+        },
+        "B>RYWTM": {
+          "suffix": "M"
+        },
+        "LMCPXWTM": {
+          "suffix": "M"
+        },
+        "WJMT": {
+          "prefix": "W"
+        },
+        "WJMX": {
+          "prefix": "W"
+        },
+        "WJMXW": {
+          "prefix": "W"
         }
       }
     }
@@ -1965,6 +2012,243 @@
     },
     ">JCJ": {
       "value": "senhor|homem|marido"
+    },
+    "SPR": {
+      "value": "livro"
+    },
+    "DMWT": {
+      "value": "semelhança"
+    },
+    "TLD": {
+      "value": "dar à luz"
+    },
+    "QNJTJ": {
+      "value": "adquirir"
+    },
+    "TSP": {
+      "value": "continuar|acrescentar"
+    },
+    "Y>N": {
+      "value": "rebanho"
+    },
+    "R<J": {
+      "value": "pastor"
+    },
+    "MNXH": {
+      "value": "oferta"
+    },
+    "MBKWRWT": {
+      "value": "primícias"
+    },
+    "MNXT": {
+      "value": "oferta"
+    },
+    "C<H": {
+      "value": "considerar|atentar"
+    },
+    "TVJB": {
+      "value": "fazer o bem"
+    },
+    "PTX": {
+      "value": "entrada|porta"
+    },
+    "XV>T": {
+      "value": "pecado"
+    },
+    "RBY": {
+      "value": "agachar-se|espreitar"
+    },
+    "TCWQT": {
+      "value": "desejo"
+    },
+    "TMCL": {
+      "value": "dominar"
+    },
+    "NLKH": {
+      "value": "ir"
+    },
+    "QM": {
+      "value": "levantar-se"
+    },
+    "DM": {
+      "value": "sangue"
+    },
+    "Y<Q": {
+      "value": "clamar"
+    },
+    "T<BD": {
+      "value": "trabalhar"
+    },
+    "TWSJP": {
+      "value": "acrescentar|continuar"
+    },
+    "ND": {
+      "value": "fugitivo|errante"
+    },
+    "N<": {
+      "value": "errante|fugitivo"
+    },
+    ">WT": {
+      "value": "sinal"
+    },
+    "<JR": {
+      "value": "cidade"
+    },
+    "XL": {
+      "value": "começar"
+    },
+    "CXJT": {
+      "value": "corromper"
+    },
+    "T<FH": {
+      "value": "fazer"
+    },
+    "M>WT": {
+      "value": "cem"
+    },
+    "M>T": {
+      "value": "cem"
+    },
+    "CB<H": {
+      "value": "sete"
+    },
+    "XDC": {
+      "value": "mês"
+    },
+    ">RB<JM": {
+      "value": "quarenta"
+    },
+    "XMCJM": {
+      "value": "cinquenta"
+    },
+    "CMNH": {
+      "value": "oito"
+    },
+    "CLC": {
+      "value": "três"
+    },
+    "CLCJM": {
+      "value": "trinta"
+    },
+    "CC": {
+      "value": "seis"
+    },
+    "TC<": {
+      "value": "nove"
+    },
+    "CLCH": {
+      "value": "três"
+    },
+    ">MH": {
+      "value": "côvado"
+    },
+    ">RK": {
+      "value": "comprimento"
+    },
+    "RXBH": {
+      "value": "largura"
+    },
+    "QWMTH": {
+      "value": "altura"
+    },
+    "MBWL": {
+      "value": "dilúvio"
+    },
+    "VHRH": {
+      "value": "limpo|puro"
+    },
+    "GBR": {
+      "value": "prevalecer|ser poderoso"
+    },
+    "THLK": {
+      "value": "andar"
+    },
+    "<BR": {
+      "value": "passar"
+    },
+    "<NN": {
+      "value": "nuvem"
+    },
+    "R<T": {
+      "value": "maldade"
+    },
+    "MXCBWT": {
+      "value": "pensamentos"
+    },
+    "XN": {
+      "value": "favor|graça"
+    },
+    "YDJQ": {
+      "value": "justo|íntegro"
+    },
+    "TMJM": {
+      "value": "íntegro|perfeito"
+    },
+    "XMS": {
+      "value": "violência"
+    },
+    ">MXH": {
+      "value": "apagar|destruir"
+    },
+    "M<WLM": {
+      "value": "desde a antiguidade|eternidade"
+    },
+    "GW<": {
+      "value": "morrer"
+    },
+    "MBJ>": {
+      "value": "trazer"
+    },
+    "KPR": {
+      "value": "betume"
+    },
+    ">X": {
+      "value": "irmão"
+    },
+    "PJ": {
+      "value": "boca"
+    },
+    "KX": {
+      "value": "força"
+    },
+    "<WN": {
+      "value": "iniquidade"
+    },
+    "QCT": {
+      "value": "arco"
+    },
+    "GWJ": {
+      "value": "nação"
+    },
+    ">RYWT": {
+      "value": "terras"
+    },
+    "MCPXWT": {
+      "value": "famílias"
+    },
+    "TBH": {
+      "value": "arca"
+    },
+    "NCJ": {
+      "value": "esposas"
+    },
+    "WLD": {
+      "value": "gerar"
+    },
+    "LDT": {
+      "value": "dar à luz"
+    },
+    "JLD": {
+      "value": "gerar"
+    },
+    "JMT": {
+      "value": "morrer"
+    },
+    "JMX": {
+      "value": "apagar"
+    },
+    "JMXW": {
+      "value": "apagar"
     }
   }
 }
