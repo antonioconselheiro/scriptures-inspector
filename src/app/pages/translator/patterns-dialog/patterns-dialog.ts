@@ -3,11 +3,13 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalableDirective } from '@belomonte/async-modal-ngx';
 import { Language } from '@domain/language-model';
+import { LanguageUnionType } from '@domain/language-union-type';
 import { PatternsSerialized } from '@domain/patterns-serialized-model';
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
 import { Subject } from 'rxjs';
 import { PatternsService } from '../patterns-service';
 import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
+import { TransliterationPipe } from '../transliteration-pipe';
 
 type PatternSortField = 'insertion' | 'type' | 'pattern';
 type PatternType = 'prefix' | 'suffix' | 'lexeme';
@@ -26,17 +28,18 @@ type PatternSortOrder =
   selector: 'app-patterns-dialog',
   imports: [
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    TransliterationPipe
   ],
   templateUrl: './patterns-dialog.html',
   styleUrl: './patterns-dialog.scss'
 })
-export class PatternsDialog extends ModalableDirective<{ language: string, patterns: PatternsSerialized }, PatternsSerialized> implements OnChanges {
+export class PatternsDialog extends ModalableDirective<{ language: LanguageUnionType, patterns: PatternsSerialized }, PatternsSerialized> implements OnChanges {
 
   readonly indexNotFound = -1;
   languageMetadataRecord: Record<string, Language> = languageMetadataRecord;
   @Input({ required: true }) patterns!: PatternsSerialized;
-  @Input({ required: true }) language!: string;
+  @Input({ required: true }) language!: LanguageUnionType;
   @Input({ required: true }) languageMetadata!: Language;
   sortedPatterns: Array<{
     type: PatternType;
@@ -84,7 +87,7 @@ export class PatternsDialog extends ModalableDirective<{ language: string, patte
     });
   }
 
-  override onInjectData(data: { language: string, patterns: PatternsSerialized }): void {
+  override onInjectData(data: { language: LanguageUnionType, patterns: PatternsSerialized }): void {
     this.patterns = data.patterns;
     this.language = data.language;
     this.sortPatterns();

@@ -4,6 +4,7 @@ import { BookTranslationTarget } from '@domain/book-translation-target-model';
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
 import { CurrentBook } from '@domain/current-book-model';
 import { Language } from '@domain/language-model';
+import { LanguageUnionType } from '@domain/language-union-type';
 import { SourceBook } from '@domain/source-book-model';
 import { Subject } from 'rxjs';
 import { LexicalDictionaryDialog } from '../lexical-dictionary-dialog/lexical-dictionary-dialog';
@@ -27,7 +28,7 @@ export class CodexConfigDialog extends ModalableDirective<CodexConfigDialogData,
   bookMetadata!: BookMetadataTarget;
   bookSource!: SourceBook | null;
   language!: Language | null;
-  languageSource!: string;
+  languageSource!: LanguageUnionType;
   currentBook!: CurrentBook;
   translationBook!: BookTranslationTarget | null;
   activeTab: ConfigTab = 'patterns';

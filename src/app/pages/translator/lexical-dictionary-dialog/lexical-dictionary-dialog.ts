@@ -12,14 +12,17 @@ import { ProjectMetadataService } from '../translation-editor/shared/project/pro
 import { cleanUnusedLexical } from '../translation-editor/shared/project/clean-unused-lexical';
 import { removeLexical } from '../translation-editor/shared/project/remove-lexical';
 import { Language } from '@domain/language-model';
+import { LanguageUnionType } from '@domain/language-union-type';
 import { MorphemeType } from '@domain/morpheme-type';
 import { SortField } from './sort-field-type';
 import { SortOrder } from './sort-order-type';
 import { SegmentationChanges } from '../translation-editor/shared/segmentation-changes';
+import { TransliterationPipe } from '../transliteration-pipe';
 
 @Component({
   selector: 'app-lexical-dictionary-dialog',
-  imports: [FormsModule],
+  imports: [FormsModule, TransliterationPipe],
+  providers: [TransliterationPipe],
   templateUrl: './lexical-dictionary-dialog.html',
   styleUrl: './lexical-dictionary-dialog.scss'
 })
@@ -27,14 +30,17 @@ export class LexicalDictionaryDialog extends ModalableDirective<{
   bookMetadata: Book<BookMetadataAttributes, any>,
   bookSource: Readonly<Book<object, BookVerse<{ text: string; }>>>;
   language: Language;
+  languageSource: LanguageUnionType;
   currentBook: CurrentBook;
 }, boolean> implements OnInit {
 
   @Input() bookSource: SourceBook | null = null;
   @Input() bookMetadata: Book<BookMetadataAttributes, any> | null = null;
   @Input() language: Language | null = null;
+  @Input({ required: true }) languageSource!: LanguageUnionType;
   @Input() currentBook: CurrentBook | null = null;
   lexicals: Array<{ key: string; rule: MorphemeType; value: string; }> = [];
+  search = '';
   sortBy: SortField = 'insertion';
   sortOrder: SortOrder = 'insertion-asc';
 
@@ -72,7 +78,8 @@ export class LexicalDictionaryDialog extends ModalableDirective<{
   constructor(
     private dataService: ProjectDataService,
     private metadataService: ProjectMetadataService,
-    private segmentationChanges: SegmentationChanges
+    private segmentationChanges: SegmentationChanges,
+    private transliterationPipe: TransliterationPipe
   ) {
     super();
   }
@@ -81,11 +88,13 @@ export class LexicalDictionaryDialog extends ModalableDirective<{
     bookMetadata: Book<BookMetadataAttributes, any>,
     bookSource: SourceBook;
     language: Language;
+    languageSource: LanguageUnionType;
     currentBook: CurrentBook;
   }): void {
     this.bookMetadata = book.bookMetadata;
     this.bookSource = book.bookSource;
     this.language = book.language;
+    this.languageSource = book.languageSource;
     this.currentBook = book.currentBook;
   }
 
@@ -194,8 +203,10 @@ export class LexicalDictionaryDialog extends ModalableDirective<{
     return [];
   }
 
-  transliterateWord(word: string): string {
-    return this.language?.transliteration?.(word) ?? '';
+  matchesSearch(lexical: typeof this.lexicals[number]): boolean {
+    const search = this.search.trim().normalize('NFC').toLocaleLowerCase();
+    return !search || [lexical.key, this.transliterationPipe.transform(lexical.key, this.languageSource), lexical.value]
+      .some(value => value.normalize('NFC').toLocaleLowerCase().includes(search));
   }
 
   updateLexical(lexical: typeof this.lexicals[number], input: HTMLInputElement): void {
