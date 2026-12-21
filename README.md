@@ -635,14 +635,24 @@ This option only imports underline markings, not other viewer settings.
 
 Global pattern types are `prefix`, `suffix` and `lexeme`; `distinct.segment` patterns
 associate an exact normalized segment with a segment-specific `prefix` and/or
-`suffix`. Distinct rules are applied to an otherwise unresolved root segment
-after global patterns, so they do not classify the same morpheme in other
-words. Lexical types are `root`, `prefix` and `suffix`. Matching uses the
-project's language normalization.
+`suffix`. Segment-specific rules can be chained and can take precedence over a
+shorter global affix when the matching segment is reached. They apply wherever
+that normalized segment occurs, not just in one whole word. Lexical types are
+`root`, `prefix` and `suffix`. Matching uses the project's language normalization.
+
+An internal lexeme is kept intact when its surrounding affixes can be
+recognized. If the preceding prefixes are recognized but the ending has no
+matching suffix chain, the ending remains a separate root until it is configured.
+Fully classified lexeme matches take precedence over these partial matches.
+These changes can alter segment indexes and existing interlinear or translation
+associations should be checked when segmentation changes.
 
 Whole-word contextual patterns (`distinct.word`) match the exact normalized
 word and classify the selected edge as a prefix or suffix even when global or
 segment-specific rules have already split the word. Other words are unaffected.
+Each whole-word rule stores at most one prefix and one suffix; additional
+segment-specific rules can be chained, but they also apply in other words
+containing the same matching segment.
 In the translator, select text at the beginning or end of a word and choose
 the **for whole word** action; the existing actions remain segment-specific.
 Both scopes can be viewed and deleted in the patterns dialog.

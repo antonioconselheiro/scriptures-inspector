@@ -349,6 +349,30 @@ describe('ProjectDataService', () => {
     }]);
   });
 
+  it('finds overlapping lexeme occurrences and prefers a fully classified match', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['a'], suffix: ['b'], lexeme: ['aa']
+    }, englishLanguage);
+    const result = dataService.splitIntoMatrix(englishLanguage, patterns, 'aaab');
+    expect(result[0].segments).toEqual([
+      { word: 'a', index: 0, morpheme: 'prefix' },
+      { word: 'aa', index: 1, morpheme: 'root' },
+      { word: 'b', index: 2, morpheme: 'suffix' }
+    ]);
+  });
+
+  it('keeps an internal lexeme intact when an adjacent ending is not configured', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['ወ'], suffix: [], lexeme: ['ወሀበ']
+    }, englishLanguage);
+    const result = dataService.splitIntoMatrix(englishLanguage, patterns, 'ወወሀበቶ');
+    expect(result[0].segments).toEqual([
+      { word: 'ወ', index: 0, morpheme: 'prefix' },
+      { word: 'ወሀበ', index: 1, morpheme: 'root' },
+      { word: 'ቶ', index: 2, morpheme: 'root' }
+    ]);
+  });
+
   it('should group hebrew niqqud into prefixes and suffixes', () => {
     const hebrewWord = 'לְמִינֵ֑הוּ';
     const hebrewPatterns: PatternsSerialized = {

@@ -7,4 +7,6 @@ export interface PatternSegment {
   end: number;
   normalizedStart: number;
   normalizedEnd: number;
+  contextual?: boolean;
+  unresolved?: boolean;
 }

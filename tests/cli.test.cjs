@@ -21,8 +21,11 @@ beforeEach(() => {
     'sources/greek-septuagint/GEN.json',
     'sources/geez-mashafa-qeddus/_.codex',
     'sources/geez-mashafa-qeddus/GEN.json',
+    'sources/samaritan-pentateuch/_.codex',
+    'sources/samaritan-pentateuch/GEN.json',
     'targets/geez-mashafa-qeddus-custom-portuguese-metadata/GEN.json',
     'targets/hebrew-stuttgartensia-portuguese-metadata/GEN.json',
+    'targets/samaritan-pentateuch-custom-portuguese-metadata/GEN.json',
     'targets/hebrew-stuttgartensia-custom-portuguese-translation/GEN.json',
     'targets/greek-septuagint-hebrew-stuttgartensia-interlinear/GEN.json'
   ]) {
@@ -813,6 +816,91 @@ test('distinct patterns segment only their configured Hebrew word in CLI output'
   assert.ok(wordSegments.some(segment => segment.word === 'וָאֵ' && segment.morpheme === 'prefix'));
   success('remove-distinct-pattern', 'ואחבא׃', 'prefix', '--scope', 'word', ...target);
   assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {});
+});
+
+test('nested contextual rules split the real Geʽez and Hebrew examples and can be removed', () => {
+  const geez = ['--target', 'geez-mashafa-qeddus', '--book', 'GEN'];
+  const read = (args, chapter, number) => JSON.parse(success('read-lexical', ...args,
+    '--chapter', String(chapter), '--verse', String(number)));
+  const sequence = (segments, words) => {
+    const index = segments.findIndex((_, i) => words.every((word, j) => segments[i + j]?.word === word));
+    assert.notEqual(index, -1, `Missing ${words.join(' + ')}`);
+    return segments.slice(index, index + words.length);
+  };
+  const geezSegments = sequence(read(geez, 3, 1), ['ወ', 'ት', 'ቤ', 'ላ']);
+  assert.deepEqual(geezSegments.map(item => item.morpheme), ['prefix', 'prefix', 'root', 'suffix']);
+  assert.deepEqual(geezSegments.map(item => item.lexical.value), ['e', 'ele|ela', 'dizer', 'a ela']);
+
+  const hebrewSegments = sequence(read(target, 2, 21), ['מִ', 'צַּלְעֹ', 'תָ֔', 'יו']);
+  assert.deepEqual(hebrewSegments.map(item => item.morpheme), ['prefix', 'root', 'suffix', 'suffix']);
+  assert.deepEqual(hebrewSegments.map(item => item.lexical.value), ['de|desde', 'costela', '(a)s', '-vos|seu|dele|nosso']);
+  success('remove-distinct-pattern', 'צַּלְעֹתָ֔', 'suffix', ...target);
+  assert.ok(!read(target, 2, 21).some(item => item.word === 'תָ֔'));
+  success('set-distinct-pattern', 'צַּלְעֹתָ֔', 'suffix', 'ת', ...target);
+  sequence(read(target, 2, 21), ['מִ', 'צַּלְעֹ', 'תָ֔', 'יו']);
+});
+
+test('contextual prefixes override shorter global prefixes after another prefix', () => {
+  const args = ['--target', 'geez-mashafa-qeddus', '--book', 'GEN'];
+  const file = path.join(project, 'sources/geez-mashafa-qeddus/GEN.json');
+  const source = JSON.parse(fs.readFileSync(file, 'utf8'));
+  source.chapters[0].verses.find(item => item.verse === 9).text = 'ለይትጋባእ ለይትሐወስ';
+  fs.writeFileSync(file, JSON.stringify(source));
+  const read = () => JSON.parse(success('read-lexical', ...args, '--chapter', '1', '--verse', '9'));
+  const unaffected = read().filter(item => item.word.includes('ሐወስ')).map(item => item.word);
+  success('set-distinct-pattern', 'ይትጋባእ', 'prefix', 'ይት', ...args);
+  const segments = read();
+  assert.deepEqual(segments.slice(0, 3).map(item => [item.word, item.morpheme]),
+    [['ለ', 'prefix'], ['ይት', 'prefix'], ['ጋባእ', 'root']]);
+  assert.deepEqual(segments.filter(item => item.word.includes('ሐወስ')).map(item => item.word), unaffected);
+  success('remove-distinct-pattern', 'ይትጋባእ', 'prefix', ...args);
+  assert.ok(!read().some(item => item.word === 'ይት'));
+  success('set-distinct-pattern', 'ይትሐወስ', 'prefix', 'ይት', ...args);
+  const verse20 = JSON.parse(success('read-lexical', ...args, '--chapter', '1', '--verse', '20'));
+  const index = verse20.findIndex((item, i) => item.word === 'ዘ' && verse20[i + 1]?.word === 'ይት');
+  assert.notEqual(index, -1);
+  assert.equal(verse20[index + 1].morpheme, 'prefix');
+});
+
+test('internal lexemes remain intact with contextual affixes in Hebrew, Samaritan and Geʽez', () => {
+  const cases = [
+    { source: 'hebrew-stuttgartensia', target: 'hebrew-stuttgartensia-portuguese-metadata',
+      chapter: 2, verse: 4, word: 'בְּהִבָּֽרְאָ֑ם', lexeme: 'הברא', suffix: 'ם',
+      prefix: ['ב', 'ה'], expected: [['בְּ', 'prefix'], ['הִבָּֽרְאָ֑', 'root'], ['ם', 'suffix']] },
+    { source: 'hebrew-stuttgartensia', target: 'hebrew-stuttgartensia-portuguese-metadata',
+      chapter: 2, verse: 22, word: 'וַיְבִאֶ֖הָ', lexeme: 'בא', suffix: 'ה',
+      prefix: ['ו', 'י', 'ב'], expected: [['וַ', 'prefix'], ['יְ', 'prefix'], ['בִאֶ֖', 'root'], ['הָ', 'suffix']] },
+    { source: 'samaritan-pentateuch', target: 'samaritan-pentateuch-custom-portuguese-metadata',
+      chapter: 2, verse: 22, word: 'WJBJ>H', lexeme: 'BJ>', suffix: 'H',
+      prefix: ['W', 'J', 'B'], expected: [['W', 'prefix'], ['J', 'prefix'], ['BJ>', 'root'], ['H', 'suffix']] },
+    { source: 'geez-mashafa-qeddus', target: 'geez-mashafa-qeddus-custom-portuguese-metadata',
+      chapter: 3, verse: 6, word: 'ወወሀበቶ', lexeme: 'ወሀበ', suffix: 'ቶ',
+      prefix: ['ወ'], expected: [['ወ', 'prefix'], ['ወሀበ', 'root'], ['ቶ', 'suffix']] }
+  ];
+  for (const example of cases) {
+    const sourceFile = path.join(project, 'sources', example.source, 'GEN.json');
+    const source = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+    source.chapters.find(item => item.chapter === example.chapter).verses
+      .find(item => item.verse === example.verse).text = example.word;
+    fs.writeFileSync(sourceFile, JSON.stringify(source));
+    const metadataFile = path.join(project, 'targets', example.target, 'GEN.json');
+    const metadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+    metadata.patterns = { distinct: {}, prefix: example.prefix, suffix: [], lexeme: [] };
+    fs.writeFileSync(metadataFile, JSON.stringify(metadata));
+    const args = ['--target', example.source, '--book', 'GEN'];
+    const read = () => JSON.parse(success('read-lexical', ...args, '--chapter', String(example.chapter),
+      '--verse', String(example.verse))).map(item => [item.word, item.morpheme]);
+    success('set-pattern', example.lexeme, 'lexeme', ...args);
+    if (example.source === 'geez-mashafa-qeddus') {
+      assert.deepEqual(read(), [['ወ', 'prefix'], ['ወሀበ', 'root'], ['ቶ', 'root']]);
+    }
+    success('set-distinct-pattern', example.word, 'suffix', example.suffix, '--scope', 'word', ...args);
+    assert.deepEqual(read(), example.expected, `${example.source} ${example.word}`);
+    success('remove-pattern', example.lexeme, 'lexeme', ...args);
+    assert.notDeepEqual(read(), example.expected, `removing lexeme ${example.lexeme}`);
+    success('set-pattern', example.lexeme, 'lexeme', ...args);
+    assert.deepEqual(read(), example.expected);
+  }
 });
 
 test('migrates legacy segment and word patterns when metadata is saved', () => {

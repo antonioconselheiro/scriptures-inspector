@@ -156,7 +156,8 @@ export class ProjectDataService {
 
     const applyDistinctPatterns = (
       word: NormalizedWord,
-      segments: PatternSegment[]
+      segments: PatternSegment[],
+      segmentRemainder: (start: number, end: number) => PatternSegment[]
     ): PatternSegment[] => segments.flatMap(segment => {
       if (segment.morpheme !== 'root') {
         return [segment];
@@ -187,13 +188,13 @@ export class ProjectDataService {
       const rootStart = segment.normalizedStart + prefixLength;
       const rootEnd = segment.normalizedEnd - suffixLength;
       if (prefixLength > 0) {
-        result.push(createSegment(word, segment.normalizedStart, rootStart, 'prefix'));
+        result.push({ ...createSegment(word, segment.normalizedStart, rootStart, 'prefix'), contextual: true });
       }
       if (rootStart < rootEnd) {
-        result.push(createSegment(word, rootStart, rootEnd, 'root'));
+        result.push(...segmentRemainder(rootStart, rootEnd));
       }
       if (suffixLength > 0) {
-        result.push(createSegment(word, rootEnd, segment.normalizedEnd, 'suffix'));
+        result.push({ ...createSegment(word, rootEnd, segment.normalizedEnd, 'suffix'), contextual: true });
       }
       return result;
     });
@@ -293,7 +294,7 @@ export class ProjectDataService {
             pattern: pattern.text
           });
 
-          position = end;
+          position = start + 1;
         }
       }
 
@@ -312,8 +313,8 @@ export class ProjectDataService {
      *
      * prefix* + root + suffix*
      *
-     * O lexema só é aceito quando conseguimos consumir
-     * a palavra inteira.
+     * Uma cadeia completa tem prioridade. Com prefixos reconhecidos,
+     * uma terminação desconhecida pode permanecer como root.
      */
     const segmentWithLexeme = (
       word: NormalizedWord,
@@ -408,10 +409,6 @@ export class ProjectDataService {
           prefixPatterns
         );
 
-      if (prefixes === null) {
-        return null;
-      }
-
       /**
        * ---------------------------------------------------------
        * SUFIXOS
@@ -428,7 +425,14 @@ export class ProjectDataService {
           suffixPatterns
         );
 
-      if (suffixes === null) {
+      if (prefixes === null || suffixes === null) {
+        if (prefixes?.length && suffixes === null) {
+          return [
+            ...prefixes.map(item => createSegment(word, item.start, item.end, 'prefix')),
+            createSegment(word, lexeme.start, lexeme.end, 'root'),
+            { ...createSegment(word, lexeme.end, word.normalized.length, 'root'), unresolved: true }
+          ];
+        }
         return null;
       }
 
@@ -822,73 +826,93 @@ export class ProjectDataService {
       const word =
         normalizeWord(originalWord);
 
-      /**
-       * 1. Lexemas têm prioridade.
-       *
-       * Mas cada lexema precisa produzir uma segmentação
-       * completa da palavra.
-       */
-      const lexemes =
-        findLexemes(word.normalized);
+      const segmentRange = (current: NormalizedWord, start: number, end: number): PatternSegment[] => {
+        const originalStart = current.boundaries[start];
+        const originalEnd = current.boundaries[end];
+        const inner = normalizeWord(current.original.slice(originalStart, originalEnd));
+        return segmentNormalized(inner).map(segment => ({
+          ...segment,
+          start: segment.start + originalStart,
+          end: segment.end + originalStart,
+          normalizedStart: segment.normalizedStart + start,
+          normalizedEnd: segment.normalizedEnd + start
+        }));
+      };
 
-      let bestSegments: PatternSegment[] | null = null;
-      let bestLexeme: PatternMatch | null = null;
+      const segmentNormalized = (current: NormalizedWord): PatternSegment[] => {
+        let bestSegments: PatternSegment[] | null = null;
+        let bestLexeme: PatternMatch | null = null;
+        for (const lexeme of findLexemes(current.normalized)) {
+          const segments = segmentWithLexeme(current, lexeme);
+          if (!segments) continue;
 
-      for (const lexeme of lexemes) {
-        const segments =
-          segmentWithLexeme(
-            word,
-            lexeme
-          );
-
-        if (!segments) {
-          continue;
+          const partial = segments.some(segment => segment.unresolved);
+          const bestPartial = bestSegments?.some(segment => segment.unresolved) ?? false;
+          const length = lexeme.end - lexeme.start;
+          const bestLength = bestLexeme ? bestLexeme.end - bestLexeme.start : 0;
+          if (!bestSegments || !bestLexeme || (!partial && bestPartial)
+            || (partial === bestPartial && (length > bestLength
+              || (length === bestLength && (segments.length < bestSegments.length
+                || (segments.length === bestSegments.length && lexeme.start < bestLexeme.start)))))) {
+            bestSegments = segments;
+            bestLexeme = lexeme;
+          }
         }
 
-        if (!bestSegments || !bestLexeme) {
-          bestSegments = segments;
-          bestLexeme = lexeme;
-          continue;
-        }
+        const findContextualSegments = (): PatternSegment[] | null => {
+          const visited = new Set<string>();
+          const search = (start: number, end: number): PatternSegment[] | null => {
+            const key = `${start}:${end}`;
+            if (visited.has(key)) return null;
+            visited.add(key);
 
-        /**
-         * Prioridade:
-         *
-         * 1. maior lexema
-         * 2. menor quantidade de segmentos
-         * 3. lexema mais à esquerda
-         *
-         * Isso evita que um lexema interno menor
-         * "roube" partes que deveriam pertencer ao root.
-         */
-        const currentLexemeLength =
-          lexeme.end - lexeme.start;
+            const distinct = distinctPatterns.get(current.normalized.slice(start, end));
+            if (distinct) {
+              const prefix = distinct.prefix ?? '';
+              const suffix = distinct.suffix ?? '';
+              const rootStart = start + prefix.length;
+              const rootEnd = end - suffix.length;
+              if ((!prefix && !suffix) || rootStart > rootEnd
+                || !current.normalized.startsWith(prefix, start)
+                || !current.normalized.startsWith(suffix, rootEnd)) {
+                throw new Error(`Invalid distinct pattern for segment: ${current.original.slice(current.boundaries[start], current.boundaries[end])}`);
+              }
+              return [
+                ...(prefix ? [{ ...createSegment(current, start, rootStart, 'prefix'), contextual: true }] : []),
+                ...(rootStart < rootEnd ? segmentRange(current, rootStart, rootEnd) : []),
+                ...(suffix ? [{ ...createSegment(current, rootEnd, end, 'suffix'), contextual: true }] : [])
+              ];
+            }
 
-        const bestLexemeLength =
-          bestLexeme.end - bestLexeme.start;
+            for (const pattern of prefixPatterns) {
+              const next = start + pattern.normalized.length;
+              if (next < end && current.normalized.startsWith(pattern.normalized, start)) {
+                const rest = search(next, end);
+                if (rest) return [createSegment(current, start, next, 'prefix'), ...rest];
+              }
+            }
+            for (const pattern of suffixPatterns) {
+              const next = end - pattern.normalized.length;
+              if (next > start && current.normalized.startsWith(pattern.normalized, next)) {
+                const rest = search(start, next);
+                if (rest) return [...rest, createSegment(current, next, end, 'suffix')];
+              }
+            }
+            return null;
+          };
+          return distinctPatterns.size ? search(0, current.normalized.length) : null;
+        };
 
-        if (
-          currentLexemeLength > bestLexemeLength ||
-          (
-            currentLexemeLength === bestLexemeLength &&
-            (
-              segments.length < bestSegments.length ||
-              (
-                segments.length === bestSegments.length &&
-                lexeme.start < bestLexeme.start
-              )
-            )
-          )
-        ) {
-          bestSegments = segments;
-          bestLexeme = lexeme;
-        }
-      }
+        const partial = bestSegments?.some(segment => segment.unresolved) ?? false;
+        const segments = (!partial ? bestSegments : null)
+          ?? findContextualSegments() ?? bestSegments ?? segmentWithoutLexeme(current);
+        return applyDistinctPatterns(current, segments,
+          (start, end) => segmentRange(current, start, end));
+      };
 
-      const segments = applyDistinctPatterns(word, bestSegments ?? segmentWithoutLexeme(word));
       const distinct = patterns.distinct.word.get(word.normalized);
       if (!distinct) {
-        return segments;
+        return segmentNormalized(word);
       }
 
       const prefix = distinct.prefix ?? '';
@@ -900,15 +924,29 @@ export class ProjectDataService {
         throw new Error(`Invalid distinct pattern for word: ${originalWord}`);
       }
 
+      const previous = segmentNormalized(word);
+      const middle = previous.flatMap(segment => {
+        const middleStart = Math.max(start, segment.normalizedStart);
+        const middleEnd = Math.min(end, segment.normalizedEnd);
+        if (middleStart >= middleEnd) return [];
+        if (segment.morpheme === 'root'
+          && (middleStart !== segment.normalizedStart || middleEnd !== segment.normalizedEnd)) {
+          return segmentRange(word, middleStart, middleEnd);
+        }
+        return [{ ...createSegment(word, middleStart, middleEnd, segment.morpheme),
+          contextual: segment.contextual }];
+      });
+
+      const inner = normalizeWord(word.original.slice(word.boundaries[start], word.boundaries[end]));
+      const hasLexeme = findLexemes(inner.normalized).some(lexeme => segmentWithLexeme(inner, lexeme) !== null);
+      const candidate = hasLexeme ? segmentRange(word, start, end) : middle;
+      const preservesContext = middle.filter(segment => segment.contextual).every(segment =>
+        candidate.some(item => item.normalizedStart === segment.normalizedStart
+          && item.normalizedEnd === segment.normalizedEnd && item.morpheme === segment.morpheme));
+
       return [
         ...(start ? [createSegment(word, 0, start, 'prefix')] : []),
-        ...segments.flatMap(segment => {
-          const middleStart = Math.max(start, segment.normalizedStart);
-          const middleEnd = Math.min(end, segment.normalizedEnd);
-          return middleStart < middleEnd
-            ? [createSegment(word, middleStart, middleEnd, segment.morpheme)]
-            : [];
-        }),
+        ...(preservesContext ? candidate : middle),
         ...(end < word.normalized.length ? [createSegment(word, end, word.normalized.length, 'suffix')] : [])
       ];
     };
