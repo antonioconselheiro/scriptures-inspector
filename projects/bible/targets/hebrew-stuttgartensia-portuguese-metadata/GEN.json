@@ -977,6 +977,102 @@
         },
         "מִכֹּל֙": {
           "prefix": "מ"
+        },
+        "מִפְּרִ֥י": {
+          "prefix": "מ"
+        },
+        "מִפְּנֵי֙": {
+          "prefix": "מ"
+        },
+        "מִגַּן": {
+          "prefix": "מ"
+        },
+        "כֵּֽאלֹהִ֔ים": {
+          "prefix": "כ"
+        },
+        "כְּאַחַ֣ד": {
+          "prefix": "כ"
+        },
+        "תֹּ֥אמֶר": {
+          "prefix": "ת"
+        },
+        "תֵּ֣רֶא": {
+          "prefix": "ת"
+        },
+        "תִּתֵּ֧ן": {
+          "prefix": "ת"
+        },
+        "נֹאכֵֽל": {
+          "prefix": "נ"
+        },
+        "אִירָ֛א": {
+          "prefix": "א"
+        },
+        "אַרְבֶּה֙": {
+          "prefix": "א"
+        },
+        "קֹלְךָ֥": {
+          "suffix": "ך"
+        },
+        "שָׁמַ֖עְתִּי": {
+          "suffix": "תי"
+        },
+        "אִישָׁ֛הּ": {
+          "suffix": "ה"
+        },
+        "עִמָּ֖הּ": {
+          "suffix": "ה"
+        },
+        "עִמָּדִ֔י": {
+          "suffix": "י"
+        },
+        "זַרְעֲךָ֖": {
+          "suffix": "ך"
+        },
+        "זַרְעָ֑הּ": {
+          "suffix": "ה"
+        },
+        "עִצְּבוֹנֵ֣ךְ": {
+          "suffix": "ך"
+        },
+        "חַיֶּֽיךָ": {
+          "suffix": "ך"
+        },
+        "אִישֵׁךְ֙": {
+          "suffix": "ך"
+        },
+        "תְּשׁ֣וּקָתֵ֔ךְ": {
+          "suffix": "ך"
+        },
+        "אַפֶּ֙יךָ֙": {
+          "suffix": "ך"
+        },
+        "שֽׁוּבְךָ֙": {
+          "suffix": "ך"
+        },
+        "יְשׁוּפְךָ֣": {
+          "suffix": "ך"
+        },
+        "בַּעֲבוּרֶ֔ךָ": {
+          "suffix": "ך"
+        },
+        "תִּקַּ֥ח": {
+          "prefix": "ת"
+        },
+        "אָשִׁ֗ית": {
+          "prefix": "א"
+        },
+        "גְּחֹנְךָ֣": {
+          "suffix": "ך"
+        },
+        "אִשְׁתֶּךָ֒": {
+          "suffix": "ך"
+        },
+        "עֵינַ֗יִם": {
+          "suffix": "ים"
+        },
+        "תֹּאכַ֑ל": {
+          "prefix": "ת"
         }
       },
       "word": {
@@ -1018,6 +1114,9 @@
         },
         "וַיְבִאֶ֖הָ": {
           "suffix": "ה"
+        },
+        "לָ֑ךְ": {
+          "suffix": "ך"
         }
       }
     },
@@ -1704,7 +1803,7 @@
       "value": "costela"
     },
     "איש": {
-      "value": "senhor"
+      "value": "senhor|homem|marido"
     },
     "אשה": {
       "value": "senhora"
@@ -1794,7 +1893,7 @@
       "value": "criatura de"
     },
     "אף": {
-      "value": "porventura"
+      "value": "porventura|nariz"
     },
     "נפל": {
       "value": "caído"
@@ -1986,6 +2085,102 @@
     },
     "תבשש": {
       "value": "envergonhavam"
+    },
+    "ירא": {
+      "value": "temer|ter medo"
+    },
+    "רבה": {
+      "value": "aumentar|multiplicar"
+    },
+    "עמד": {
+      "value": "com|junto de"
+    },
+    "חיי": {
+      "value": "vida"
+    },
+    "עצבונ": {
+      "value": "aflição|sofrimento"
+    },
+    "עבור": {
+      "value": "por causa de|em favor de"
+    },
+    "שוב": {
+      "value": "voltar|retornar"
+    },
+    "תשוקת": {
+      "value": "desejo"
+    },
+    "שופ": {
+      "value": "ferir|esmagar"
+    },
+    "גחנ": {
+      "value": "ventre|barriga"
+    },
+    "שית": {
+      "value": "pôr|colocar"
+    },
+    "ארור": {
+      "value": "maldito|amaldiçoado"
+    },
+    "אתה": {
+      "value": "tu|você"
+    },
+    "איבה": {
+      "value": "inimizade"
+    },
+    "עקב": {
+      "value": "calcanhar|rastro"
+    },
+    "עצב": {
+      "value": "dor|sofrimento"
+    },
+    "ארורה": {
+      "value": "maldita|amaldiçoada"
+    },
+    "דרדר": {
+      "value": "cardo|espinho"
+    },
+    "זעת": {
+      "value": "suor|transpiração"
+    },
+    "עד": {
+      "value": "até|até que"
+    },
+    "אם": {
+      "value": "mãe"
+    },
+    "כתנות": {
+      "value": "túnicas|vestes"
+    },
+    "עור": {
+      "value": "pele"
+    },
+    "עתה": {
+      "value": "agora"
+    },
+    "שלח": {
+      "value": "estender|enviar"
+    },
+    "עלם": {
+      "value": "sempre|eternidade"
+    },
+    "גרש": {
+      "value": "expulsar|afastar"
+    },
+    "שכן": {
+      "value": "estabelecer|instalar"
+    },
+    "כרבים": {
+      "value": "querubins"
+    },
+    "חרב": {
+      "value": "espada"
+    },
+    "דרך": {
+      "value": "caminho|via"
+    },
+    "עצבון": {
+      "value": "aflição|sofrimento"
     }
   }
 }

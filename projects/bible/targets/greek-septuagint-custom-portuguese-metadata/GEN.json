@@ -1806,6 +1806,240 @@
     },
     "αὐτὸ": {
       "value": "ele"
+    },
+    "φωνήν": {
+      "value": "fonovoz"
+    },
+    "σου": {
+      "value": "teu|tua"
+    },
+    "ἤκουσα": {
+      "value": "ouvi"
+    },
+    "ἐφοβήθην": {
+      "value": "temei"
+    },
+    "γυμνός": {
+      "value": "desnudo"
+    },
+    "εἰμι": {
+      "value": "sou"
+    },
+    "ἐκρύβην": {
+      "value": "escondi-me"
+    },
+    "τίς": {
+      "value": "quem?"
+    },
+    "ἀνήγγειλέν": {
+      "value": "anunciou"
+    },
+    "σοι": {
+      "value": "a ti"
+    },
+    "ἐνετειλάμην": {
+      "value": "ordenei"
+    },
+    "μόνου": {
+      "value": "somente|único"
+    },
+    "φαγεῖν": {
+      "value": "comer"
+    },
+    "ἔφαγες": {
+      "value": "comeste"
+    },
+    "ἔδωκας": {
+      "value": "deste"
+    },
+    "ἐμοῦ": {
+      "value": "de mim"
+    },
+    "μοι": {
+      "value": "a mim"
+    },
+    "ἐποίησας": {
+      "value": "fizeste"
+    },
+    "ἠπάτησέν": {
+      "value": "enganou"
+    },
+    "με": {
+      "value": "me"
+    },
+    "ἐπικατάρατος": {
+      "value": "maldito|amaldiçoado"
+    },
+    "σὺ": {
+      "value": "tu"
+    },
+    "στήθει": {
+      "value": "peito"
+    },
+    "κοιλίᾳ": {
+      "value": "ventre"
+    },
+    "πορεύσῃ": {
+      "value": "caminharás|irás"
+    },
+    "πάσας": {
+      "value": "todas"
+    },
+    "ἔχθραν": {
+      "value": "inimizade"
+    },
+    "θήσω": {
+      "value": "porei|colocarei"
+    },
+    "γυναικὸς": {
+      "value": "da mulher"
+    },
+    "σπέρματός": {
+      "value": "da semente"
+    },
+    "αὐτός": {
+      "value": "ele mesmo|ele"
+    },
+    "τηρήσει": {
+      "value": "guardará|vigiará"
+    },
+    "κεφαλήν": {
+      "value": "cabeça"
+    },
+    "τηρήσεις": {
+      "value": "guardarás|vigiarás"
+    },
+    "πτέρναν": {
+      "value": "calcanhar"
+    },
+    "γυναικὶ": {
+      "value": "à mulher"
+    },
+    "πληθύνων": {
+      "value": "multiplicando|aumentando"
+    },
+    "πληθυνῶ": {
+      "value": "multiplicarei|aumentarei"
+    },
+    "λύπας": {
+      "value": "dores|tristezas"
+    },
+    "στεναγμόν": {
+      "value": "gemido|suspiro"
+    },
+    "λύπαις": {
+      "value": "em dores|em tristezas"
+    },
+    "τέξῃ": {
+      "value": "parirás|darás à luz"
+    },
+    "τέκνα": {
+      "value": "filhos|crianças"
+    },
+    "ἄνδρα": {
+      "value": "homem|marido"
+    },
+    "ἀποστροφή": {
+      "value": "inclinação"
+    },
+    "κυριεύσει": {
+      "value": "dominará|governará"
+    },
+    "ἤκουσας": {
+      "value": "ouviste"
+    },
+    "φωνῆς": {
+      "value": "voz"
+    },
+    "γυναικός": {
+      "value": "da mulher"
+    },
+    "ἔργοις": {
+      "value": "em obras|por causa das obras"
+    },
+    "ἀκάνθας": {
+      "value": "espinhos"
+    },
+    "τριβόλους": {
+      "value": "abrolhos|espinheiros"
+    },
+    "ἀνατελεῖ": {
+      "value": "brotará|fará crescer"
+    },
+    "ἱδρῶτι": {
+      "value": "suor"
+    },
+    "ἄρτον": {
+      "value": "pão"
+    },
+    "ἕως": {
+      "value": "até|até que"
+    },
+    "ἀποστρέψαι": {
+      "value": "retornar|voltar"
+    },
+    "σε": {
+      "value": "te"
+    },
+    "ἧς": {
+      "value": "da qual"
+    },
+    "ἐλήμφθης": {
+      "value": "foste tomado|foste recebido"
+    },
+    "ἀπελεύσῃ": {
+      "value": "irás|partirás"
+    },
+    "μήτηρ": {
+      "value": "mãe"
+    },
+    "ζώντων": {
+      "value": "dos viventes|dos que vivem"
+    },
+    "χιτῶνας": {
+      "value": "túnicas"
+    },
+    "δερματίνους": {
+      "value": "de pele|dérmicos"
+    },
+    "ἐνέδυσεν": {
+      "value": "vestiu|cobriu"
+    },
+    "ἐξαπέστειλεν": {
+      "value": "enviou|despediu"
+    },
+    "τρυφῆς": {
+      "value": "do deleite|da delícia"
+    },
+    "ἐξέβαλεν": {
+      "value": "expulsou|lançou para fora"
+    },
+    "κατῴκισεν": {
+      "value": "instalou|fez habitar"
+    },
+    "ἀπέναντι": {
+      "value": "diante de|em frente de"
+    },
+    "ἔταξεν": {
+      "value": "ordenou|posicionou"
+    },
+    "χερουβιμ": {
+      "value": "querubins"
+    },
+    "φλογίνην": {
+      "value": "flamejante|ígnea"
+    },
+    "ῥομφαίαν": {
+      "value": "espada"
+    },
+    "στρεφομένην": {
+      "value": "giratória|que se revolve"
+    },
+    "ὁδὸν": {
+      "value": "caminho|via"
+    },
+    "γυμνὸς": {
+      "value": "desnudo"
     }
   }
 }

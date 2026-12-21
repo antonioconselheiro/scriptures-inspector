@@ -870,6 +870,102 @@
         },
         "MKL": {
           "prefix": "M"
+        },
+        "MPRJ": {
+          "prefix": "M"
+        },
+        "MPNJ": {
+          "prefix": "M"
+        },
+        "MGN": {
+          "prefix": "M"
+        },
+        "K>LHJM": {
+          "prefix": "K"
+        },
+        "K>XD": {
+          "prefix": "K"
+        },
+        "T>MR": {
+          "prefix": "T"
+        },
+        "TR>": {
+          "prefix": "T"
+        },
+        "TQX": {
+          "prefix": "T"
+        },
+        "TTN": {
+          "prefix": "T"
+        },
+        "N>KL": {
+          "prefix": "N"
+        },
+        ">JR>": {
+          "prefix": ">"
+        },
+        ">CJT": {
+          "prefix": ">"
+        },
+        ">RBH": {
+          "prefix": ">"
+        },
+        ">JKH": {
+          "prefix": ">J"
+        },
+        "QWLK": {
+          "suffix": "K"
+        },
+        "CM<TJ": {
+          "suffix": "J"
+        },
+        "<MH": {
+          "suffix": "H"
+        },
+        "<MDJ": {
+          "suffix": "J"
+        },
+        "ZR<K": {
+          "suffix": "K"
+        },
+        "ZR<H": {
+          "suffix": "H"
+        },
+        "<YBWNJK": {
+          "suffix": "K"
+        },
+        "XJJK": {
+          "suffix": "K"
+        },
+        ">JCJK": {
+          "suffix": "K"
+        },
+        "TCWQTJK": {
+          "suffix": "K"
+        },
+        ">PJK": {
+          "suffix": "K"
+        },
+        "CWBK": {
+          "suffix": "K"
+        },
+        "<BWRK": {
+          "suffix": "K"
+        },
+        "GXNK": {
+          "suffix": "K"
+        },
+        "CWPK": {
+          "suffix": "K"
+        },
+        ">CTK": {
+          "suffix": "K"
+        },
+        "<PRK": {
+          "suffix": "K"
+        },
+        "<JNJM": {
+          "suffix": "JM"
         }
       },
       "word": {
@@ -914,6 +1010,9 @@
         },
         "CNJHM": {
           "suffix": "HM"
+        },
+        "LK": {
+          "suffix": "K"
         }
       }
     }
@@ -1136,7 +1235,8 @@
     },
     "M": {
       "suffix": "seus|deles|eles",
-      "value": "de|desde"
+      "value": "de|desde",
+      "prefix": "de|desde"
     },
     "JTN": {
       "value": "deu"
@@ -1563,7 +1663,7 @@
       "value": "senhora"
     },
     ">JC": {
-      "value": "senhor"
+      "value": "senhor|homem|marido"
     },
     ">M": {
       "value": "mamãe"
@@ -1608,7 +1708,7 @@
       "value": "poderoso"
     },
     "<WLM": {
-      "value": "antiguidade"
+      "value": "antiguidade|sempre|eternidade"
     },
     "ZH": {
       "value": "este"
@@ -1769,6 +1869,102 @@
     },
     "TBCC": {
       "value": "envergonhavam"
+    },
+    "JR>": {
+      "value": "temer|ter medo"
+    },
+    "RBH": {
+      "value": "aumentar|multiplicar"
+    },
+    "<MD": {
+      "value": "com|junto de"
+    },
+    "<M": {
+      "value": "com"
+    },
+    "XJJ": {
+      "value": "vida"
+    },
+    "<YBWN": {
+      "value": "aflição|sofrimento"
+    },
+    "<YBWNJ": {
+      "value": "aflição|sofrimento"
+    },
+    "<BWR": {
+      "value": "por causa de|em favor de"
+    },
+    "CWB": {
+      "value": "voltar|retornar"
+    },
+    "TCWQTJ": {
+      "value": "desejo"
+    },
+    "CWP": {
+      "value": "ferir|esmagar"
+    },
+    "GXN": {
+      "value": "ventre|barriga"
+    },
+    "CJT": {
+      "value": "pôr|colocar"
+    },
+    ">RWR": {
+      "value": "maldito|amaldiçoado"
+    },
+    ">TH": {
+      "value": "tu|você"
+    },
+    ">JBH": {
+      "value": "inimizade"
+    },
+    "<QB": {
+      "value": "calcanhar|rastro"
+    },
+    ">RWRH": {
+      "value": "maldita|amaldiçoada"
+    },
+    "DRDR": {
+      "value": "cardo|espinho"
+    },
+    "Z<T": {
+      "value": "suor|transpiração"
+    },
+    "<D": {
+      "value": "até|até que"
+    },
+    "KJTNWT": {
+      "value": "túnicas|vestes"
+    },
+    "<WR": {
+      "value": "pele"
+    },
+    "<TH": {
+      "value": "agora"
+    },
+    "CLX": {
+      "value": "estender|enviar"
+    },
+    "GRC": {
+      "value": "expulsar|afastar"
+    },
+    "CKN": {
+      "value": "estabelecer|instalar"
+    },
+    "KRWBJM": {
+      "value": "querubins"
+    },
+    "XRB": {
+      "value": "espada"
+    },
+    "DRK": {
+      "value": "caminho|via"
+    },
+    "CM<T": {
+      "value": "ouvir"
+    },
+    ">JCJ": {
+      "value": "senhor|homem|marido"
     }
   }
 }

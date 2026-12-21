@@ -827,6 +827,63 @@
         },
         "ትሐወስ": {
           "prefix": "ት"
+        },
+        "ምድርሰ": {
+          "suffix": "ሰ"
+        },
+        "ዕፅሰ": {
+          "suffix": "ሰ"
+        },
+        "ቤለነ": {
+          "suffix": "ነ"
+        },
+        "ንብላዕ": {
+          "prefix": "ን"
+        },
+        "ንግስሶ": {
+          "prefix": "ን"
+        },
+        "ንሙት": {
+          "prefix": "ን"
+        },
+        "ትብልዑ": {
+          "prefix": "ት"
+        },
+        "ትፈታሕ": {
+          "prefix": "ት"
+        },
+        "ትከውኑ": {
+          "prefix": "ት"
+        },
+        "ትንበር": {
+          "prefix": "ት"
+        },
+        "ቤላ": {
+          "suffix": "ላ"
+        },
+        "ርእየት": {
+          "suffix": "ት"
+        },
+        "ነሥአት": {
+          "suffix": "ት"
+        },
+        "ብእሲሃ": {
+          "suffix": "ሃ"
+        },
+        "ምስሌሃ": {
+          "suffix": "ሃ"
+        },
+        "ዕፀዊሃ": {
+          "suffix": "ሃ"
+        },
+        "ምስሌየ": {
+          "suffix": "የ"
+        },
+        "ዕራቅየ": {
+          "suffix": "የ"
+        },
+        "ሀበቶ": {
+          "suffix": "ቶ"
         }
       },
       "word": {
@@ -855,6 +912,12 @@
           "prefix": "ት"
         },
         "ዕራቃኒሆሙ": {
+          "suffix": "ሆሙ"
+        },
+        "አዕይንቲሆሙ": {
+          "suffix": "ሆሙ"
+        },
+        "[ለክልኤሆሙ": {
           "suffix": "ሆሙ"
         }
       }
@@ -2006,6 +2069,69 @@
     },
     "ጽአ": {
       "value": "sair"
+    },
+    "አዕይንት": {
+      "value": "olhos"
+    },
+    "ቤለ": {
+      "value": "disse|dizer"
+    },
+    "ሀበ": {
+      "value": "dar|deu"
+    },
+    "እሙንቱ": {
+      "value": "eles|elas"
+    },
+    "ሰማዕኩ": {
+      "value": "ouvi"
+    },
+    "ፈራህኩ": {
+      "value": "temei|fiquei com medo"
+    },
+    "ዕራቅ": {
+      "value": "nu|desnudo"
+    },
+    "አነ": {
+      "value": "eu"
+    },
+    "ተኀባእኩ": {
+      "value": "escondi-me"
+    },
+    "መኑ": {
+      "value": "quem?"
+    },
+    "አስፈጠተ": {
+      "value": "enganou"
+    },
+    "ዕቀብ": {
+      "value": "guardar"
+    },
+    "ሰኰና": {
+      "value": "calcanhar"
+    },
+    "መሬት": {
+      "value": "terra|solo"
+    },
+    "እስከ": {
+      "value": "até|até que"
+    },
+    "ሕያዋን": {
+      "value": "viventes|seres vivos"
+    },
+    "እዜ": {
+      "value": "agora"
+    },
+    "እዴ": {
+      "value": "mão"
+    },
+    "የሐዩ": {
+      "value": "viverá|viver"
+    },
+    "ሰይፈ": {
+      "value": "espada"
+    },
+    "እሳት": {
+      "value": "fogo"
     }
   }
 }
