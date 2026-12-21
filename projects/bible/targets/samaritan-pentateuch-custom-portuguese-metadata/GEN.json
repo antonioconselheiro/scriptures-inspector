@@ -977,6 +977,9 @@
         },
         ">XJ": {
           "suffix": "J"
+        },
+        "GMLJM": {
+          "suffix": "JM"
         }
       },
       "word": {
@@ -2249,6 +2252,105 @@
     },
     "JMXW": {
       "value": "apagar"
+    },
+    "PR<H": {
+      "value": "faraó"
+    },
+    "N>": {
+      "value": "por favor"
+    },
+    ">DNJ": {
+      "value": "meu senhor"
+    },
+    "MLK": {
+      "value": "rei"
+    },
+    "KSP": {
+      "value": "prata"
+    },
+    "R<B": {
+      "value": "fome|faminto"
+    },
+    ">R": {
+      "value": "poço"
+    },
+    "N<R": {
+      "value": "jovem|rapaz"
+    },
+    "QBR": {
+      "value": "sepultura|sepultar"
+    },
+    "CLWM": {
+      "value": "paz"
+    },
+    "XLM": {
+      "value": "sonho"
+    },
+    "GR": {
+      "value": "estrangeiro|residente"
+    },
+    ">WLJ": {
+      "value": "talvez|quem sabe"
+    },
+    "GC": {
+      "value": "aproximar-se"
+    },
+    "CPXT": {
+      "value": "serva|escrava"
+    },
+    "ML>K": {
+      "value": "mensageiro|anjo"
+    },
+    "CKB": {
+      "value": "deitar-se|dormir"
+    },
+    "FJM": {
+      "value": "pôr|colocar"
+    },
+    ">SP": {
+      "value": "reunir|ajuntar"
+    },
+    "KBD": {
+      "value": "pesado|severo"
+    },
+    "ZQN": {
+      "value": "idoso|velho"
+    },
+    "QWM": {
+      "value": "levantar-se|erguer-se"
+    },
+    "DBRJM": {
+      "value": "palavras"
+    },
+    ">LJHM": {
+      "value": "para eles|para elas"
+    },
+    "FR": {
+      "value": "chefe|comandante"
+    },
+    "<BDK": {
+      "value": "seu servo"
+    },
+    ">NCJM": {
+      "value": "homens"
+    },
+    ">LWP": {
+      "value": "chefe|líder"
+    },
+    "R>H": {
+      "value": "ver"
+    },
+    "FPH": {
+      "value": "língua|linguagem"
+    },
+    ">RB<": {
+      "value": "quatro"
+    },
+    "GML": {
+      "value": "camelo"
+    },
+    "PRWT": {
+      "value": "vacas"
     }
   }
 }

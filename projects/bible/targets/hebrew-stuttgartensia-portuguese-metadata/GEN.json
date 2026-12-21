@@ -1116,6 +1116,19 @@
         },
         "אליך": {
           "suffix": "יך"
+        },
+        "מִבֵּ֣ית": {
+          "prefix": "מ"
+        },
+        "מִמּֽוֹלַדְתְּךָ֖": {
+          "prefix": "מ",
+          "suffix": "ך"
+        },
+        "אַרְאֶֽךָּ": {
+          "suffix": "ך"
+        },
+        "כַדָּ֖הּ": {
+          "suffix": "ה"
         }
       },
       "word": {
@@ -1200,6 +1213,13 @@
         },
         "כצלמו": {
           "prefix": "כ"
+        },
+        "מֵאַרְצְךָ֥": {
+          "prefix": "מ",
+          "suffix": "ך"
+        },
+        "אָבִ֑יךָ": {
+          "suffix": "ך"
         }
       }
     },
@@ -1907,7 +1927,7 @@
       "value": "costela"
     },
     "איש": {
-      "value": "senhor|homem|marido"
+      "value": "senhor"
     },
     "אשה": {
       "value": "senhora"
@@ -3095,6 +3115,219 @@
     },
     "מידך": {
       "value": "da tua mão"
+    },
+    "שפה": {
+      "value": "língua"
+    },
+    "דברים": {
+      "value": "palavras"
+    },
+    "רעב": {
+      "value": "fome"
+    },
+    "כסף": {
+      "value": "prata|dinheiro"
+    },
+    "אנשים": {
+      "value": "homens"
+    },
+    "נער": {
+      "value": "jovem|rapaz"
+    },
+    "קבר": {
+      "value": "sepultura|sepultar"
+    },
+    "חלום": {
+      "value": "sonho"
+    },
+    "שלום": {
+      "value": "paz|bem-estar"
+    },
+    "ארבע": {
+      "value": "quatro"
+    },
+    "זקן": {
+      "value": "ancião|idoso"
+    },
+    "שבלים": {
+      "value": "espigas"
+    },
+    "מלאך": {
+      "value": "mensageiro|anjo"
+    },
+    "אהב": {
+      "value": "amar"
+    },
+    "עזים": {
+      "value": "cabras"
+    },
+    "פשע": {
+      "value": "transgressão"
+    },
+    "נביא": {
+      "value": "profeta"
+    },
+    "מחנה": {
+      "value": "acampamento"
+    },
+    "שארית": {
+      "value": "remanescente"
+    },
+    "פחד": {
+      "value": "medo"
+    },
+    "מגדל": {
+      "value": "torre"
+    },
+    "תבן": {
+      "value": "palha"
+    },
+    "מקלות": {
+      "value": "varas"
+    },
+    "מרגלים": {
+      "value": "espiões"
+    },
+    "פתר": {
+      "value": "interpretar"
+    },
+    "נמצא": {
+      "value": "encontrar|ser encontrado"
+    },
+    "משקים": {
+      "value": "copeiros"
+    },
+    "מאתים": {
+      "value": "duzentos"
+    },
+    "עמק": {
+      "value": "vale"
+    },
+    "מלט": {
+      "value": "escapar"
+    },
+    "כוס": {
+      "value": "copo|taça"
+    },
+    "עדר": {
+      "value": "rebanho"
+    },
+    "מלכים": {
+      "value": "reis"
+    },
+    "פרות": {
+      "value": "vacas"
+    },
+    "מול": {
+      "value": "circuncidar|ser circuncidado"
+    },
+    "חטא": {
+      "value": "pecar"
+    },
+    "שק": {
+      "value": "saco|pano de saco"
+    },
+    "אלוף": {
+      "value": "chefe tribal"
+    },
+    "אלופי": {
+      "value": "chefes tribais"
+    },
+    "סהר": {
+      "value": "prisão"
+    },
+    "מצבה": {
+      "value": "pilar|estela"
+    },
+    "אדני": {
+      "value": "senhor"
+    },
+    "פרעה": {
+      "value": "faraó"
+    },
+    "ארצ": {
+      "value": "terra"
+    },
+    "גמלים": {
+      "value": "camelos"
+    },
+    "אולי": {
+      "value": "talvez"
+    },
+    "חפר": {
+      "value": "cavar"
+    },
+    "חמשה": {
+      "value": "cinco"
+    },
+    "מטעמים": {
+      "value": "iguarias"
+    },
+    "שכב": {
+      "value": "deitar-se"
+    },
+    "אחזת": {
+      "value": "segurar|posse"
+    },
+    "דברי": {
+      "value": "palavras"
+    },
+    "חמור": {
+      "value": "jumento|burro"
+    },
+    "כתנת": {
+      "value": "túnica|manto"
+    },
+    "אמתחת": {
+      "value": "bolsa|sacola"
+    },
+    "צאת": {
+      "value": "sair|saída"
+    },
+    "שפחת": {
+      "value": "serva|escrava"
+    },
+    "אחתי": {
+      "value": "minha irmã"
+    },
+    "כד": {
+      "value": "jarro"
+    },
+    "רכש": {
+      "value": "bens|adquirir"
+    },
+    "ככר": {
+      "value": "planície"
+    },
+    "צדיקם": {
+      "value": "justos"
+    },
+    "חסד": {
+      "value": "lealdade|bondade"
+    },
+    "משפט": {
+      "value": "juízo|justiça"
+    },
+    "אמת": {
+      "value": "verdade|fidelidade"
+    },
+    "חנן": {
+      "value": "conceder favor|favorecer"
+    },
+    "פנים": {
+      "value": "rosto"
+    },
+    "ערלה": {
+      "value": "prepúcio"
+    },
+    "חפץ": {
+      "value": "desejar|desejo"
+    },
+    "פליט": {
+      "value": "fugitivo"
+    },
+    "זקנים": {
+      "value": "anciãos|idosos"
     }
   }
 }

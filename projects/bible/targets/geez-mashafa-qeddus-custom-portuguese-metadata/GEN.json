@@ -947,7 +947,9 @@
       "value": "em|cada|qual"
     },
     "እግዚአ": {},
-    "ብሔር": {},
+    "ብሔር": {
+      "value": "terra|região"
+    },
     "እግዚአብሔር": {
       "value": "Senhor do Domínio"
     },
@@ -2195,6 +2197,105 @@
     },
     "ሕዝብ": {
       "value": "povos"
+    },
+    "አቡ": {
+      "value": "pai"
+    },
+    "ቤተ": {
+      "value": "casa de"
+    },
+    "ብእሲተ": {
+      "value": "esposa"
+    },
+    "አልቦ": {
+      "value": "não há|não possui"
+    },
+    "ንጉሠ": {
+      "value": "rei"
+    },
+    "እንበለ": {
+      "value": "sem"
+    },
+    "ሰባዕቱ": {
+      "value": "sete"
+    },
+    "ዓመት": {
+      "value": "ano"
+    },
+    "ዐዘቅት": {
+      "value": "poço"
+    },
+    "ዮም": {
+      "value": "hoje"
+    },
+    "ዕደው": {
+      "value": "homens"
+    },
+    "ነገር": {
+      "value": "palavra|assunto"
+    },
+    "ሊቀ": {
+      "value": "chefe"
+    },
+    "አምላከ": {
+      "value": "Deus de"
+    },
+    "ንሕነ": {
+      "value": "nós"
+    },
+    "ሰምዐ": {
+      "value": "ouviu"
+    },
+    "አባግዐ": {
+      "value": "rebanho"
+    },
+    "ረኃብ": {
+      "value": "fome"
+    },
+    "መስፍን": {
+      "value": "governante"
+    },
+    "እግዚኦ": {
+      "value": "meu senhor"
+    },
+    "አሕዛብ": {
+      "value": "nações|povos"
+    },
+    "ዐቢየ": {
+      "value": "grande"
+    },
+    "ዐሠርቱ": {
+      "value": "dez"
+    },
+    "ነበረ": {
+      "value": "era|estava"
+    },
+    "አምላክ": {
+      "value": "Deus"
+    },
+    "መልአከ": {
+      "value": "anjo de|mensageiro de"
+    },
+    "ፍኖት": {
+      "value": "caminho"
+    },
+    "ሕፃን": {
+      "value": "criança"
+    },
+    "ሰመየቶ": {
+      "value": "nomeou"
+    },
+    "መሐላ": {
+      "value": "juramento"
+    },
+    "አልባሲ": {
+      "value": "roupas"
+    },
+    "አቤል": {
+      "value": "Abel"
+    },
+    "ቃየን": {
+      "value": "Caim"
     }
   }
 }
