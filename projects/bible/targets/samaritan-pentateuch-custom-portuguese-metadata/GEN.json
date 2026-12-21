@@ -774,7 +774,10 @@
       "JCN",
       "BFR",
       "BN",
-      "BJ>"
+      "BJ>",
+      "NHR",
+      ">DM",
+      ">DMH"
     ],
     "distinct": {
       "segment": {
@@ -858,6 +861,9 @@
         },
         "MCNJHM": {
           "suffix": "HM"
+        },
+        "HBR>": {
+          "prefix": "H"
         }
       },
       "word": {
@@ -896,6 +902,9 @@
         },
         "MCNJHM": {
           "prefix": "M"
+        },
+        "WJBJ>H": {
+          "suffix": "H"
         }
       }
     }
@@ -1559,9 +1568,6 @@
     ">CT": {
       "value": "senhora"
     },
-    "TBCCW": {
-      "value": "envergonhavam"
-    },
     "<RM": {
       "value": "pelado"
     },
@@ -1754,6 +1760,9 @@
     },
     ">BJ": {
       "value": "papai"
+    },
+    "TBCC": {
+      "value": "envergonhavam"
     }
   }
 }
