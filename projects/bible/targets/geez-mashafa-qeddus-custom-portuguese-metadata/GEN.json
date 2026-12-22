@@ -746,7 +746,10 @@
       "ካልእ",
       "ኢትዮጵያ",
       "እምታ",
-      "በል"
+      "ትጋባእ",
+      "በልዑ",
+      "በልዐ",
+      "ወሀበ"
     ],
     "distinct": {
       "segment": {
@@ -884,6 +887,9 @@
         },
         "ሀበቶ": {
           "suffix": "ቶ"
+        },
+        "ያጤይቅ": {
+          "prefix": "ያ"
         }
       },
       "word": {
@@ -919,6 +925,9 @@
         },
         "[ለክልኤሆሙ": {
           "suffix": "ሆሙ"
+        },
+        "ወበልዐት": {
+          "suffix": "ት"
         }
       }
     }
@@ -1185,7 +1194,7 @@
       "value": "produzir"
     },
     "ኩኑ": {
-      "value": "sejam"
+      "value": "ser|sejam"
     },
     "ብርሃናት": {
       "value": "luminares"
@@ -2079,7 +2088,7 @@
       "value": "disse|dizer"
     },
     "ሀበ": {
-      "value": "dar|deu"
+      "value": "dar"
     },
     "እሙንቱ": {
       "value": "eles|elas"
@@ -2296,6 +2305,12 @@
     },
     "ቃየን": {
       "value": "Caim"
+    },
+    "ትጋባእ": {
+      "value": "reunam-se"
+    },
+    "ኩነ": {
+      "value": "ser|sejam"
     }
   }
 }

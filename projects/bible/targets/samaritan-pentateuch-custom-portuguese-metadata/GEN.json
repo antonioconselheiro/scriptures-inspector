@@ -785,7 +785,8 @@
       "JLD",
       "JMT",
       "JMX",
-      "JMXW"
+      "JMXW",
+      "KBCW"
     ],
     "distinct": {
       "segment": {
@@ -980,6 +981,15 @@
         },
         "GMLJM": {
           "suffix": "JM"
+        },
+        ">KLKM": {
+          "suffix": "KM"
+        },
+        "<JNJKM": {
+          "suffix": "KM"
+        },
+        "NPQX": {
+          "prefix": "N"
         }
       },
       "word": {
@@ -1063,6 +1073,9 @@
         },
         "WJMXW": {
           "prefix": "W"
+        },
+        "TG<W": {
+          "prefix": "T"
         }
       }
     }
@@ -2351,6 +2364,15 @@
     },
     "PRWT": {
       "value": "vacas"
+    },
+    "<JNJ": {
+      "value": "olhos"
+    },
+    "JTM": {
+      "value": "vocês"
+    },
+    "D<J": {
+      "value": "conhecer"
     }
   }
 }

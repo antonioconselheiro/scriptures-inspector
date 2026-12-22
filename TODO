@@ -21,6 +21,8 @@ TODO
 [PROXIMO] - Incluir nas tabelas de configuração do idioma, onde estão os lexemas, lexicos, morfemas, incluir a transliteração da palavra na tabela
 [PROXIMO] - Incluir um campo search no dialog exclusivo para pesquisar entre os lexicos e morfemas
 [ ] - Precisa haver uma forma de indicar que um texto não se relaciona de nenhuma maneira no interlinear com uma fonte: o texto massorético e a septuaginta/geez contém situações onde não há relação interlinear de tradução, como 2 Crônicas 35 e 36, onde há reformulações e inserções do livro de Reis
+[ ] - Fazer com que o scroll horizontal nas tabelas de edição de metadados se manifeste tanto na parte inferior como superior, para não ser necessário ficar descendo até após as últimas variações para scrolar para a direita, pode-se pensar também em fazer o evento scrollar se manifestar horizontalmente no meio de uma estrutura tabular de edição de metadado e mesmo para outras estruturas como interlinear e custom translation;
+[ ] - O nome do livro e o número do capítulo deve acompanhar docado no topo sempre presente na tela de edição de metadado, interlinear e tradução personalizada, de forma que não seja necessário subir ao topo para saber onde está, deve se acompanhar ao lado do nome e capítulo do livro um botão de copiar, para que o texto seja rapidamente enviado para o clipboard; 
 [ACESSO GITHUB] - Os repositórios devem ser servidos e consumidos como githubpages para evitar problemas de proxy
 [ACESSO GITHUB] - Tornar este projeto instalável via debian repository usando githubpages
 [FALSEAR] - Falsear minha versão grega do novo testamento com esta: https://www.sacred-texts.com/bib/gnt/index.htm
@@ -60,3 +62,10 @@ TODO
 [ACESSO GITHUB] - (não mvp) Repositório com os Puranas (Brahma Puraṇa, Padma Puraṇa, Vishnu Puraṇa, Shiva Puraṇa, Bhagavata Puraṇa, Narada Puraṇa, Markandeya Puraṇa, Agni Puraṇa, Bhavishya Puraṇa, Brahmavaivarta Puraṇa, Linga Puraṇa, Varaha Puraṇa, Skanda Puraṇa, Vamana Puraṇa, Kurma Puraṇa, Matsya Puraṇa, Garuda Puraṇa, Brahmanda Puraṇa)
 [ACESSO GITHUB] - (não mvp) Repositório com os Upapuraṇas (Sanatkumāra Puraṇa, Narasimha Puraṇa, Bṛhannāradīya Puraṇa, Śiva-rahasya Puraṇa, Durvāsa Puraṇa, Kapila Puraṇa, Vāmana Puraṇa, Bhārgava Puraṇa, Varuṇa Puraṇa, Kālika Puraṇa, Sāmba Puraṇa, Nandi Puraṇa, Sūrya/Saura Puraṇa, Parāśara Puraṇa, Vasiṣṭha Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Haṃsa Puraṇa)
 [ACESSO GITHUB] - (não mvp) Repositório com outros puranas (Devī Bhāgavata Puraṇa, Kālika Puraṇa, Gaṇeśa Puraṇa, Mudgala Puraṇa, Sūrya/Saura Puraṇa, Narasimha Puraṇa, Viṣṇudharma Puraṇa, Viṣṇudharmottara Puraṇa, Śivadharma Puraṇa, Bṛhaddharma Puraṇa, Samba Puraṇa, Saura Puraṇa, Parāśara Puraṇa, Brahmāṇḍa Puraṇa, Aditya Puraṇa, Ekamra Puraṇa, Kalki Puraṇa, Dattātreya/Dattā Puraṇa, Tripurā Puraṇa, Maheshvara Puraṇa)
+
+
+DERIVAÇÃO PARA NOVO TEXTO
+ - validar palavra por palavra em cada versículo, se a segmentação morfologica no contexto e o sentido da frase faz sentido
+
+DERIVAÇÃO PARA TEXTO EXISTENTE
+ - 

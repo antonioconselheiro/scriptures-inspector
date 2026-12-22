@@ -1129,6 +1129,18 @@
         },
         "כַדָּ֖הּ": {
           "suffix": "ה"
+        },
+        "תִגְּע֖": {
+          "prefix": "ת"
+        },
+        "אֲכָלְכֶ֣ם": {
+          "suffix": "כם"
+        },
+        "נִפְקְח֖": {
+          "prefix": "נ"
+        },
+        "עֵֽינֵיכֶ֑ם": {
+          "suffix": "כם"
         }
       },
       "word": {
@@ -2337,7 +2349,7 @@
       "value": "oferta"
     },
     "שעה": {
-      "value": "olhou|atentou"
+      "value": "atentou"
     },
     "חרה": {
       "value": "irritou-se"
@@ -3328,6 +3340,15 @@
     },
     "זקנים": {
       "value": "anciãos|idosos"
+    },
+    "עיני": {
+      "value": "olhos"
+    },
+    "יתם": {
+      "value": "vocês"
+    },
+    "דעי": {
+      "value": "conhecer"
     }
   }
 }
