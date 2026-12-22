@@ -644,6 +644,10 @@ An internal lexeme is kept intact when its surrounding affixes can be
 recognized. If the preceding prefixes are recognized but the ending has no
 matching suffix chain, the ending remains a separate root until it is configured.
 Fully classified lexeme matches take precedence over these partial matches.
+When a segment-specific match would otherwise split a partially classified
+lexeme, the lexeme is retained; compatible contextual suffixes outside it
+are still applied. A segment-specific rule targeting the lexeme itself can
+still split it, and whole-word contextual edges take precedence.
 These changes can alter segment indexes and existing interlinear or translation
 associations should be checked when segmentation changes.
 

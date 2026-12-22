@@ -183,6 +183,9 @@ export class ProjectDataService {
       ) {
         throw new Error(`Invalid distinct pattern for segment: ${segment.word}`);
       }
+      if (segment.unresolved && prefixLength > 0) {
+        return [segment];
+      }
 
       const result: PatternSegment[] = [];
       const rootStart = segment.normalizedStart + prefixLength;
@@ -904,8 +907,31 @@ export class ProjectDataService {
         };
 
         const partial = bestSegments?.some(segment => segment.unresolved) ?? false;
-        const segments = (!partial ? bestSegments : null)
-          ?? findContextualSegments() ?? bestSegments ?? segmentWithoutLexeme(current);
+        const contextualSegments = partial || !bestSegments ? findContextualSegments() : null;
+        let segments = bestSegments ?? contextualSegments ?? segmentWithoutLexeme(current);
+        if (partial && bestSegments && bestLexeme && contextualSegments) {
+          const preservesLexeme = contextualSegments.some(segment => segment.morpheme === 'root'
+            && segment.normalizedStart === bestLexeme.start && segment.normalizedEnd === bestLexeme.end);
+          if (preservesLexeme) {
+            segments = contextualSegments;
+          } else {
+            const contextualOverlap = contextualSegments.some(segment => segment.contextual
+              && segment.normalizedStart < bestLexeme.end && segment.normalizedEnd > bestLexeme.start);
+            const trailingPrefix = contextualSegments.some(segment => segment.morpheme === 'prefix'
+              && segment.normalizedEnd > bestLexeme.end);
+            if (!contextualOverlap && !trailingPrefix) {
+              const trailing = contextualSegments.flatMap(segment => {
+                const start = Math.max(bestLexeme.end, segment.normalizedStart);
+                if (start >= segment.normalizedEnd) return [];
+                return [{
+                  ...createSegment(current, start, segment.normalizedEnd, segment.morpheme),
+                  contextual: segment.contextual
+                }];
+              });
+              segments = [...bestSegments.filter(segment => !segment.unresolved), ...trailing];
+            }
+          }
+        }
         return applyDistinctPatterns(current, segments,
           (start, end) => segmentRange(current, start, end));
       };

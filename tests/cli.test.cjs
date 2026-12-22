@@ -862,6 +862,27 @@ test('contextual prefixes override shorter global prefixes after another prefix'
   assert.equal(verse20[index + 1].morpheme, 'prefix');
 });
 
+test('preserves the Geʽez lexeme alongside an overlapping segment-specific suffix', () => {
+  const file = path.join(project, 'targets/geez-mashafa-qeddus-custom-portuguese-metadata/GEN.json');
+  const metadata = JSON.parse(fs.readFileSync(file, 'utf8'));
+  metadata.patterns = {
+    prefix: ['ወ'], suffix: [], lexeme: ['ሀበ', 'ወሀበ'],
+    distinct: { segment: { 'ሀበቶ': { suffix: 'ቶ' } } }
+  };
+  metadata.lexical['ወ'] = { prefix: 'e' };
+  metadata.lexical['ወሀበ'] = { value: 'comeu' };
+  metadata.lexical['ቶ'] = { suffix: 'para ele' };
+  fs.writeFileSync(file, JSON.stringify(metadata));
+  const segments = JSON.parse(success('read-lexical', '--target', 'geez-mashafa-qeddus', '--book', 'GEN',
+    '--chapter', '3', '--verse', '6'));
+  const index = segments.findIndex((item, i) => item.word === 'ወ' && segments[i + 1]?.word === 'ወሀበ');
+  assert.notEqual(index, -1);
+  assert.deepEqual(segments.slice(index, index + 3).map(item =>
+    [item.word, item.morpheme, item.lexical.value]), [
+    ['ወ', 'prefix', 'e'], ['ወሀበ', 'root', 'comeu'], ['ቶ', 'suffix', 'para ele']
+  ]);
+});
+
 test('internal lexemes remain intact with contextual affixes in Hebrew, Samaritan and Geʽez', () => {
   const cases = [
     { source: 'hebrew-stuttgartensia', target: 'hebrew-stuttgartensia-portuguese-metadata',

@@ -990,6 +990,9 @@
         },
         "NPQX": {
           "prefix": "N"
+        },
+        "TPQXNH": {
+          "prefix": "T"
         }
       },
       "word": {
@@ -1076,6 +1079,9 @@
         },
         "TG<W": {
           "prefix": "T"
+        },
+        "WTPQXNH": {
+          "suffix": "NH"
         }
       }
     }
@@ -2373,6 +2379,9 @@
     },
     "D<J": {
       "value": "conhecer"
+    },
+    "NH": {
+      "suffix": "seu|dele|-o(a)"
     }
   }
 }

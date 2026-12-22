@@ -373,6 +373,62 @@ describe('ProjectDataService', () => {
     ]);
   });
 
+  it('preserves an internal lexeme and a contextual suffix when their matches overlap', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['ወ'], suffix: [], lexeme: ['ሀበ', 'ወሀበ'],
+      distinct: { segment: { 'ሀበቶ': { suffix: 'ቶ' } } }
+    }, englishLanguage);
+    const result = dataService.splitIntoMatrix(englishLanguage, patterns, 'ወወሀበቶ ሀበቶ');
+    expect(result).toEqual([
+      { segments: [
+        { word: 'ወ', index: 0, morpheme: 'prefix' },
+        { word: 'ወሀበ', index: 1, morpheme: 'root' },
+        { word: 'ቶ', index: 2, morpheme: 'suffix' }
+      ], separator: ' ' },
+      { segments: [
+        { word: 'ሀበ', index: 3, morpheme: 'root' },
+        { word: 'ቶ', index: 4, morpheme: 'suffix' }
+      ] }
+    ]);
+  });
+
+  it('does not let an overlapping contextual affix split a partial lexeme', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['a'], suffix: [], lexeme: ['abc'],
+      distinct: { segment: { bcd: { suffix: 'cd' } } }
+    }, englishLanguage);
+    expect(dataService.splitIntoMatrix(englishLanguage, patterns, 'aabcd')[0].segments).toEqual([
+      { word: 'a', index: 0, morpheme: 'prefix' },
+      { word: 'abc', index: 1, morpheme: 'root' },
+      { word: 'd', index: 2, morpheme: 'root' }
+    ]);
+  });
+
+  it('does not move a contextual prefix after the retained lexeme', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['a', 'b', 'c'], suffix: [], lexeme: ['abc'],
+      distinct: { segment: { de: { prefix: 'd' } } }
+    }, englishLanguage);
+    expect(dataService.splitIntoMatrix(englishLanguage, patterns, 'aabcde')[0].segments).toEqual([
+      { word: 'a', index: 0, morpheme: 'prefix' },
+      { word: 'abc', index: 1, morpheme: 'root' },
+      { word: 'de', index: 2, morpheme: 'root' }
+    ]);
+  });
+
+  it('still applies a contextual rule targeting the lexeme itself', () => {
+    const patterns = metadataService.parsePattern({
+      prefix: ['a'], suffix: [], lexeme: ['abc'],
+      distinct: { segment: { abc: { prefix: 'a' } } }
+    }, englishLanguage);
+    expect(dataService.splitIntoMatrix(englishLanguage, patterns, 'aabcd')[0].segments).toEqual([
+      { word: 'a', index: 0, morpheme: 'prefix' },
+      { word: 'a', index: 1, morpheme: 'prefix' },
+      { word: 'bc', index: 2, morpheme: 'root' },
+      { word: 'd', index: 3, morpheme: 'root' }
+    ]);
+  });
+
   it('should group hebrew niqqud into prefixes and suffixes', () => {
     const hebrewWord = 'לְמִינֵ֑הוּ';
     const hebrewPatterns: PatternsSerialized = {
