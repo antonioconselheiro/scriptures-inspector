@@ -109,7 +109,316 @@
           ]
         }
       ]
+    },
+    {
+      "chapter": 3,
+      "verses": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "verse": 5,
+          "text": "Sabia pois o Deus que no dia qual comeres dele, serão abertos de vós os olhos e sereis como deuses conhecendo bom e mal",
+          "variations": {
+            "66583d70-3633-4aa1-9095-6ff34421ec3b": {
+              "3": {
+                "value": "Teos"
+              },
+              "16": {
+                "value": "ópticos"
+              },
+              "20": {
+                "value": "teoses"
+              },
+              "21": {
+                "value": "gnoseando"
+              }
+            }
+          },
+          "metadata": [
+            {
+              "size": 5,
+              "value": "0-ᾔδει"
+            },
+            {
+              "size": 4,
+              "value": "1-γὰρ"
+            },
+            {
+              "size": 1,
+              "value": "2-ὁ"
+            },
+            {
+              "size": 4,
+              "value": "3-θεὸς"
+            },
+            {
+              "size": 3,
+              "value": "4-ὅτι"
+            },
+            {
+              "size": 2,
+              "value": "5-ἐν"
+            },
+            {
+              "size": 3,
+              "value": "8-ἡμέρᾳ"
+            },
+            {
+              "size": 4,
+              "value": "6-ᾗ"
+            },
+            {
+              "size": 3,
+              "value": "9-φάγητε"
+            },
+            {
+              "size": 4,
+              "value": "7-ἂν"
+            },
+            {
+              "size": 2,
+              "value": "10-ἀπ᾽"
+            },
+            {
+              "size": 2,
+              "value": "11-αὐτοῦ"
+            },
+            {
+              "size": 1,
+              "value": ""
+            },
+            {
+              "size": 13,
+              "value": "12-διανοιχθήσονται"
+            },
+            {
+              "size": 6,
+              "value": "13-ὑμῶν"
+            },
+            {
+              "size": 2,
+              "value": "14-οἱ"
+            },
+            {
+              "size": 5,
+              "value": "15-ὀφθαλμοί"
+            },
+            {
+              "size": 1,
+              "value": "16-καὶ"
+            },
+            {
+              "size": 6,
+              "value": "17-ἔσεσθε"
+            },
+            {
+              "size": 4,
+              "value": "18-ὡς"
+            },
+            {
+              "size": 6,
+              "value": "19-θεοὶ"
+            },
+            {
+              "size": 10,
+              "value": "20-γινώσκοντες"
+            },
+            {
+              "size": 3,
+              "value": "21-καλὸν"
+            },
+            {
+              "size": 1,
+              "value": "22-καὶ"
+            },
+            {
+              "size": 3,
+              "value": "23-πονηρόν"
+            }
+          ]
+        },
+        null,
+        null,
+        {
+          "verse": 8,
+          "text": "E ouviram a voz de Senhor o Deus passeando no jardim ao entardecer e esconderam-se tanto como Adão e a sua mulher da presença do Senhor o Deus no meio das árvores do jardim.",
+          "variations": {
+            "66583d70-3633-4aa1-9095-6ff34421ec3b": {
+              "3": {
+                "value": "fonovoz"
+              },
+              "7": {
+                "value": "Teos"
+              },
+              "8": {
+                "value": "peripassear"
+              },
+              "11": {
+                "value": "paraíso"
+              },
+              "28": {
+                "value": "Teos"
+              },
+              "34": {
+                "value": "paraíso"
+              }
+            }
+          },
+          "metadata": [
+            {
+              "size": 1,
+              "value": "0-καὶ"
+            },
+            {
+              "size": 7,
+              "value": "1-ἤκουσαν"
+            },
+            {
+              "size": 1,
+              "value": "2-τὴν"
+            },
+            {
+              "size": 3,
+              "value": "3-φωνὴν"
+            },
+            {
+              "size": 2,
+              "value": ""
+            },
+            {
+              "size": 6,
+              "value": "4-κυρίου"
+            },
+            {
+              "size": 1,
+              "value": "5-τοῦ"
+            },
+            {
+              "size": 4,
+              "value": "6-θεοῦ"
+            },
+            {
+              "size": 9,
+              "value": "7-περιπατοῦντος"
+            },
+            {
+              "size": 1,
+              "value": "8-ἐν"
+            },
+            {
+              "size": 1,
+              "value": "9-τῷ"
+            },
+            {
+              "size": 6,
+              "value": "10-παραδείσῳ"
+            },
+            {
+              "size": 2,
+              "value": "11-τὸ"
+            },
+            {
+              "size": 10,
+              "value": "12-δειλινόν"
+            },
+            {
+              "size": 1,
+              "value": "13-καὶ"
+            },
+            {
+              "size": 13,
+              "value": "14-ἐκρύβησαν"
+            },
+            {
+              "size": 5,
+              "value": "15-ὅ"
+            },
+            {
+              "size": 4,
+              "value": "16-τε"
+            },
+            {
+              "size": 4,
+              "value": "17-Αδαμ"
+            },
+            {
+              "size": 1,
+              "value": "18-καὶ"
+            },
+            {
+              "size": 1,
+              "value": "19-ἡ"
+            },
+            {
+              "size": 3,
+              "value": "21-αὐτοῦ"
+            },
+            {
+              "size": 6,
+              "value": "20-γυνὴ"
+            },
+            {
+              "size": 2,
+              "value": "22-ἀπὸ"
+            },
+            {
+              "size": 8,
+              "value": "23-προσώπου"
+            },
+            {
+              "size": 2,
+              "value": ""
+            },
+            {
+              "size": 6,
+              "value": "24-κυρίου"
+            },
+            {
+              "size": 1,
+              "value": "25-τοῦ"
+            },
+            {
+              "size": 4,
+              "value": "26-θεοῦ"
+            },
+            {
+              "size": 2,
+              "value": "27-ἐν"
+            },
+            {
+              "size": 4,
+              "value": "28-μέσῳ"
+            },
+            {
+              "size": 3,
+              "value": "29-τοῦ"
+            },
+            {
+              "size": 7,
+              "value": "30-ξύλου"
+            },
+            {
+              "size": 2,
+              "value": "31-τοῦ"
+            },
+            {
+              "value": "32-παραδείσου",
+              "size": 6
+            },
+            {
+              "size": 1,
+              "value": ""
+            }
+          ]
+        }
+      ]
     }
   ],
-  "variations": {}
+  "variations": {
+    "66583d70-3633-4aa1-9095-6ff34421ec3b": {
+      "name": "Engregalhado"
+    }
+  }
 }

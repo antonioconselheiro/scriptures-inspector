@@ -8,10 +8,10 @@
       <li (click)="onAddPattern('suffix', selectedWord)">define {{ selectedWord }} as suffix</li>
       <li (click)="onAddPattern('lexeme', selectedWord)">define {{ selectedWord }} as lexeme</li>
       @if (canDefineDistinct('prefix')) {
-        <li (click)="onAddDistinctPattern('prefix')">define {{ selectedWord }} as prefix for {{ selectedSegment }}</li>
+        <li (click)="onAddDistinctPattern('prefix')">define {{ selectedWord }} as prefix for {{ selectedContext.prefix }}</li>
       }
       @if (canDefineDistinct('suffix')) {
-        <li (click)="onAddDistinctPattern('suffix')">define {{ selectedWord }} as suffix for {{ selectedSegment }}</li>
+        <li (click)="onAddDistinctPattern('suffix')">define {{ selectedWord }} as suffix for {{ selectedContext.suffix }}</li>
       }
       @if (canDefineDistinct('prefix', 'word')) {
         <li (click)="onAddDistinctPattern('prefix', 'word')">define {{ selectedWord }} as prefix for whole word {{ selectedFullWord }}</li>

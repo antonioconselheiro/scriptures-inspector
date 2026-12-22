@@ -862,6 +862,18 @@ test('contextual prefixes override shorter global prefixes after another prefix'
   assert.equal(verse20[index + 1].morpheme, 'prefix');
 });
 
+test('a contextual Hebrew prefix can extend across existing segments', () => {
+  const args = ['--target', 'hebrew-stuttgartensia', '--book', 'GEN'];
+  const read = () => JSON.parse(success('read-lexical', ...args, '--chapter', '3', '--verse', '8'));
+  success('set-distinct-pattern', 'יִּתְחַבֵּ֨א', 'prefix', 'יִּתְ', ...args);
+  const segments = read();
+  const index = segments.findIndex((item, i) => item.word === 'וַ' && segments[i + 1]?.word === 'יִּתְ');
+  assert.notEqual(index, -1);
+  assert.deepEqual(segments.slice(index, index + 3).map(item => [item.word, item.morpheme]), [
+    ['וַ', 'prefix'], ['יִּתְ', 'prefix'], ['חַבֵּ֨א', 'root']
+  ]);
+});
+
 test('preserves the Geʽez lexeme alongside an overlapping segment-specific suffix', () => {
   const file = path.join(project, 'targets/geez-mashafa-qeddus-custom-portuguese-metadata/GEN.json');
   const metadata = JSON.parse(fs.readFileSync(file, 'utf8'));

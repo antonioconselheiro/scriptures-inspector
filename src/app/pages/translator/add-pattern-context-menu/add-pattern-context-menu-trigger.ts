@@ -44,35 +44,55 @@ export class AddPatternContextMenuTrigger {
         const element = node instanceof Element ? node : node?.parentElement;
         return element?.closest('span') ?? null;
       };
-      const anchorSegment = segmentFromNode(selection?.anchorNode ?? null);
-      const focusSegment = segmentFromNode(selection?.focusNode ?? null);
-      const selectionSegment = anchorSegment === focusSegment ? anchorSegment : null;
+      const selectedRange = selection?.rangeCount ? selection.getRangeAt(0) : null;
+      const startSegment = segmentFromNode(selectedRange?.startContainer ?? null);
+      const endSegment = segmentFromNode(selectedRange?.endContainer ?? null);
       const targetSegment = target instanceof Element ? target.closest('span') : null;
-      const segment = selectionSegment ?? targetSegment;
-      this.contextMenu.selectedSegment = segment?.textContent?.trim() ?? '';
-      const anchorWordIndex = anchorSegment?.getAttribute('data-pattern-word-index');
-      const focusWordIndex = focusSegment?.getAttribute('data-pattern-word-index');
+      const startWordIndex = startSegment?.getAttribute('data-pattern-word-index');
+      const endWordIndex = endSegment?.getAttribute('data-pattern-word-index');
       const host = event.currentTarget instanceof Element ? event.currentTarget : null;
       const targetWordIndex = targetSegment?.getAttribute('data-pattern-word-index');
-      const wordIndex = anchorWordIndex !== null && anchorWordIndex !== undefined
-        && anchorWordIndex === focusWordIndex && anchorWordIndex === targetWordIndex
-        && !!anchorSegment && !!focusSegment && !!host?.contains(anchorSegment) && host.contains(focusSegment)
-        ? Number(anchorWordIndex) : -1;
+      const wordIndex = startWordIndex !== null && startWordIndex !== undefined
+        && startWordIndex === endWordIndex && startWordIndex === targetWordIndex
+        && !!startSegment && !!endSegment && !!host?.contains(startSegment) && host.contains(endSegment)
+        ? Number(startWordIndex) : -1;
       this.contextMenu.selectedFullWord = this.patternWordMatrix[wordIndex]?.segments
         .map(item => item.word).join('') ?? '';
+      this.contextMenu.selectedContext = { prefix: '', suffix: '' };
       this.contextMenu.selectionAtWordStart = false;
       this.contextMenu.selectionAtWordEnd = false;
-      if (wordIndex >= 0 && selection?.rangeCount && host) {
+      if (wordIndex >= 0 && selectedRange && host && startSegment && endSegment) {
         const spans = host.querySelectorAll(`[data-pattern-word-index="${wordIndex}"]`);
-        const selectedRange = selection.getRangeAt(0);
         const before = document.createRange();
         before.setStartBefore(spans[0]);
         before.setEnd(selectedRange.startContainer, selectedRange.startOffset);
         const after = document.createRange();
         after.setStart(selectedRange.endContainer, selectedRange.endOffset);
         after.setEndAfter(spans[spans.length - 1]);
-        this.contextMenu.selectionAtWordStart = before.toString().length === 0;
-        this.contextMenu.selectionAtWordEnd = after.toString().length === 0;
+        const beforeText = before.toString();
+        const afterText = after.toString();
+        this.contextMenu.selectionAtWordStart = beforeText.length === 0;
+        this.contextMenu.selectionAtWordEnd = afterText.length === 0;
+
+        const beforeSegment = document.createRange();
+        beforeSegment.setStartBefore(startSegment);
+        beforeSegment.setEnd(selectedRange.startContainer, selectedRange.startOffset);
+        const afterSegment = document.createRange();
+        afterSegment.setStart(selectedRange.endContainer, selectedRange.endOffset);
+        afterSegment.setEndAfter(endSegment);
+        const sameSegment = startSegment === endSegment;
+        const segmentText = sameSegment ? startSegment.textContent ?? '' : '';
+        const selectedPartOfSegment = sameSegment && selectedText.length < segmentText.length;
+        if (!beforeSegment.toString().length) {
+          this.contextMenu.selectedContext.prefix = selectedPartOfSegment
+            ? segmentText : this.contextMenu.selectedFullWord.slice(beforeText.length);
+        }
+        if (!afterSegment.toString().length) {
+          this.contextMenu.selectedContext.suffix = selectedPartOfSegment
+            ? segmentText : this.contextMenu.selectedFullWord.slice(
+              0, this.contextMenu.selectedFullWord.length - afterText.length
+            );
+        }
       }
       this.contextMenu.cellContent = cell?.textContent ?? '';
       this.contextMenu.x = event.clientX;

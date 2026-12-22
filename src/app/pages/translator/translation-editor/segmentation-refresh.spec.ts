@@ -205,6 +205,43 @@ describe('segmentation refresh in the translation editor', () => {
     expect(system.triggerSaveCurrentBookInterlinear).toHaveBeenCalledWith(host.current);
   });
 
+  it('creates a contextual prefix across segments and refreshes both editor rows', async () => {
+    const patterns = TestBed.inject(PatternsService);
+    patterns.deletePattern(host.metadata.patterns, 'prefix', 0);
+    patterns.addPattern(host.metadata.patterns, 'prefix', languageMetadataRecord.geez, 'ለ');
+    patterns.addPattern(host.metadata.patterns, 'prefix', languageMetadataRecord.geez, 'ይ');
+    await fixture.whenStable();
+
+    const editor = root.querySelector('app-scripture-metadata-component')!;
+    const spans = editor.querySelectorAll<HTMLElement>('span[data-pattern-word-index="0"]');
+    const first = spans[0].firstChild!;
+    const second = spans[1].firstChild!;
+    const selection = window.getSelection()!;
+    const range = document.createRange();
+    range.setStart(first, 0);
+    range.setEnd(second, second.textContent!.length);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    spans[0].dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+
+    const option = Array.from(root.querySelectorAll('app-add-pattern-context-menu li'))
+      .find(item => item.textContent?.trim() === 'define ለይ as prefix for ለይኩን');
+    expect(option).toBeDefined();
+    option?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    selection.removeAllRanges();
+    await fixture.whenStable();
+
+    expect(host.metadata.patterns.distinct?.segment?.['ለይኩን']?.prefix).toBe('ለይ');
+    for (const component of Array.from(root.children).filter(item =>
+      item.matches('app-scripture-metadata-component'))) {
+      expect(Array.from(component.querySelectorAll<HTMLElement>(
+        'span[data-pattern-word-index="0"]'
+      )).filter(span => span.closest('app-scripture-metadata-component') === component)
+        .map(span => span.textContent)).toEqual(['ለይ', 'ኩን', 'ለይ', 'ኩን']);
+    }
+  });
+
   it('offers whole-word prefix rules in the per-word row only at the word edge', async () => {
     const spans = root.querySelectorAll<HTMLElement>(
       'app-scripture-metadata-component span[data-pattern-word-index="0"][title="index:0"]'

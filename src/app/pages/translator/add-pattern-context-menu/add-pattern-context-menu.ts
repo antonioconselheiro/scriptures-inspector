@@ -33,7 +33,7 @@ export class AddPatternContextMenu {
   source = '';
   sourceBook!: SourceBook;
   selectedWord = '';
-  selectedSegment = '';
+  selectedContext: Record<'prefix' | 'suffix', string> = { prefix: '', suffix: '' };
   selectedFullWord = '';
   selectionAtWordStart = false;
   selectionAtWordEnd = false;
@@ -75,7 +75,7 @@ export class AddPatternContextMenu {
 
   canDefineDistinct(type: 'prefix' | 'suffix', scope: 'segment' | 'word' = 'segment'): boolean {
     const normalize = getProjectLanguageFn(this.project, this.sourceLanguage).normalizeFn ?? ((value: string) => value);
-    const segment = normalize(scope === 'word' ? this.selectedFullWord : this.selectedSegment);
+    const segment = normalize(scope === 'word' ? this.selectedFullWord : this.selectedContext[type]);
     const word = normalize(this.selectedWord);
     const entries = this.bookTarget.patterns.distinct?.[scope];
     const existing = Object.entries(entries ?? {}).find(([key]) => normalize(key) === segment)?.[1];
@@ -92,7 +92,7 @@ export class AddPatternContextMenu {
       this.bookTarget.patterns,
       type,
       getProjectLanguageFn(this.project, this.sourceLanguage),
-      scope === 'word' ? this.selectedFullWord : this.selectedSegment,
+      scope === 'word' ? this.selectedFullWord : this.selectedContext[type],
       this.selectedWord,
       scope
     );

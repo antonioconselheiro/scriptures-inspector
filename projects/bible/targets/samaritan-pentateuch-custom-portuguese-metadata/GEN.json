@@ -993,6 +993,12 @@
         },
         "TPQXNH": {
           "prefix": "T"
+        },
+        "JTXB>": {
+          "prefix": "JT"
+        },
+        "MTHLK": {
+          "prefix": "MT"
         }
       },
       "word": {
@@ -2382,6 +2388,9 @@
     },
     "NH": {
       "suffix": "seu|dele|-o(a)"
+    },
+    "MT": {
+      "prefix": "ele"
     }
   }
 }

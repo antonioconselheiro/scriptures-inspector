@@ -31,7 +31,7 @@ describe('AddPatternContextMenu', () => {
     menu.project = project;
     menu.sourceLanguage = 'hebrew';
     menu.selectedWord = 'גד';
-    menu.selectedSegment = 'אבגד';
+    menu.selectedContext = { prefix: 'אבגד', suffix: 'אבגד' };
 
     expect(menu.canDefineDistinct('prefix')).toBeFalse();
     expect(menu.canDefineDistinct('suffix')).toBeTrue();
@@ -59,7 +59,7 @@ describe('AddPatternContextMenu', () => {
       normalization: { hebrew: ['demassoretify'] }, structures: []
     };
     menu.sourceLanguage = 'hebrew';
-    menu.selectedSegment = 'ם';
+    menu.selectedContext = { prefix: 'ם', suffix: 'ם' };
     menu.selectedFullWord = 'לָהֶ֜ם';
     menu.selectedWord = 'ם';
     menu.selectionAtWordEnd = true;

@@ -659,6 +659,12 @@ segment-specific rules can be chained, but they also apply in other words
 containing the same matching segment.
 In the translator, select text at the beginning or end of a word and choose
 the **for whole word** action; the existing actions remain segment-specific.
+Selections can span existing segments: the global prefix and suffix actions
+use the selected text, while the segment-specific prefix action uses the
+remaining word from the selection's initial segment and the suffix action uses
+the preceding word through its final segment. When a selection fits inside one
+segment, that segment remains the context. Segment-specific rules apply wherever
+their context occurs; use the whole-word action to restrict an edge to that word.
 Both scopes can be viewed and deleted in the patterns dialog.
 Legacy `distinct` segment entries and `wordDistinct` entries are migrated in
 memory when metadata is loaded and are saved in the grouped format on the next
