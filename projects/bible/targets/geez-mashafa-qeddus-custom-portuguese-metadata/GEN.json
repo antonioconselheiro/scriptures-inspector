@@ -23,6 +23,26 @@
               "isWordOfGod": true
             }
           }
+        },
+        null,
+        null,
+        null,
+        {
+          "verse": 13,
+          "metadata": {
+            "9-ገበርኪ": {
+              "segment": "ገበርኪ",
+              "isWordOfGod": true
+            },
+            "7-ዘ": {
+              "segment": "ዘ",
+              "isWordOfGod": true
+            },
+            "8-ንተኑ": {
+              "segment": "ንተኑ",
+              "isWordOfGod": true
+            }
+          }
         }
       ]
     },
@@ -749,7 +769,11 @@
       "ትጋባእ",
       "በልዑ",
       "በልዐ",
-      "ወሀበ"
+      "ወሀበ",
+      "በላዕ",
+      "ዘንተ",
+      "ከላእ",
+      "ኩኒ"
     ],
     "distinct": {
       "segment": {
@@ -890,6 +914,24 @@
         },
         "ያጤይቅ": {
           "prefix": "ያ"
+        },
+        "ቃለከ": {
+          "suffix": "ከ"
+        },
+        "ይድዐከ": {
+          "prefix": "ይ"
+        },
+        "ከላእኩ": {
+          "suffix": "ኩ"
+        },
+        "ሀብከ": {
+          "suffix": "ከ"
+        },
+        "ሀበተ": {
+          "suffix": "ተ"
+        },
+        "ሕይወትኪ": {
+          "suffix": "ኪ"
         }
       },
       "word": {
@@ -928,6 +970,25 @@
         },
         "ወበልዐት": {
           "suffix": "ት"
+        },
+        "አይድዐከ": {
+          "suffix": "ከ",
+          "prefix": "አ"
+        },
+        "ዕራቅከ": {
+          "suffix": "ከ"
+        },
+        "ዘበላዕከ": {
+          "suffix": "ከ"
+        },
+        "ከላእኩከ": {
+          "suffix": "ከ"
+        },
+        "ገበርክዮ": {
+          "suffix": "ዮ"
+        },
+        "በእንግድዓኪ": {
+          "suffix": "ኪ"
         }
       }
     }
@@ -2037,7 +2098,8 @@
       "prefix": "se"
     },
     "ተ": {
-      "prefix": ""
+      "prefix": "",
+      "suffix": "-a"
     },
     "ተጋብአ": {
       "value": "reunam-se"
@@ -2097,7 +2159,7 @@
       "value": "ouvi"
     },
     "ፈራህኩ": {
-      "value": "temei|fiquei com medo"
+      "value": "temei|temi"
     },
     "ዕራቅ": {
       "value": "desnudo"
@@ -2163,7 +2225,7 @@
       "value": "depois"
     },
     "መዋዕሊ": {
-      "value": "dias"
+      "value": "tempos de"
     },
     "አዋልደ": {
       "value": "filhas"
@@ -2311,6 +2373,58 @@
     },
     "ኩነ": {
       "value": "ser|sejam"
+    },
+    "ከ": {
+      "suffix": "tua"
+    },
+    "ንሶሱ": {
+      "value": "caminhando"
+    },
+    "ድዐ": {
+      "value": "saber"
+    },
+    "በላዕ": {
+      "value": "comer"
+    },
+    "ዘንተ": {
+      "value": "esta"
+    },
+    "ከላእ": {
+      "value": "Proibir"
+    },
+    "ኑ": {
+      "suffix": ""
+    },
+    "ንተኑ": {
+      "value": "este?"
+    },
+    "ገበርኪ": {
+      "value": "fizeste"
+    },
+    "ክ": {},
+    "ርግምተ": {
+      "value": "maldita"
+    },
+    "ገበርክ": {
+      "value": "fizeste"
+    },
+    "ኩኒ": {
+      "value": "também será"
+    },
+    "ኪ": {
+      "suffix": "tua"
+    },
+    "እንግድዓ": {
+      "value": "ventre"
+    },
+    "ሑሪ": {
+      "value": "andará"
+    },
+    "ብልዒ": {
+      "value": "comerei"
+    },
+    "መዋዕለ": {
+      "value": "tempos de"
     }
   }
 }

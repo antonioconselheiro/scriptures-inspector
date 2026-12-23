@@ -881,6 +881,30 @@
               "isWordOfGod": true
             }
           }
+        },
+        null,
+        null,
+        null,
+        {
+          "verse": 13,
+          "metadata": {
+            "9-עש": {
+              "segment": "עָשִׂ֑",
+              "isWordOfGod": true
+            },
+            "10-ית": {
+              "segment": "ית",
+              "isWordOfGod": true
+            },
+            "7-מה": {
+              "segment": "מַה",
+              "isWordOfGod": true
+            },
+            "8-זאת": {
+              "segment": "זֹּ֣את",
+              "isWordOfGod": true
+            }
+          }
         }
       ]
     }
@@ -1153,6 +1177,30 @@
         },
         "אַיֶּֽכָּה": {
           "prefix": "אי"
+        },
+        "צִוִּיתִ֛י": {
+          "suffix": "יתי"
+        },
+        "אָכָֽלְתָּ": {
+          "suffix": "ת"
+        },
+        "נָֽתְנָה": {
+          "suffix": "נה"
+        },
+        "לִּ֥י": {
+          "suffix": "י"
+        },
+        "נָתַ֣תָּה": {
+          "suffix": "תה"
+        },
+        "עָשִׂ֑ית": {
+          "suffix": "ית"
+        },
+        "שִּׁיאַ֖נִי": {
+          "suffix": "ני"
+        },
+        "לְךָ֔": {
+          "prefix": "ל"
         }
       },
       "word": {
@@ -1250,6 +1298,12 @@
         },
         "הֵ֑ם": {
           "suffix": "ם"
+        },
+        "צִוִּיתִ֛יךָ": {
+          "suffix": "ך"
+        },
+        "לִּ֥י": {
+          "prefix": "ל"
         }
       }
     },
@@ -1330,7 +1384,10 @@
       "ברוך",
       "בידכם",
       "מידך",
-      "הולידו"
+      "הולידו",
+      "ימי",
+      "בלתי",
+      "בינ"
     ]
   },
   "lexical": {
@@ -1923,7 +1980,7 @@
       "value": "ordenar"
     },
     "אכל": {
-      "value": "comer"
+      "value": "comi"
     },
     "ך": {
       "suffix": "tu"
@@ -1993,7 +2050,7 @@
       "value": "carne"
     },
     "נה": {
-      "suffix": "seu|dele|-o(a)"
+      "suffix": "seu|(d)ele|-o(a)"
     },
     "תחת": {
       "value": "debaixo"
@@ -2143,7 +2200,8 @@
     },
     "ית": {
       "prefix": "então ele se",
-      "value": "então ele se"
+      "value": "então ele se",
+      "suffix": "tu"
     },
     "אי": {
       "value": "onde?",
@@ -2277,7 +2335,7 @@
       "value": "pôr|colocar"
     },
     "ארור": {
-      "value": "maldito|amaldiçoado"
+      "value": "amaldiçoado"
     },
     "אתה": {
       "value": "tu|você"
@@ -3371,6 +3429,39 @@
     },
     "עירמם": {
       "value": "desnutos"
+    },
+    "מי": {
+      "value": "quem?"
+    },
+    "גיד": {
+      "value": "declarar"
+    },
+    "יתי": {
+      "suffix": "eu"
+    },
+    "נת": {
+      "value": "deu"
+    },
+    "תה": {
+      "suffix": "-a"
+    },
+    "ני": {
+      "suffix": "a mim"
+    },
+    "שיא": {
+      "value": "enganou"
+    },
+    "לך": {
+      "value": "andar"
+    },
+    "ימי": {
+      "value": "aguadias"
+    },
+    "בלתי": {
+      "value": "não"
+    },
+    "תלך": {
+      "value": "caminhará"
     }
   }
 }

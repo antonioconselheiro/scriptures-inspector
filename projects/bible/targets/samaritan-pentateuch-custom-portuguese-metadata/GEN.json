@@ -786,7 +786,9 @@
       "JMT",
       "JMX",
       "JMXW",
-      "KBCW"
+      "KBCW",
+      "HJ>",
+      "BLTJ"
     ],
     "distinct": {
       "segment": {
@@ -999,6 +1001,28 @@
         },
         "MTHLK": {
           "prefix": "MT"
+        },
+        "YWJTJ": {
+          "suffix": "JTJ"
+        },
+        "NTTH": {
+          "suffix": "TH"
+        },
+        "NTNH": {
+          "suffix": "NH"
+        },
+        "LJ": {
+          "suffix": "J",
+          "prefix": "L"
+        },
+        "<FJTJ": {
+          "suffix": "TJ"
+        },
+        "CJNJ": {
+          "suffix": "NJ"
+        },
+        "<FJT": {
+          "suffix": "JT"
         }
       },
       "word": {
@@ -1044,9 +1068,6 @@
         "CNJHM": {
           "suffix": "HM"
         },
-        "LK": {
-          "suffix": "K"
-        },
         "QWLJ": {
           "suffix": "J"
         },
@@ -1088,6 +1109,15 @@
         },
         "WTPQXNH": {
           "suffix": "NH"
+        },
+        "YWJTJK": {
+          "suffix": "K"
+        },
+        ">KLT": {
+          "suffix": "T"
+        },
+        "LK": {
+          "suffix": "K"
         }
       }
     }
@@ -1657,7 +1687,7 @@
       "value": "ordenar"
     },
     ">KL": {
-      "value": "comer"
+      "value": "comi"
     },
     "MWT": {
       "value": "morrer"
@@ -1847,7 +1877,8 @@
     },
     "JT": {
       "prefix": "então ele se",
-      "value": "então ele"
+      "value": "então ele",
+      "suffix": "tu"
     },
     "XB>": {
       "value": "esconder"
@@ -1860,7 +1891,7 @@
       "value": "estás"
     },
     "TJ": {
-      "suffix": "eu",
+      "suffix": "eu|tu",
       "value": "e"
     },
     ">NKJ": {
@@ -1985,7 +2016,7 @@
       "value": "pôr|colocar"
     },
     ">RWR": {
-      "value": "maldito|amaldiçoado"
+      "value": "amaldiçoado"
     },
     ">TH": {
       "value": "tu|você"
@@ -2387,10 +2418,43 @@
       "value": "conhecer"
     },
     "NH": {
-      "suffix": "seu|dele|-o(a)"
+      "suffix": "seu|(d)ele|-o(a)"
     },
     "MT": {
       "prefix": "ele"
+    },
+    "MJ": {
+      "value": "quem?"
+    },
+    "GJD": {
+      "value": "declarar"
+    },
+    "JTJ": {
+      "suffix": "eu"
+    },
+    "TH": {
+      "suffix": "-a"
+    },
+    "NT": {
+      "value": "deu"
+    },
+    "HJ>": {
+      "value": "ele|este é"
+    },
+    "<FJ": {
+      "value": "fez"
+    },
+    "NJ": {
+      "suffix": "a mim"
+    },
+    "CJ": {
+      "value": "enganou"
+    },
+    "BLTJ": {
+      "value": "não"
+    },
+    "TLK": {
+      "value": "caminhará"
     }
   }
 }
