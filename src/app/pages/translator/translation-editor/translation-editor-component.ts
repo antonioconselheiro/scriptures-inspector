@@ -217,8 +217,8 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
   }
 
   private async saveCurrentPageImmediately(): Promise<void> {
-    if (this.activeSave) {
-      return this.activeSave;
+    while (this.activeSave) {
+      await this.activeSave;
     }
 
     const save = this.saveProjectFilesImmediately();
@@ -660,15 +660,11 @@ export class TranslationEditorComponent implements OnInit, OnDestroy {
           targetMetadataDetails,
           project: project,
           projectData: this.projectData,
-          book: book
+          book: book,
+          save: () => this.saveCurrentPageImmediately()
         })
         .build()
-        .subscribe({
-          next: () => {
-            this.systemService.triggerSaveCurrentBookMetadata({ book });
-            this.systemService.triggerSaveCurrentBookInterlinear({ book });
-          }
-        });
+        .subscribe();
     }
   }
 

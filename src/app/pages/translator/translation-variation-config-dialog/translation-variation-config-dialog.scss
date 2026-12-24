@@ -1,3 +1,43 @@
+@use '../codex-form';
+@use '../dialog-table';
+
+.sortControls {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+.suggestionFields {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+.suggestionsWrapper {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid black;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

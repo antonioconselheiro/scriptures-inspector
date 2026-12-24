@@ -50,6 +50,63 @@ function success(...args) {
 const target = ['--target', 'hebrew-stuttgartensia', '--book', 'GEN'];
 const verse = ['--chapter', '1', '--verse', '1'];
 
+test('imports book configurations and merges variation suggestions without changing verses', () => {
+  const metadataPath = path.join(project, 'targets/hebrew-stuttgartensia-portuguese-metadata');
+  const translationPath = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation');
+  const metadataFile = path.join(metadataPath, 'GEN.json');
+  const translationFile = path.join(translationPath, 'GEN.json');
+  const destinationMetadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+  const destinationTranslation = JSON.parse(fs.readFileSync(translationFile, 'utf8'));
+  destinationMetadata.lexical.importtest = { value: 'destination' };
+  destinationTranslation.variations.importtest = {
+    name: 'Destination', suggestions: [{ source: 'source', value: 'existing' }]
+  };
+  fs.writeFileSync(metadataFile, JSON.stringify(destinationMetadata));
+  fs.writeFileSync(translationFile, JSON.stringify(destinationTranslation));
+  const sourceMetadata = {
+    chapters: [], lexical: { importtest: { value: 'imported' }, newword: { value: 'new' } },
+    patterns: { prefix: ['import-prefix'], suffix: [], lexeme: [] }
+  };
+  const sourceTranslation = {
+    chapters: [], variations: {
+      importtest: { name: 'Source', suggestions: [
+        { source: 'source', value: 'existing' }, { source: 'source', value: 'new' }
+      ] },
+      another: { name: 'Another', suggestions: [{ source: 'word', value: 'value' }] }
+    }
+  };
+  fs.writeFileSync(path.join(metadataPath, 'EXO.json'), JSON.stringify(sourceMetadata));
+  fs.writeFileSync(path.join(translationPath, 'EXO.json'), JSON.stringify(sourceTranslation));
+  const args = [...target, '--from-book', 'EXO'];
+  success('import-book-config', ...args);
+  success('import-book-config', ...args);
+  let metadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+  const translation = JSON.parse(fs.readFileSync(translationFile, 'utf8'));
+  assert.equal(metadata.lexical.importtest.value, 'destination');
+  assert.equal(metadata.lexical.newword.value, 'new');
+  assert.ok(metadata.patterns.prefix.includes('import-prefix'));
+  assert.deepEqual(translation.variations.importtest, { name: 'Destination', suggestions: [
+    { source: 'source', value: 'existing' }, { source: 'source', value: 'new' }
+  ] });
+  assert.deepEqual(translation.variations.another, sourceTranslation.variations.another);
+  assert.deepEqual(translation.chapters, destinationTranslation.chapters);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(translationPath, 'EXO.json'), 'utf8')), sourceTranslation);
+  success('import-book-config', ...args, '--override', 'yes', '--include-variations', 'no');
+  metadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+  assert.equal(metadata.lexical.importtest.value, 'imported');
+  assert.deepEqual(JSON.parse(fs.readFileSync(translationFile, 'utf8')), translation);
+  const snapshot = fs.readFileSync(metadataFile, 'utf8');
+  for (const invalid of [
+    [...target, '--from-book', 'GEN'], [...target, '--from-book', 'MAT'],
+    [...args, '--override', 'maybe'], [...args, '--include-variations', 'maybe']
+  ]) assert.notEqual(run('import-book-config', ...invalid).status, 0);
+  assert.equal(fs.readFileSync(metadataFile, 'utf8'), snapshot);
+  fs.unlinkSync(path.join(translationPath, 'EXO.json'));
+  assert.notEqual(run('import-book-config', ...args).status, 0);
+  assert.equal(fs.readFileSync(metadataFile, 'utf8'), snapshot);
+  assert.deepEqual(JSON.parse(fs.readFileSync(translationFile, 'utf8')), translation);
+});
+
 test('rejects target books not configured in their associated sources without modifying files', () => {
   const invalidBook = 'MAT';
   const existing = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation', `${invalidBook}.json`);
@@ -275,6 +332,33 @@ test('edits translation spans and variation overrides with validated scripture o
   const removed = JSON.parse(fs.readFileSync(file, 'utf8')).chapters[0].verses[0];
   assert.equal(removed.text, 'Alpha beta');
   assert.deepEqual(removed.metadata, []);
+});
+
+test('stores, lists and removes independent variation suggestions', () => {
+  const file = path.join(project, 'targets/hebrew-stuttgartensia-custom-portuguese-translation/GEN.json');
+  const id = success('add-variations', 'Suggestion test', ...target);
+  const variation = ['--variation', id];
+  const scripture = JSON.parse(success('list-scriptures', ...target, ...verse))[1];
+  const source = scripture.value.replace(/^\d+-/, '');
+  success('clean-translation', ...target, ...verse);
+  success('set-translation', 'Alpha', ...target, ...verse);
+  success('set-translation-size', ...target, ...verse, '--span', '0', '--size', '5');
+  success('set-translation-scripture', ...target, ...verse, '--span', '0', '--scripture', scripture.value);
+  success('add-variation-suggestion', source, 'First', ...target, ...variation);
+  success('add-variation-suggestion', source, 'Second', ...target, ...variation);
+  success('set-variation-value', 'Third', ...target, ...verse, '--span', '0', ...variation);
+  success('remove-variation-value', ...target, ...verse, '--span', '0', ...variation);
+  assert.deepEqual(JSON.parse(success('list-variation-suggestions', ...target, ...verse, '--span', '0', ...variation)),
+    ['First', 'Second', 'Third']);
+  assert.deepEqual(JSON.parse(success('list-registered-variation-suggestions', ...target, ...variation)),
+    ['First', 'Second', 'Third'].map(value => ({ source, value })));
+  const snapshot = fs.readFileSync(file, 'utf8');
+  assert.notEqual(run('add-variation-suggestion', source, 'First', ...target, ...variation).status, 0);
+  assert.notEqual(run('remove-variation-suggestion', source, 'Missing', ...target, ...variation).status, 0);
+  assert.equal(fs.readFileSync(file, 'utf8'), snapshot);
+  success('remove-variation-suggestion', source, 'First', ...target, ...variation);
+  assert.deepEqual(JSON.parse(success('list-variation-suggestions', ...target, ...verse, '--span', '0', ...variation)),
+    ['Second', 'Third']);
 });
 
 test('derives translation using lexical service and retains variation definitions', () => {

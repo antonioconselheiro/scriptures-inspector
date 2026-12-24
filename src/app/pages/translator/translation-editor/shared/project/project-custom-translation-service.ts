@@ -16,6 +16,7 @@ import { SourceVerse } from '@domain/source-verse-model';
 import { TranslationWordSegment } from '@domain/translation-word-segment-model';
 import { SystemService } from '@shared/system/system-service';
 import { ProjectDataService } from './project-data-service';
+import { addVariationSuggestion, suggestionSource } from './translation-variations';
 import {
   getCustomTranslationPresentationColor,
   getSerializedSegmentIndex
@@ -592,34 +593,17 @@ export class ProjectCustomTranslationService {
   }
 
   getVariationDataListOptions(customTranslation: BookTranslationTarget, interlinearValue: string, variationId: string): Array<string> {
-    const bookChapters = customTranslation.chapters;
-    const suggestions = new Set<string>();
+    const source = suggestionSource(interlinearValue);
+    return source ? [...new Set((customTranslation.variations[variationId]?.suggestions ?? [])
+      .filter(item => item.source === source).map(item => item.value))] : [];
+  }
 
-    if (interlinearValue) {
-      const value = interlinearValue.replace(/^\d+\-/, '');
-      bookChapters.forEach(chapter => {
-        if (chapter?.verses?.length) {
-          chapter.verses.forEach(chapterVerse => {
-            if (chapterVerse && chapterVerse.variations) {
-              const variationsRecord = chapterVerse.variations[variationId] || {};
-              Object.keys(variationsRecord).forEach(key => {
-                const metadata = chapterVerse.metadata[Number(key)];
-                if (metadata && metadata.value) {
-                  const thermValue = metadata.value.replace(/^\d+\-/, '');
-                  if (thermValue === value) {
-                    const suggestion = variationsRecord[key].value;
-                    if (suggestion !== undefined) suggestions.add(suggestion);
-                  }
-                }
-  
-              });
-            }
-          });
-        }
-      });
+  registerVariationSuggestion(
+    book: BookTranslationTarget, current: CurrentChapter, interlinearValue: string, variationId: string, value: string
+  ): void {
+    if (addVariationSuggestion(book, variationId, suggestionSource(interlinearValue), value)) {
+      this.systemService.triggerSaveCurrentBookTranslations(current);
     }
-
-    return Array.from(suggestions);
   }
 
   updateVariationValue(

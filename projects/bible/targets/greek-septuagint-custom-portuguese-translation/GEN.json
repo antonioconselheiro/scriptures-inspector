@@ -418,7 +418,245 @@
   ],
   "variations": {
     "66583d70-3633-4aa1-9095-6ff34421ec3b": {
-      "name": "Helenisado"
+      "name": "Helenisado",
+      "suggestions": [
+        {
+          "source": "θεὸς",
+          "value": "Teos"
+        },
+        {
+          "source": "ὀφθαλμοί",
+          "value": "ópticos"
+        },
+        {
+          "source": "θεοὶ",
+          "value": "teoses"
+        },
+        {
+          "source": "γινώσκοντες",
+          "value": "gnoseando"
+        },
+        {
+          "source": "φωνὴν",
+          "value": "fonovoz"
+        },
+        {
+          "source": "θεοῦ",
+          "value": "Teos"
+        },
+        {
+          "source": "περιπατοῦντος",
+          "value": "peripassear"
+        },
+        {
+          "source": "παραδείσῳ",
+          "value": "paraíso"
+        },
+        {
+          "source": "παραδείσου",
+          "value": "paraíso"
+        },
+        {
+          "source": "ἄγγελοι",
+          "value": "anjos"
+        },
+        {
+          "source": "ἄγγελος",
+          "value": "anjo"
+        },
+        {
+          "source": "αἰῶνα",
+          "value": "éons"
+        },
+        {
+          "source": "αἰώνιον",
+          "value": "aionidade"
+        },
+        {
+          "source": "αἰωνίους",
+          "value": "aionário"
+        },
+        {
+          "source": "αἰῶνος",
+          "value": "aions"
+        },
+        {
+          "source": "ἄνθρωποι",
+          "value": "antros"
+        },
+        {
+          "source": "ἀνθρώποις",
+          "value": "antros"
+        },
+        {
+          "source": "ἄνθρωπον",
+          "value": "antro"
+        },
+        {
+          "source": "ἄνθρωπος",
+          "value": "antropode"
+        },
+        {
+          "source": "βίβλος",
+          "value": "biblos"
+        },
+        {
+          "source": "βόας",
+          "value": "berrador"
+        },
+        {
+          "source": "βόες",
+          "value": "berrador"
+        },
+        {
+          "source": "γαστρὶ",
+          "value": "gastro"
+        },
+        {
+          "source": "γινώσκειν",
+          "value": "gnosear"
+        },
+        {
+          "source": "γινώσκω",
+          "value": "gnoso"
+        },
+        {
+          "source": "γνωστὸν",
+          "value": "gnose"
+        },
+        {
+          "source": "theoi",
+          "value": "teoses"
+        },
+        {
+          "source": "θεὸν",
+          "value": "Teon"
+        },
+        {
+          "source": "θεός",
+          "value": "Teos"
+        },
+        {
+          "source": "θεοῦ",
+          "value": "Teou"
+        },
+        {
+          "source": "πνεῦμα",
+          "value": "pneuma"
+        },
+        {
+          "source": "πνεῦμά",
+          "value": "pneuma"
+        },
+        {
+          "source": "prototokon",
+          "value": "protogênio"
+        },
+        {
+          "source": "prototokos",
+          "value": "protogênito"
+        },
+        {
+          "source": "prototokon",
+          "value": "protogênitos"
+        },
+        {
+          "source": "συναγωγὰς",
+          "value": "sinagoga"
+        },
+        {
+          "source": "συναγωγὴν",
+          "value": "sinagoga"
+        },
+        {
+          "source": "συνήχθη",
+          "value": "sinagogou-se"
+        },
+        {
+          "source": "συναχθήτω",
+          "value": "sinagoguem-se"
+        },
+        {
+          "source": "ὕδατα",
+          "value": "hidrágua"
+        },
+        {
+          "source": "ὕδατος",
+          "value": "hidráulico"
+        },
+        {
+          "source": "ὑδάτων",
+          "value": "hidráguas"
+        },
+        {
+          "source": "ὕδωρ",
+          "value": "hidráulicos"
+        },
+        {
+          "source": "ὕπνωσεν",
+          "value": "hipsonou"
+        },
+        {
+          "source": "φαίνειν",
+          "value": "fotoilumine"
+        },
+        {
+          "source": "φαῦσιν",
+          "value": "fotoiluminar"
+        },
+        {
+          "source": "φωνὴ",
+          "value": "fonovoz"
+        },
+        {
+          "source": "φωνήν",
+          "value": "fonovoz"
+        },
+        {
+          "source": "φωνῆς",
+          "value": "fonovoz"
+        },
+        {
+          "source": "φυλακῇ",
+          "value": "guardado"
+        },
+        {
+          "source": "φῶς",
+          "value": "fotoluz"
+        },
+        {
+          "source": "φωστῆρα",
+          "value": "fotoluminar"
+        },
+        {
+          "source": "φωστῆρας",
+          "value": "fotoluminares"
+        },
+        {
+          "source": "φωστῆρες",
+          "value": "fotoluminares"
+        },
+        {
+          "source": "φωτὸς",
+          "value": "fotoluz"
+        },
+        {
+          "source": "hloron",
+          "value": "cloroverde"
+        },
+        {
+          "source": "χόρτον",
+          "value": "hortoerva"
+        },
+        {
+          "source": "χόρτου",
+          "value": "de hortoerva"
+        },
+        {
+          "source": "συνάξεις",
+          "value": "sinagogarás"
+        }
+      ]
     }
   }
 }

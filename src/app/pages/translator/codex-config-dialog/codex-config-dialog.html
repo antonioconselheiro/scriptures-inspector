@@ -22,7 +22,8 @@
 
 @if (activeTab === 'translationVariations') {
   @if (translationBook) {
-    <app-translation-variation-config-dialog [book]="translationBook"></app-translation-variation-config-dialog>
+    <app-translation-variation-config-dialog [book]="translationBook" [language]="language"
+      [languageSource]="languageSource"></app-translation-variation-config-dialog>
   } @else {
     <p>No translation variations are configured for this codex.</p>
   }

@@ -175,6 +175,30 @@ List targets grouped into `metadata`, `interlinear` and `translation` arrays:
 scriptures-inspector list-targets --project .
 ```
 
+### Import book configurations
+
+Import patterns and lexical entries from another book for one source (or its
+metadata target). Both books must be available in the source codex:
+
+```sh
+si import-book-config --project . --target hebrew-stuttgartensia \
+  --book EXO --from-book GEN
+```
+
+By default, existing lexical and contextual pattern values are preserved,
+global patterns are merged, and variation definitions and suggestions are
+imported from the source's translation target. Matching variation IDs keep
+the destination name and merge distinct original/translation pairs. Existing
+verses and variation overrides are not changed. The source files are not
+modified. Both source metadata and translation files must exist; use
+`--include-variations no` to import metadata only. Use `--override yes` to
+replace existing lexical entries and conflicting contextual patterns; this
+does not replace variation names or suggestions. The options accept `yes` or
+`no` and default to `no` and `yes`, respectively.
+
+The metadata and translation targets are saved separately. If a save fails,
+check both files before retrying; the import is safe to repeat.
+
 ### Read verse data
 
 Read segment-keyed metadata for a verse by source name. It returns `{}` if no
@@ -516,16 +540,38 @@ si remove-variation-value --project . --target hebrew-stuttgartensia \
   --book GEN --chapter 1 --verse 1 --span 3 --variation UUID
 ```
 
-List the editor's previously used suggestions for a span's associated
-scripture and variation:
+List the registered suggestions for a span's associated scripture and
+variation:
 
 ```sh
 si list-variation-suggestions --project . --target hebrew-stuttgartensia \
   --book GEN --chapter 1 --verse 1 --span 3 --variation UUID
 ```
 
+Suggestions belong to a variation in one book, not to an individual verse.
+The original term must match the serialized scripture text exactly after its
+numeric index and hyphen are removed; the same term can have multiple values.
+Setting a nonempty variation override automatically registers its value when
+the span has a source association. Removing an override does not remove its
+suggestion, and deleting a suggestion does not alter existing overrides.
+Empty or trim overrides are not suggestions.
+
+List, add or remove a registered original/translation pair independently of a
+verse. The list returns objects with `source` and `value` in JSON; duplicate
+pairs and attempts to remove a missing pair are errors:
+
+```sh
+si list-registered-variation-suggestions --project . --target hebrew-stuttgartensia \
+  --book GEN --variation UUID
+si add-variation-suggestion "ראשית" "princípio" --project . \
+  --target hebrew-stuttgartensia --book GEN --variation UUID
+si remove-variation-suggestion "ראשית" "princípio" --project . \
+  --target hebrew-stuttgartensia --book GEN --variation UUID
+```
+
 Remove the specified variation definitions and their verse-level overrides.
-All IDs are validated before saving:
+Their registered suggestions are also removed. All IDs are validated before
+saving:
 
 ```sh
 scriptures-inspector remove-variations --project . --target hebrew-stuttgartensia --book GEN \

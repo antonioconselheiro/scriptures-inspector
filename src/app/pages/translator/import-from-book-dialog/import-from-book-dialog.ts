@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { ModalableDirective } from '@belomonte/async-modal-ngx';
 import { BookMetadataAttributes } from '@domain/book-metadata-attributes-model';
 import { Book } from '@domain/book-model';
-import { BookTranslationTarget } from '@domain/book-translation-target-model';
 import { KeyMetadata } from '@domain/key-metadata-type';
 import { KeyTranslation } from '@domain/key-translation-type';
 import { ProjectData } from '@domain/project-data-model';
@@ -12,7 +11,7 @@ import { TargetMetadataDetail } from '@domain/target-metadata-detail-model';
 import { targetsLoaderFn } from '@shared/project/targets-loader-fn';
 import { Subject } from 'rxjs';
 import { SegmentationChanges } from '../translation-editor/shared/segmentation-changes';
-import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
+import { importBookMetadata, importBookVariations } from '../translation-editor/shared/project/import-book-config';
 
 @Component({
   selector: 'app-import-from-book-dialog',
@@ -28,13 +27,15 @@ export class ImportFromBookDialog extends ModalableDirective<{
   targetMetadataDetails: TargetMetadataDetail[],
   project: Project,
   projectData: ProjectData,
-  book: string
+  book: string,
+  save: () => Promise<void>
 }, void> {
 
   book!: string;
   project!: Project;
   projectData!: ProjectData;
   targetMetadataDetails!: TargetMetadataDetail[];
+  save!: () => Promise<void>;
 
   form!: FormGroup<any>;
   bookSearch = '';
@@ -60,12 +61,14 @@ export class ImportFromBookDialog extends ModalableDirective<{
     targetMetadataDetails: TargetMetadataDetail[],
     project: Project,
     projectData: ProjectData,
-    book: string
+    book: string,
+    save: () => Promise<void>
   }): void {
     this.book = data.book;
     this.project = data.project;
     this.projectData = data.projectData;
     this.targetMetadataDetails = data.targetMetadataDetails;
+    this.save = data.save;
   }
 
   listBookNames(): Array<{ key: string, name: string }> {
@@ -154,19 +157,21 @@ export class ImportFromBookDialog extends ModalableDirective<{
     }
   }
 
-  onImportFromBookSubmit(): void {
+  async onImportFromBookSubmit(): Promise<void> {
     if (this.form.valid) {
       const { selectedBook, override, variations } = this.form.value;
       const selectedBookName = this.listBookNames().find(book => book.key === selectedBook)?.name ?? selectedBook;
 
-      if (confirm(`Are you sure you want to import ${override ? 'and override ' : ''}patterns and lexicals from "${selectedBookName}"?`)) {
-        targetsLoaderFn(selectedBook).then(projectData => {
+      if (confirm(`Are you sure you want to import ${override ? 'and override ' : ''}patterns and lexicals${variations ? ', and merge variations and suggestions,' : ''} from "${selectedBookName}"?`)) {
+        try {
+          const projectData = await targetsLoaderFn(selectedBook);
           this.joinProjectData(projectData, variations, override);
-          alert('Patterns and lexicals imported successfully');
-        }).catch(e => {
-          alert('Not possible to load book to import');
+          await this.save();
+          alert('Book configurations imported and saved.');
+        } catch (e) {
+          alert('Unable to import and save book configurations. Check the console for details.');
           console.error(e);
-        });
+        }
       }
 
       this.form.reset({ selectedBook: '', override: false, variations: true });
@@ -182,17 +187,17 @@ export class ImportFromBookDialog extends ModalableDirective<{
 
   private joinProjectData(projectData: ProjectData, variations: boolean, override: boolean): void {
     Object.keys(projectData).forEach(target => {
-      if (this.isMetadataKey(target) && this.isTranslationKey(target)) {
+      if (this.isMetadataKey(target)) {
         const importFromBook = projectData[target];
         const toBook = this.projectData[target];
-        if (this.hasConfigs(toBook) && this.hasConfigs(importFromBook)) {
+        if (toBook && importFromBook && this.hasConfigs(toBook) && this.hasConfigs(importFromBook)) {
           this.importConfigs(toBook, importFromBook, override);
         }
-  
-        if (variations && this.isTranslation(toBook, target) && this.hasVariations(importFromBook)) {
-          Object.keys(importFromBook.variations).forEach(variationId => {
-            toBook.variations[variationId] = { ...importFromBook.variations[variationId] };
-          });
+      } else if (variations && this.isTranslationKey(target)) {
+        const importFromBook = projectData[target];
+        const toBook = this.projectData[target];
+        if (toBook && importFromBook) {
+          importBookVariations(toBook, importFromBook);
         }
       }
     });
@@ -206,39 +211,12 @@ export class ImportFromBookDialog extends ModalableDirective<{
     return /\-translation$/.test(key);
   }
 
-  private isTranslation(toBook: Book<object, object>, target: string): toBook is BookTranslationTarget {
-    return /\-translation$/.test(target) && !!toBook;
-  }
-
-  private hasVariations(importFromBook: Book<object, object>): importFromBook is BookTranslationTarget {
-    return 'variations' in importFromBook;
-  }
-
   private hasConfigs(book: Book<object, object>): book is Book<BookMetadataAttributes> {
     return 'lexical' in book && 'patterns' in book;
   }
 
   private importConfigs(toBook: Book<BookMetadataAttributes>, importFromBook: Book<BookMetadataAttributes>, override: boolean) {
-    Object.keys(importFromBook.lexical).forEach(key => {
-      if (importFromBook.lexical[key] && (override || !override && !toBook.lexical[key])) {
-        toBook.lexical[key] = importFromBook.lexical[key];
-      }
-    });
-
-    toBook.patterns.lexeme = [ ...new Set([ ...toBook.patterns.lexeme, ...importFromBook.patterns.lexeme ]) ];
-    toBook.patterns.prefix = [ ...new Set([ ...toBook.patterns.prefix, ...importFromBook.patterns.prefix ]) ];
-    toBook.patterns.suffix = [ ...new Set([ ...toBook.patterns.suffix, ...importFromBook.patterns.suffix ]) ];
-    normalizeDistinctPatterns(toBook.patterns);
-    normalizeDistinctPatterns(importFromBook.patterns);
-    for (const scope of ['segment', 'word'] as const) {
-      const imported = importFromBook.patterns.distinct?.[scope];
-      if (!imported) continue;
-      const destination = (toBook.patterns.distinct ??= {})[scope] ??= {};
-      for (const [segment, pattern] of Object.entries(imported)) {
-        const current = destination[segment];
-        destination[segment] = override || !current ? { ...pattern } : { ...pattern, ...current };
-      }
-    }
+    importBookMetadata(toBook, importFromBook, override);
     this.segmentationChanges.lexicalChanged(toBook.lexical);
     this.segmentationChanges.patternsChanged();
   }

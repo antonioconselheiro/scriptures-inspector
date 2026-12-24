@@ -7,6 +7,21 @@ export interface VariationSelection {
   mode: VariationCompositionMode;
 }
 
+export function suggestionSource(interlinearValue: string): string {
+  return interlinearValue.replace(/^\d+-/, '');
+}
+
+export function addVariationSuggestion(
+  book: BookTranslationTarget, id: string, source: string, value: string
+): boolean {
+  const variation = book.variations[id];
+  if (!variation || !source.trim() || !value.length) return false;
+  const suggestions = variation.suggestions ??= [];
+  if (suggestions.some(item => item.source === source && item.value === value)) return false;
+  suggestions.push({ source, value });
+  return true;
+}
+
 export function removeTranslationVariation(book: BookTranslationTarget, id: string): void {
   delete book.variations[id];
   for (const chapter of book.chapters) {

@@ -28,7 +28,8 @@ import { ProjectInterlinearService } from '../src/app/pages/translator/translati
 import { metadataVerseMatches } from '../src/app/pages/translator/translation-editor/shared/project/metadata-verse-matches';
 import { PendingLexicalService } from '../src/app/pages/translator/translation-editor/shared/project/pending-lexical-service';
 import { removeLexical } from '../src/app/pages/translator/translation-editor/shared/project/remove-lexical';
-import { composeVariationPieces, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
+import { importBookMetadata, importBookVariations } from '../src/app/pages/translator/translation-editor/shared/project/import-book-config';
+import { addVariationSuggestion, composeVariationPieces, removeTranslationVariation, VariationCompositionMode, VariationSelection } from '../src/app/pages/translator/translation-editor/shared/project/translation-variations';
 import { getPresentationColor, getSerializedSegmentIndex } from '../src/app/pages/translator/translation-editor/shared/scripture-presentation-core';
 import { SegmentationChanges } from '../src/app/pages/translator/translation-editor/shared/segmentation-changes';
 import { parsePassage, passageIncludes, validatePassage } from '../src/app/pages/translator/holy-viewer/passage-reference';
@@ -52,7 +53,7 @@ function parseArgs(args: string[]): { command: string; options: Options; positio
   const command = args.shift() ?? 'help';
   const options: Options = {};
   const positional: string[] = [];
-  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'passage', 'viewer-config', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope']);
+  const allowed = new Set(['project', 'target', 'book', 'chapter', 'verse', 'passage', 'viewer-config', 'segment', 'variations', 'segments', 'origin', 'span', 'size', 'scripture', 'variation', 'mode', 'variation-mode', 'scope', 'from-book', 'override', 'include-variations']);
   while (args.length) {
     const arg = args.shift()!;
     if (!arg.startsWith('--')) {
@@ -294,6 +295,7 @@ async function main(): Promise<void> {
     open: [], 'list-books': [], 'list-sources': [], 'list-targets': [],
     'read-metadata': ['target', 'book', 'chapter', 'verse'],
     'read-interlinear': ['target', 'book', 'chapter', 'verse'],
+    'import-book-config': ['target', 'book', 'from-book', 'override', 'include-variations'],
     'list-variations': ['target', 'book'], 'add-variations': ['target', 'book'],
     'remove-variations': ['target', 'book', 'variations'],
     'read-translation': ['target', 'book', 'chapter', 'verse', 'passage', 'viewer-config', 'variations', 'origin', 'mode', 'variation-mode'],
@@ -324,6 +326,9 @@ async function main(): Promise<void> {
     'list-translation-spans': verseOptions,
     'read-all-translations': [...verseOptions, 'origin', 'mode', 'viewer-config'],
     'list-variation-suggestions': [...verseOptions, 'span', 'variation'],
+    'list-registered-variation-suggestions': ['target', 'book', 'variation'],
+    'add-variation-suggestion': ['target', 'book', 'variation'],
+    'remove-variation-suggestion': ['target', 'book', 'variation'],
     'set-translation-size': [...verseOptions, 'span', 'size'],
     'remove-translation-span': [...verseOptions, 'span'],
     'set-translation-scripture': [...verseOptions, 'span', 'scripture'],
@@ -340,6 +345,7 @@ async function main(): Promise<void> {
       'list-books': 'List project book keys and names.', 'list-sources': 'List project sources.',
       'list-targets': 'List targets by type.', 'read-metadata': 'Read verse metadata.',
       'read-interlinear': 'Read verse interlinear mappings.', 'list-variations': 'List variation IDs and names.',
+      'import-book-config': 'Import patterns and lexicals, optionally merging variations and suggestions, from another book.',
       'add-variations': 'Create a variation: <name>.', 'remove-variations': 'Remove variations by comma-separated IDs.',
       'rename-variation': 'Rename a variation: <name>.', 'read-translation': 'Display source and translation for --chapter and --verse or an ordered --passage; supports --variations ID[:overwrite|merge],... and --mode prismatic or wordOfGod.',
       'list-patterns': 'List morphological patterns.', 'set-pattern': 'Add a pattern: <text> <prefix|suffix|lexeme>.',
@@ -367,6 +373,9 @@ async function main(): Promise<void> {
       'list-translation-spans': 'List translation spans, sizes and associations.',
       'read-all-translations': 'Display source, translation and variations; --mode prismatic (default) or wordOfGod.',
       'list-variation-suggestions': 'List editor suggestions for a span and variation.',
+      'list-registered-variation-suggestions': 'List all registered suggestions for a variation.',
+      'add-variation-suggestion': 'Add a suggestion: <original> <translation>.',
+      'remove-variation-suggestion': 'Remove a suggestion: <original> <translation>.',
       'set-translation-size': 'Set span size in JavaScript UTF-16 code units.',
       'remove-translation-span': 'Remove a configured span, as setting its size to zero in the editor.',
       'set-translation-scripture': 'Associate a span with a scripture value, or none.',
@@ -382,6 +391,7 @@ async function main(): Promise<void> {
       const optional = name === 'read-translation' ? ['chapter', 'verse', 'passage', 'viewer-config', 'variations', 'origin', 'mode', 'variation-mode']
         : name === 'read-all-translations' ? ['origin', 'mode', 'viewer-config']
         : name === 'set-distinct-pattern' || name === 'remove-distinct-pattern' ? ['scope']
+        : name === 'import-book-config' ? ['override', 'include-variations']
         : name === 'next-pending-lexical' || name === 'previous-pending-lexical' ? ['verse', 'segment'] : [];
       console.log(`${name} — ${descriptions[name]}\n  Options: ${commandOptions[name].map(opt => optional.includes(opt) ? `[--${opt} VALUE]` : `--${opt} VALUE`).join(' ') || '(none)'}\n`);
     }
@@ -430,7 +440,7 @@ async function main(): Promise<void> {
     return;
   }
   const kind: Kind = ['read-interlinear', 'clean-interlinear'].includes(command) ? 'interlinear'
-    : ['list-variations', 'add-variations', 'remove-variations', 'read-translation', 'clean-translation', 'clean-translation-interlinear', 'clean-translation-variation', 'derivate-translation-from-lexical', 'set-translation', 'list-scriptures', 'list-translation-spans', 'read-all-translations', 'list-variation-suggestions', 'set-translation-size', 'remove-translation-span', 'set-translation-scripture', 'set-translation-word-of-god', 'remove-translation-word-of-god', 'set-variation-value', 'remove-variation-value', 'rename-variation'].includes(command) ? 'translation' : 'metadata';
+    : ['list-variations', 'add-variations', 'remove-variations', 'read-translation', 'clean-translation', 'clean-translation-interlinear', 'clean-translation-variation', 'derivate-translation-from-lexical', 'set-translation', 'list-scriptures', 'list-translation-spans', 'read-all-translations', 'list-variation-suggestions', 'list-registered-variation-suggestions', 'add-variation-suggestion', 'remove-variation-suggestion', 'set-translation-size', 'remove-translation-span', 'set-translation-scripture', 'set-translation-word-of-god', 'remove-translation-word-of-god', 'set-variation-value', 'remove-variation-value', 'rename-variation'].includes(command) ? 'translation' : 'metadata';
   const { target, source } = resolveTarget(project, required(options, 'target'), kind);
   const book = identifier(required(options, 'book'), 'book');
   let underlines: HolyViewerUnderline[] | undefined;
@@ -454,6 +464,51 @@ async function main(): Promise<void> {
     throw new Error(`Book ${book} is not available for target ${target} in its source configurations`);
   }
   const file = path.join(project.path, 'targets', target, `${book}.json`);
+  if (command === 'import-book-config') {
+    expectPositionals(positional, 0);
+    const fromBook = identifier(required(options, 'from-book'), 'source book');
+    if (fromBook === book) throw new Error('Source and destination books must differ');
+    if (!Object.hasOwn(project.target.books, fromBook)) throw new Error(`Unknown target book: ${fromBook}`);
+    const flag = (name: string, defaultValue: boolean): boolean => {
+      const value = options[name];
+      if (value === undefined) return defaultValue;
+      if (value !== 'yes' && value !== 'no') throw new Error(`Invalid --${name}: use yes or no`);
+      return value === 'yes';
+    };
+    const override = flag('override', false);
+    const includeVariations = flag('include-variations', true);
+    if (!getBookTargetsFn(associations, codices, fromBook).some(item => item === target)) {
+      throw new Error(`Book ${fromBook} is not available for target ${target} in its source configurations`);
+    }
+    const metadataSource = await json<BookMetadataTarget>(path.join(project.path, 'targets', target, `${fromBook}.json`));
+    const metadataDestination = await loadTarget<BookMetadataTarget>(file,
+      () => ({ chapters: [], patterns: { distinct: {}, prefix: [], suffix: [], lexeme: [] }, lexical: {} }));
+    let translationFile: string | undefined;
+    let translationDestination: BookTranslationTarget | undefined;
+    if (includeVariations) {
+      const translationTarget = resolveTarget(project, source, 'translation').target;
+      const translationAssociations = getBookTargetAssociationsFn(project.structures, 'translation')
+        .filter(item => item.target === translationTarget);
+      const translationCodices = Object.fromEntries(await Promise.all(
+        [...new Set(translationAssociations.flatMap(item => item.sources))].map(async name =>
+          [name, codices[name] ?? await json<Codex>(sourcePath(project, name, '_.codex'))] as const)
+      ));
+      if (![book, fromBook].every(key => getBookTargetsFn(translationAssociations, translationCodices, key).some(item => item === translationTarget))) {
+        throw new Error(`Both books must be available for translation target ${translationTarget}`);
+      }
+      translationFile = path.join(project.path, 'targets', translationTarget, `${book}.json`);
+      const translationSource = await json<BookTranslationTarget>(
+        path.join(project.path, 'targets', translationTarget, `${fromBook}.json`)
+      );
+      translationDestination = await loadTarget<BookTranslationTarget>(translationFile, () => ({ chapters: [], variations: {} }));
+      importBookVariations(translationDestination, translationSource);
+    }
+    importBookMetadata(metadataDestination, metadataSource, override);
+    await save(file, metadataDestination);
+    if (translationFile && translationDestination) await save(translationFile, translationDestination);
+    output({ fromBook, book, target, override, includeVariations });
+    return;
+  }
   if (kind === 'translation') {
     const translation = await loadTarget<BookTranslationTarget>(file, () => ({ chapters: [], variations: {} }));
     if (command === 'list-variations') {
@@ -482,6 +537,27 @@ async function main(): Promise<void> {
       translation.variations[id].name = positional[0];
       await save(file, translation);
       output({ id, name: positional[0] });
+    } else if (['list-registered-variation-suggestions', 'add-variation-suggestion', 'remove-variation-suggestion'].includes(command)) {
+      expectPositionals(positional, command === 'list-registered-variation-suggestions' ? 0 : 2);
+      const id = required(options, 'variation');
+      const variation = translation.variations[id];
+      if (!variation) throw new Error(`Unknown variation: ${id}`);
+      if (command === 'list-registered-variation-suggestions') {
+        const suggestions = variation.suggestions ?? [];
+        outputList(suggestions, ['ORIGINAL', 'TRANSLATION'], suggestions.map(item => [item.source, item.value]));
+      } else {
+        const [original, value] = positional;
+        if (!original.trim() || !value.length) throw new Error('Original and translation must be nonempty');
+        if (command === 'add-variation-suggestion') {
+          if (!addVariationSuggestion(translation, id, original, value)) throw new Error('Suggestion already exists');
+        } else {
+          const index = variation.suggestions?.findIndex(item => item.source === original && item.value === value) ?? -1;
+          if (index < 0) throw new Error('Suggestion not found');
+          variation.suggestions!.splice(index, 1);
+        }
+        await save(file, translation);
+        output({ source: original, value });
+      }
     } else {
       const positionalCount = command === 'set-translation' || command === 'set-variation-value' ? 1 : 0;
       expectPositionals(positional, positionalCount);
@@ -738,6 +814,9 @@ async function main(): Promise<void> {
             const id = required(options, 'variation');
             if (!Object.hasOwn(translation.variations, id)) throw new Error(`Unknown variation: ${id}`);
             translationService.updateVariationValue(current, span, verse.variations, id, command === 'set-variation-value' ? positional[0] : '');
+            if (command === 'set-variation-value') {
+              translationService.registerVariationSuggestion(translation, current, verse.metadata[span]?.value ?? '', id, positional[0]);
+            }
           }
           await save(file, translation);
           output({ span, metadata: verse.metadata[span] ?? null, variations: verse.variations });

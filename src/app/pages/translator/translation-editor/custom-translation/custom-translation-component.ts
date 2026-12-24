@@ -440,6 +440,12 @@ export class CustomTranslationComponent extends AbstractInspectorDiretive {
     return this.customTranslationService.getVariationDataListOptions(this.customTranslation, interlinearValue, variationId);
   }
 
+  registerVariationSuggestion(variationId: string, index: number, value: string): void {
+    this.customTranslationService.registerVariationSuggestion(
+      this.customTranslation, this.current, this.getCustomTranslationInterlinearValue(index), variationId, value
+    );
+  }
+
   updateVariationValue(
     chapterVariations: BookVerseTranslationTargetVariations,
     variationId: string,

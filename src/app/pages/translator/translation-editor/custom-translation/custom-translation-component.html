@@ -146,6 +146,7 @@
                   [attr.aria-label]="'Translation variation ' + variation.name + ', segment ' + ($index + 1)"
                   [ngModel]="override?.value || ''"
                   (input)="updateVariationValue(chapterVariations, variation.id, $index, variationValueEl.value)"
+                  (change)="registerVariationSuggestion(variation.id, $index, variationValueEl.value)"
                   (contextmenu)="openVariationMenu($event, variation.id, $index)"
                   [style.width.px]="calcFieldSize(word.segment, variationValueEl.value) + 20">
     

@@ -1,4 +1,15 @@
-import { composeVariationPieces } from './translation-variations';
+import { addVariationSuggestion, composeVariationPieces, suggestionSource } from './translation-variations';
+
+describe('variation suggestions', () => {
+  it('allows multiple values per source but avoids duplicate pairs', () => {
+    const book = { chapters: [], variations: { v: { name: 'V' } } };
+    expect(suggestionSource('12-word-with-hyphen')).toBe('word-with-hyphen');
+    expect(addVariationSuggestion(book, 'v', 'word', 'one')).toBeTrue();
+    expect(addVariationSuggestion(book, 'v', 'word', 'two')).toBeTrue();
+    expect(addVariationSuggestion(book, 'v', 'word', 'one')).toBeFalse();
+    expect(addVariationSuggestion(book, 'v', '', 'value')).toBeFalse();
+  });
+});
 
 describe('variation piece composition', () => {
   const selected = [{ id: 'numbers', mode: 'overwrite' as const }];

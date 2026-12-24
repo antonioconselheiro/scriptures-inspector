@@ -114,6 +114,19 @@ describe('CustomTranslationComponent Word of God selection', () => {
       expect(saves.calls.count()).toBe(5);
     });
 
+    it('registers only completed values using the source association', () => {
+      component.customTranslation.variations['v'] = { name: 'V' };
+      const variations = component.customTranslation.chapters[0].verses[0].variations;
+      component.updateVariationValue(variations, 'v', 1, 'f');
+      component.updateVariationValue(variations, 'v', 1, 'final');
+      expect(component.getVariationDataListOptions('10-b', 'v')).toEqual([]);
+      component.registerVariationSuggestion('v', 1, 'final');
+      component.registerVariationSuggestion('v', 1, 'final');
+      expect(component.getVariationDataListOptions('10-b', 'v')).toEqual(['final']);
+      component.customTranslation.variations['v'].suggestions = [];
+      expect(component.getVariationDataListOptions('1-b', 'v')).toEqual([]);
+    });
+
     it('shifts sizes in either direction without changing links or other metadata', () => {
       const original = structuredClone(metadata);
       openSpans(1);
