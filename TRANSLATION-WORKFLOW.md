@@ -1,9 +1,10 @@
 # Tradução de um livro: roteiro para agentes
 
 Este roteiro evita retrabalho: primeiro estabilize a segmentação e os léxicos
-de **todo o livro**; depois relacione os textos e prepare a tradução; por fim,
-aplique variações em cada ponto traduzido. Ideias para variações podem ser
-registradas como sugestões desde o início, sem antecipar sobrescrições.
+de **todo o livro**; em seguida, identifique as palavras de Deus em cada texto
+antigo; depois relacione os textos e prepare a tradução; por fim, aplique
+variações em cada ponto traduzido. Ideias para variações podem ser registradas
+como sugestões desde o início, sem antecipar sobrescrições.
 
 ## 0. Preparar e identificar o livro
 
@@ -68,7 +69,35 @@ Copie o UUID retornado. Cada par pertence à variação daquele livro; é possí
 registrar vários destinos para a mesma origem. O termo original deve coincidir
 com o texto serializado da associação, sem seu índice numérico inicial.
 
-## 2. Relacionar originais e preparar a tradução
+## 2. Identificar palavras de Deus nos textos antigos
+
+Antes de criar as relações interlineares, revise os versículos de cada texto
+antigo e, quando apropriado, marque seus próprios segmentos como **Word of
+God**. Faça isso separadamente para cada fonte: uma tradução antiga que será
+relacionada a outro texto pode empregar termos próprios para harmonizar sua
+tradução e, por isso, precisar de marcações próprias além das que vier a
+herdar. Não suponha que as duas versões tenham as mesmas palavras ou a mesma
+segmentação.
+
+Use `read-lexical` para identificar os índices de segmento de cada fonte e
+`read-metadata` para conferir as marcações registradas. Os índices são
+baseados em zero e as marcações pertencem ao versículo e à fonte indicados:
+
+```sh
+si read-lexical --project PROJETO --target FONTE --book LIVRO --chapter 1 --verse 1
+si set-word-of-god --project PROJETO --target FONTE --book LIVRO --chapter 1 --verse 1 --segments 0,1
+si read-metadata --project PROJETO --target FONTE --book LIVRO --chapter 1 --verse 1
+si remove-word-of-god --project PROJETO --target FONTE --book LIVRO --chapter 1 --verse 1 --segments 0,1
+```
+
+Repita usando o identificador da outra fonte antiga em `--target` e os índices
+de seus próprios segmentos. Se necessário, `clean-word-of-god` remove todas as
+marcações desse versículo na fonte selecionada, preservando os demais
+metadados. Depois de criar as associações, confira também as marcações herdadas
+dos textos relacionados; elas complementam as marcações próprias e dependem
+das relações efetivamente estabelecidas.
+
+## 3. Relacionar originais e preparar a tradução
 
 Com os léxicos estabilizados, relacione os textos originais na interface
 interlinear. O CLI atual permite **consultar** ou limpar essas associações,
@@ -97,7 +126,7 @@ UTF-16, não caracteres visuais. A derivação sobrescreve texto e metadados do
 versículo; alterar texto ou tamanhos pode deslocar spans sem mover as
 sobrescrições de variação. Revise as associações antes de aplicar variações.
 
-## 3. Coroar cada versículo com variações
+## 4. Coroar cada versículo com variações
 
 Após concluir a tradução personalizada e suas associações **daquele
 versículo**, consulte as sugestões de cada span e escolha a sobrescrição
