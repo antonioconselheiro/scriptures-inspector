@@ -889,7 +889,7 @@ async function main(): Promise<void> {
     if (!word) throw new Error('Pattern cannot be empty');
     if (command === 'set-pattern') patternService.addPattern(metadata.patterns, type, language, word);
     else {
-      const index = metadata.patterns[type].indexOf(word);
+      const index = metadata.patterns[type].findIndex(pattern => normalize(pattern) === word);
       if (index < 0) throw new Error(`Pattern not found: ${word}`);
       patternService.deletePattern(metadata.patterns, type, index);
     }
@@ -905,7 +905,9 @@ async function main(): Promise<void> {
       patternService.addDistinctPattern(metadata.patterns, type, language, segment, positional[2], scope);
     } else {
       const entries = metadata.patterns.distinct?.[scope];
-      const key = Object.keys(entries ?? {}).find(item => normalize(item) === normalize(segment));
+      const keys = Object.keys(entries ?? {}).filter(item => normalize(item) === normalize(segment) && entries?.[item]?.[type]);
+      if (keys.length > 1) throw new Error(`Ambiguous distinct patterns: ${segment} (${type})`);
+      const key = keys[0];
       if (!key || !entries?.[key]?.[type]) {
         throw new Error(`Distinct pattern not found: ${segment} (${type})`);
       }

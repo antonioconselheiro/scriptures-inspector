@@ -692,7 +692,11 @@ their context occurs; use the whole-word action to restrict an edge to that word
 Both scopes can be viewed and deleted in the patterns dialog.
 Legacy `distinct` segment entries and `wordDistinct` entries are migrated in
 memory when metadata is loaded and are saved in the grouped format on the next
-metadata save.
+metadata save. New contextual keys and affixes use the source language's
+configured normalization; without one, marks are preserved. Existing keys are
+normalized for matching. Compatible rules with the same normalized context are
+combined, while conflicting affixes are reported rather than silently replaced.
+Rules whose combined affixes overlap are also reported as conflicts.
 
 List the book's global and distinct patterns:
 

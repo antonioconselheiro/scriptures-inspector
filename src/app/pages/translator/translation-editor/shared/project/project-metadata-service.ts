@@ -8,7 +8,7 @@ import { Language } from '@domain/language-model';
 import { MorphemeType } from '@domain/morpheme-type';
 import { ParsedPatterns } from '@domain/parsed-patterns-model';
 import { DistinctPatternEntries, PatternsSerialized } from '@domain/patterns-serialized-model';
-import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
+import { normalizedDistinctEntries, normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 import { ScriptureVerseMetadataWord } from '@domain/scripture-verse-metadata-word-model';
 import { SourceVerse } from '@domain/source-verse-model';
 import { Word } from '@domain/word-model';
@@ -259,15 +259,7 @@ export class ProjectMetadataService {
   ): ParsedPatterns {
     const normalize = language.normalizeFn ?? ((text: string) => text);
     normalizeDistinctPatterns(serialized);
-    const parseDistinct = (entries: DistinctPatternEntries) => new Map(
-      Object.entries(entries).map(([segment, pattern]) => [
-        normalize(segment),
-        {
-          ...(pattern.prefix !== undefined ? { prefix: normalize(pattern.prefix) } : {}),
-          ...(pattern.suffix !== undefined ? { suffix: normalize(pattern.suffix) } : {})
-        }
-      ])
-    );
+    const parseDistinct = (entries: DistinctPatternEntries) => normalizedDistinctEntries(entries, normalize);
     const distinct = {
       segment: parseDistinct(serialized.distinct?.segment ?? {}),
       word: parseDistinct(serialized.distinct?.word ?? {})

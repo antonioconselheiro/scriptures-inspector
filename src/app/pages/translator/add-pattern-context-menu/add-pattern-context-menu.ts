@@ -7,6 +7,7 @@ import { Project } from '@domain/project-model';
 import { SourceBook } from '@domain/source-book-model';
 import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
+import { normalizedDistinctEntries } from '@shared/project/normalize-distinct-patterns';
 import { SystemService } from '@shared/system/system-service';
 import { PatternsService } from '../patterns-service';
 
@@ -78,7 +79,7 @@ export class AddPatternContextMenu {
     const segment = normalize(scope === 'word' ? this.selectedFullWord : this.selectedContext[type]);
     const word = normalize(this.selectedWord);
     const entries = this.bookTarget.patterns.distinct?.[scope];
-    const existing = Object.entries(entries ?? {}).find(([key]) => normalize(key) === segment)?.[1];
+    const existing = normalizedDistinctEntries(entries ?? {}, normalize).get(segment);
     const other = normalize(existing?.[type === 'prefix' ? 'suffix' : 'prefix'] ?? '');
     return !!word
       && word.length < segment.length

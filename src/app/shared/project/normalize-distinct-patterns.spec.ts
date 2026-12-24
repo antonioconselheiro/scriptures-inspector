@@ -1,5 +1,6 @@
 import { PatternsSerialized } from '@domain/patterns-serialized-model';
-import { normalizeDistinctPatterns } from './normalize-distinct-patterns';
+import { demassoretifierFn } from '@shared/language-metadata/demassoretifier-fn';
+import { normalizedDistinctEntries, normalizeDistinctPatterns } from './normalize-distinct-patterns';
 
 describe('normalizeDistinctPatterns', () => {
   it('migrates legacy segment and word rules without confusing reserved context names', () => {
@@ -43,5 +44,26 @@ describe('normalizeDistinctPatterns', () => {
     expect(JSON.stringify(patterns)).toBe(original);
     const invalid: PatternsSerialized = JSON.parse('{"distinct":{"word":{"abc":{"suffix":42}}},"prefix":[],"suffix":[],"lexeme":[]}');
     expect(() => normalizeDistinctPatterns(invalid)).toThrowError(/Invalid distinct pattern/);
+  });
+
+  it('combines compatible normalized contexts and rejects conflicting values', () => {
+    const compatible = {
+      'לָהֶ֜ם': { prefix: 'לָ' },
+      'להם': { suffix: 'ם' }
+    };
+    expect(normalizedDistinctEntries(compatible, demassoretifierFn).get('להם'))
+      .toEqual({ prefix: 'ל', suffix: 'ם' });
+    const conflicting = {
+      'לָהֶ֜ם': { prefix: 'ל' },
+      'להם': { prefix: 'לה' }
+    };
+    const original = JSON.stringify(conflicting);
+    expect(() => normalizedDistinctEntries(conflicting, demassoretifierFn))
+      .toThrowError(/Conflicting normalized distinct patterns: להם \(prefix\)/);
+    expect(JSON.stringify(conflicting)).toBe(original);
+    expect(() => normalizedDistinctEntries({
+      'לָהֶ֜ם': { prefix: 'לה' },
+      'להם': { suffix: 'הם' }
+    }, demassoretifierFn)).toThrowError(/Overlapping normalized distinct patterns: להם/);
   });
 });

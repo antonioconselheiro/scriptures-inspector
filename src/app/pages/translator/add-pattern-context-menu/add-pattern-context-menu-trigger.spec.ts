@@ -107,7 +107,7 @@ describe('pattern menu selections across segments', () => {
     expect(root.querySelector('app-add-pattern-context-menu')?.textContent).not.toContain('for whole word');
     contextual?.click();
     await fixture.whenStable();
-    expect(host.metadata.patterns.distinct?.segment?.['יִּתְחַבֵּ֨א']?.prefix).toBe('ית');
+    expect(host.metadata.patterns.distinct?.segment?.['יתחבא']?.prefix).toBe('ית');
     expect(segment('וַיִּתְחַבֵּ֨א')).toEqual([
       ['וַ', 'prefix'], ['יִּתְ', 'prefix'], ['חַבֵּ֨א', 'root']
     ]);

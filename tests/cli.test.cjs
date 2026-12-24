@@ -799,7 +799,7 @@ test('distinct patterns segment only their configured Hebrew word in CLI output'
 
   success('set-distinct-pattern', 'אֵחָבֵֽא', 'prefix', 'א', ...target);
   const patterns = JSON.parse(success('list-patterns', ...target));
-  assert.deepEqual(patterns.distinct, { segment: { 'אֵחָבֵֽא': { prefix: 'א' } } });
+  assert.deepEqual(patterns.distinct, { segment: { 'אחבא': { prefix: 'א' } } });
 
   const segments = JSON.parse(success('read-lexical', ...target, '--chapter', '3', '--verse', '10'));
   assert.ok(segments.some(segment => segment.word === 'אֵ' && segment.morpheme === 'prefix'));
@@ -810,12 +810,43 @@ test('distinct patterns segment only their configured Hebrew word in CLI output'
 
   success('set-distinct-pattern', 'וָאֵחָבֵֽא׃', 'prefix', 'וָאֵ', '--scope', 'word', ...target);
   assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {
-    word: { 'וָאֵחָבֵֽא׃': { prefix: 'וא' } }
+    word: { 'ואחבא׃': { prefix: 'וא' } }
   });
   const wordSegments = JSON.parse(success('read-lexical', ...target, '--chapter', '3', '--verse', '10'));
   assert.ok(wordSegments.some(segment => segment.word === 'וָאֵ' && segment.morpheme === 'prefix'));
   success('remove-distinct-pattern', 'ואחבא׃', 'prefix', '--scope', 'word', ...target);
   assert.deepEqual(JSON.parse(success('list-patterns', ...target)).distinct, {});
+});
+
+test('contextual patterns honor normalization configuration and reject conflicting legacy keys', () => {
+  const file = path.join(project, 'targets/hebrew-stuttgartensia-portuguese-metadata/GEN.json');
+  const configFile = path.join(project, 'index.xenoglosproj');
+  const metadata = JSON.parse(fs.readFileSync(file, 'utf8'));
+  metadata.patterns.distinct = {};
+  fs.writeFileSync(file, JSON.stringify(metadata));
+  const config = JSON.parse(fs.readFileSync(configFile, 'utf8'));
+  delete config.normalization.hebrew;
+  fs.writeFileSync(configFile, JSON.stringify(config));
+  success('set-distinct-pattern', 'לָהֶ֜ם', 'suffix', 'ם', '--scope', 'word', ...target);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).patterns.distinct, {
+    word: { 'לָהֶ֜ם': { suffix: 'ם' } }
+  });
+
+  config.normalization.hebrew = ['demassoretify'];
+  fs.writeFileSync(configFile, JSON.stringify(config));
+  success('set-distinct-pattern', 'לָהֶ֜ם', 'prefix', 'לָ', '--scope', 'word', ...target);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).patterns.distinct, {
+    word: { 'להם': { prefix: 'ל', suffix: 'ם' } }
+  });
+
+  const conflicted = JSON.parse(fs.readFileSync(file, 'utf8'));
+  conflicted.patterns.distinct.word['לָהֶ֜ם'] = { prefix: 'לה' };
+  fs.writeFileSync(file, JSON.stringify(conflicted));
+  const before = fs.readFileSync(file, 'utf8');
+  const result = run('set-distinct-pattern', 'לָהֶ֜ם', 'suffix', 'ם', '--scope', 'word', ...target);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Conflicting normalized distinct patterns/);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
 });
 
 test('nested contextual rules split the real Geʽez and Hebrew examples and can be removed', () => {

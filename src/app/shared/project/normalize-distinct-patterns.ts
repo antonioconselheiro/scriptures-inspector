@@ -1,4 +1,4 @@
-import { DistinctPatternEntries, PatternsSerialized } from '@domain/patterns-serialized-model';
+import { DistinctPattern, DistinctPatternEntries, PatternsSerialized } from '@domain/patterns-serialized-model';
 
 type LegacyPatterns = Omit<PatternsSerialized, 'distinct'> & {
   distinct?: unknown;
@@ -33,6 +33,31 @@ function mergeEntries(target: DistinctPatternEntries, source: DistinctPatternEnt
       value: { ...current, ...pattern }, enumerable: true, writable: true, configurable: true
     });
   }
+}
+
+export function normalizedDistinctEntries(
+  entries: DistinctPatternEntries,
+  normalize: (value: string) => string
+): Map<string, DistinctPattern> {
+  const result = new Map<string, DistinctPattern>();
+  for (const [key, pattern] of Object.entries(entries)) {
+    const normalizedKey = normalize(key);
+    const previous = result.get(normalizedKey);
+    const current = { ...previous };
+    for (const type of ['prefix', 'suffix'] as const) {
+      if (pattern[type] === undefined) continue;
+      const value = normalize(pattern[type]);
+      if (current[type] !== undefined && current[type] !== value) {
+        throw new Error(`Conflicting normalized distinct patterns: ${normalizedKey} (${type})`);
+      }
+      current[type] = value;
+    }
+    if (previous && (current.prefix?.length ?? 0) + (current.suffix?.length ?? 0) > normalizedKey.length) {
+      throw new Error(`Overlapping normalized distinct patterns: ${normalizedKey}`);
+    }
+    result.set(normalizedKey, current);
+  }
+  return result;
 }
 
 export function normalizeDistinctPatterns(patterns: PatternsSerialized): void {

@@ -482,6 +482,18 @@ describe('ProjectDataService', () => {
     }]);
   });
 
+  it('merges compatible normalized contexts and reports conflicting contexts while parsing', () => {
+    const patterns: PatternsSerialized = {
+      distinct: { segment: { 'לָהֶ֜ם': { prefix: 'ל' }, 'להם': { suffix: 'ם' } } },
+      prefix: [], suffix: [], lexeme: []
+    };
+    expect(metadataService.parsePattern(patterns, hebrewLanguage).distinct.segment.get('להם'))
+      .toEqual({ prefix: 'ל', suffix: 'ם' });
+    patterns.distinct = { word: { 'לָהֶ֜ם': { prefix: 'ל' }, 'להם': { prefix: 'לה' } } };
+    expect(() => metadataService.parsePattern(patterns, hebrewLanguage))
+      .toThrowError(/Conflicting normalized distinct patterns/);
+  });
+
   it('should apply segment-specific suffixes only to their matching roots', () => {
     const result = dataService.splitIntoMatrix(
       englishLanguage,

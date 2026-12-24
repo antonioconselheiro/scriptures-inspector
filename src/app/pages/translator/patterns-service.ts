@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Language } from '@domain/language-model';
 import { PatternsSerialized } from '@domain/patterns-serialized-model';
 import { SegmentationChanges } from './translation-editor/shared/segmentation-changes';
-import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
+import { normalizedDistinctEntries, normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 
 @Injectable({
   providedIn: 'root',
@@ -11,9 +11,10 @@ export class PatternsService {
   constructor(private segmentationChanges: SegmentationChanges) {}
 
   addPattern(patterns: PatternsSerialized, type: 'prefix' | 'suffix' | 'lexeme', language: Language, word: string): void {
-    const normalized = language.normalizeFn ? language.normalizeFn(word) : word;
+    const normalize = language.normalizeFn ?? ((value: string) => value);
+    const normalized = normalize(word);
     normalizeDistinctPatterns(patterns);
-    if (!patterns[type].includes(normalized)) {
+    if (!patterns[type].some(pattern => normalize(pattern) === normalized)) {
       patterns[type].push(normalized);
       this.segmentationChanges.patternsChanged();
     }
@@ -44,16 +45,19 @@ export class PatternsService {
 
     normalizeDistinctPatterns(patterns);
     const entries = (patterns.distinct ??= {})[scope] ??= {};
-    const existingKey = Object.keys(entries)
-      .find(key => normalize(key) === normalizedSegment);
-    const key = existingKey ?? segment;
+    const existingKeys = Object.keys(entries).filter(key => normalize(key) === normalizedSegment);
+    const existing = normalizedDistinctEntries(
+      Object.fromEntries(existingKeys.map(key => [key, entries[key]])), normalize
+    ).get(normalizedSegment);
     const otherType = type === 'prefix' ? 'suffix' : 'prefix';
-    const other = normalize(entries[key]?.[otherType] ?? '');
+    const other = existing?.[otherType] ?? '';
     if (other.length + normalizedWord.length > normalizedSegment.length) {
       throw new Error(`Overlapping distinct patterns for ${segment}`);
     }
-    entries[key] ??= {};
-    entries[key][type] = normalizedWord;
+    for (const key of existingKeys) delete entries[key];
+    Object.defineProperty(entries, normalizedSegment, {
+      value: { ...existing, [type]: normalizedWord }, enumerable: true, writable: true, configurable: true
+    });
     this.segmentationChanges.patternsChanged();
   }
 

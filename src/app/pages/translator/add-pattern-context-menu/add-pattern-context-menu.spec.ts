@@ -1,6 +1,8 @@
 import { BookMetadataTarget } from '@domain/book-metadata-target-model';
 import { CurrentChapter } from '@domain/current-chapter-model';
 import { Project } from '@domain/project-model';
+import { PatternsSerialized } from '@domain/patterns-serialized-model';
+import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
 import { SystemService } from '@shared/system/system-service';
 import { PatternsService } from '../patterns-service';
 import { AddPatternContextMenu } from './add-pattern-context-menu';
@@ -66,11 +68,49 @@ describe('AddPatternContextMenu', () => {
     expect(menu.canDefineDistinct('suffix')).toBeFalse();
     expect(menu.canDefineDistinct('suffix', 'word')).toBeTrue();
     menu.onAddDistinctPattern('suffix', 'word');
-    expect(patterns.patterns.distinct).toEqual({ word: { 'לָהֶ֜ם': { suffix: 'ם' } } });
+    expect(patterns.patterns.distinct).toEqual({ word: { 'להם': { suffix: 'ם' } } });
     expect(system.triggerSaveCurrentBookMetadata).toHaveBeenCalledOnceWith(menu.current);
     expect(system.triggerSaveCurrentBookInterlinear).toHaveBeenCalledOnceWith(menu.current);
     expect(() => service.addDistinctPattern(patterns.patterns, 'prefix',
       { name: 'Hebrew', label: 'hebrew' }, 'לָהֶ֜ם', 'לָהֶ֜ם', 'word'))
       .toThrowError();
+  });
+
+  it('preserves context marks when normalization is not configured', () => {
+    const service = new PatternsService(new SegmentationChanges());
+    const patterns = { distinct: {}, prefix: [], suffix: [], lexeme: [] };
+    service.addDistinctPattern(patterns, 'suffix', { name: 'Hebrew', label: 'hebrew' }, 'לָהֶ֜ם', 'ם', 'word');
+    expect(patterns.distinct).toEqual({ word: { 'לָהֶ֜ם': { suffix: 'ם' } } });
+  });
+
+  it('updates a legacy marked context using its normalized key', () => {
+    const service = new PatternsService(new SegmentationChanges());
+    const patterns: PatternsSerialized = {
+      distinct: { segment: { 'לָהֶ֜ם': { suffix: 'ם' } } },
+      prefix: [], suffix: [], lexeme: []
+    };
+    const project: Project = {
+      name: 'Test', path: '/test', target: { language: 'portuguese' },
+      normalization: { hebrew: ['demassoretify'] }, structures: []
+    };
+    const language = getProjectLanguageFn(project, 'hebrew');
+    service.addDistinctPattern(patterns, 'prefix', language, 'לָהֶ֜ם', 'לָ');
+    expect(patterns.distinct).toEqual({ segment: { 'להם': { prefix: 'ל', suffix: 'ם' } } });
+  });
+
+  it('does not overwrite conflicting legacy contexts', () => {
+    const service = new PatternsService(new SegmentationChanges());
+    const patterns = {
+      distinct: { word: { 'לָהֶ֜ם': { prefix: 'ל' }, 'להם': { prefix: 'לה' } } },
+      prefix: [], suffix: [], lexeme: []
+    };
+    const project: Project = {
+      name: 'Test', path: '/test', target: { language: 'portuguese' },
+      normalization: { hebrew: ['demassoretify'] }, structures: []
+    };
+    const original = JSON.stringify(patterns);
+    expect(() => service.addDistinctPattern(patterns, 'suffix', getProjectLanguageFn(project, 'hebrew'),
+      'לָהֶ֜ם', 'ם', 'word')).toThrowError(/Conflicting normalized distinct patterns/);
+    expect(JSON.stringify(patterns)).toBe(original);
   });
 });
