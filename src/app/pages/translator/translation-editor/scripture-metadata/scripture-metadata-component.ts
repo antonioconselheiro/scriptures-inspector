@@ -33,6 +33,7 @@ import { PinRowDirective } from '../pin-row.directive';
 import { getPresentationColor } from '../shared/scripture-presentation-core';
 import { CheckboxRangeSelectionDirective } from '../shared/checkbox-range-selection.directive';
 import { SegmentationChanges } from '../shared/segmentation-changes';
+import { HorizontalWheelScrollDirective } from '../shared/horizontal-wheel-scroll.directive';
 
 @Component({
   selector: 'app-scripture-metadata-component',
@@ -44,6 +45,7 @@ import { SegmentationChanges } from '../shared/segmentation-changes';
     CustomTranslationComponent,
     PinRowDirective,
     CheckboxRangeSelectionDirective,
+    HorizontalWheelScrollDirective,
     AddPatternContextMenuTrigger,
     DefineFieldMorphemeRuleContextMenuTrigger
   ],

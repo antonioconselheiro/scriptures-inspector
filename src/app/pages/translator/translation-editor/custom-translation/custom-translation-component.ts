@@ -33,6 +33,7 @@ import { InterlinearToolsContextMenu } from '../../interlinear-tools-context-men
 import { applyAssociationOperation, AssociationOperation } from '../shared/association-operations';
 import { SegmentationChanges } from '../shared/segmentation-changes';
 import { composeVariationPieces } from '../shared/project/translation-variations';
+import { HorizontalWheelScrollDirective } from '../shared/horizontal-wheel-scroll.directive';
 
 @Component({
   selector: 'app-custom-translation-component',
@@ -40,7 +41,8 @@ import { composeVariationPieces } from '../shared/project/translation-variations
     CommonModule,
     FormsModule,
     PinRowDirective,
-    CheckboxRangeSelectionDirective
+    CheckboxRangeSelectionDirective,
+    HorizontalWheelScrollDirective
   ],
   templateUrl: './custom-translation-component.html',
   styleUrl: './custom-translation-component.scss'

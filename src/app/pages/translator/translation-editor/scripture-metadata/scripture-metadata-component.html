@@ -9,7 +9,7 @@
   @let transliteration = languageMetadataRecord[sourceLanguage].transliteration;
   @let translations = getViewingTranslations();
 
-  <div [class.minified]="minified" class="tableMinifiable">
+  <div [class.minified]="minified" class="tableMinifiable" appHorizontalWheelScroll>
     <div>
       <table border="1" frame="hsides" role="presentation">
         @for (translationInformation of translations; track $index) {
