@@ -1,0 +1,44 @@
+.dockedVerseContext {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fffffff2;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 2px 6px #0002;
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+
+  button {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0.25rem;
+  }
+}
+
+.clipboardToast {
+  position: fixed;
+  top: 3.5rem;
+  right: 1rem;
+  z-index: 1200;
+  max-width: min(24rem, calc(100vw - 4rem));
+  padding: 0.65rem 1rem;
+  border: 1px solid #abc4a5;
+  border-radius: 0.35rem;
+  background: #eef8e9e6;
+  box-shadow: 0 2px 6px #0002;
+  pointer-events: none;
+
+  &.error {
+    background: #fff0eee6;
+    border-color: #c99;
+  }
+}

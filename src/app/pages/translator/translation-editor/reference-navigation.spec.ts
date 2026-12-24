@@ -59,6 +59,47 @@ describe('reference navigation in the translation editor', () => {
     else Reflect.deleteProperty(window, 'api');
   });
 
+  it('copies the displayed verse title from the editor heading and the docked context', async () => {
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeText = jasmine.createSpy('writeText').and.returnValue(Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    const fixture = TestBed.createComponent(TranslationEditorComponent);
+    try {
+      fixture.detectChanges(false);
+      await fixture.whenStable();
+      const root: HTMLElement = fixture.nativeElement;
+      const heading = root.querySelector<HTMLElement>('h2.verseTitle')!;
+      const text = heading.querySelector('.verseTitleText')!.textContent!;
+      expect(text).toBe('Genesis, 1:1');
+      const copy = heading.querySelector('button')!;
+      expect(copy.querySelector('svg')).not.toBeNull();
+      expect(getComputedStyle(heading).justifyContent).toBe('center');
+      expect(getComputedStyle(heading).textAlign).toBe('center');
+      const headingBounds = heading.getBoundingClientRect();
+      const titleBounds = heading.querySelector('.verseTitleText')!.getBoundingClientRect();
+      const copyBounds = copy.getBoundingClientRect();
+      expect(Math.abs((titleBounds.left + copyBounds.right) / 2
+        - (headingBounds.left + headingBounds.right) / 2)).toBeLessThan(1);
+      copy.click();
+      await fixture.whenStable();
+      expect(writeText).toHaveBeenCalledWith(text);
+      expect(root.querySelector('.clipboardToast')?.textContent).toContain('copied');
+
+      spyOn(heading, 'getBoundingClientRect').and.returnValue(new DOMRect(0, -100, 500, 30));
+      spyOn(heading.nextElementSibling!, 'getBoundingClientRect').and.returnValue(new DOMRect(0, -70, 500, 1000));
+      window.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+      expect(root.querySelector('.dockedVerseContext strong')?.textContent).toBe(text);
+      root.querySelector<HTMLButtonElement>('.dockedVerseContext button')!.click();
+      await fixture.whenStable();
+      expect(writeText.calls.allArgs()).toEqual([[text], [text]]);
+    } finally {
+      fixture.destroy();
+      if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+      else Reflect.deleteProperty(navigator, 'clipboard');
+    }
+  });
+
   it('opens the menu, lists normalized occurrences and focuses the selected repeated field', async () => {
     const fixture = TestBed.createComponent(TranslationEditorComponent);
     fixture.detectChanges(false);

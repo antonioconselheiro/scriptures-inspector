@@ -24,6 +24,14 @@ is shown in bold with its original spelling. Drag the results by their header
 to reposition them. Interlinear references without an
 alignment to a visible origin verse are marked as not mapped.
 
+## Copying verse context in the metadata editor
+
+When a verse title scrolls out of view, its context is shown at the top of the
+window while that verse's section remains there. Each original title and the
+docked context have a copy-icon button that copies the title to the clipboard.
+A subtle notification at the upper right confirms the copy, or reports a
+clipboard failure, and disappears after three seconds.
+
 ## Searching codex configuration tables
 
 In **Lexical**, search matches Word, its transliteration, and Lexical values.

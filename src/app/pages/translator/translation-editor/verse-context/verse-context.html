@@ -1,0 +1,16 @@
+@if (title()) {
+  <section class="dockedVerseContext" aria-label="Current verse context">
+    <strong>{{title()}}</strong>
+    <button type="button" [attr.aria-label]="'Copy verse title: ' + title()" (click)="copyTitle(title())">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="9" y="9" width="11" height="12" rx="2"></rect>
+        <path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"></path>
+      </svg>
+    </button>
+  </section>
+}
+@if (message()) {
+  <div class="clipboardToast" [class.error]="copyFailed()" role="status" aria-live="polite" aria-atomic="true">
+    {{message()}}
+  </div>
+}

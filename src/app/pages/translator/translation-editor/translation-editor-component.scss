@@ -12,6 +12,20 @@ strong.verseTitle {
   margin-top: 1rem;
 }
 
+h2.verseTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+
+  button {
+    display: inline-flex;
+    padding: 0.25rem;
+    flex-shrink: 0;
+  }
+}
+
 .literalInput {
   min-width: 20px;
 }

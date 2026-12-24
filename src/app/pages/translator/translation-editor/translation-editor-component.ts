@@ -45,6 +45,7 @@ import { PinnedRowsFooter } from './pinned-rows-footer/pinned-rows-footer';
 import { PinnedRowsService } from './pinned-rows-service';
 import { PendingLexicalChaptersDialog } from '../pending-lexical-chapters-dialog/pending-lexical-chapters-dialog';
 import { findReferenceField, findReferences, mapReferenceDestinations, Reference } from './references';
+import { VerseContext } from './verse-context/verse-context';
 
 @Component({
   selector: 'app-translation-editor-component',
@@ -59,7 +60,8 @@ import { findReferenceField, findReferences, mapReferenceDestinations, Reference
     InterlinearToolsContextMenu,
     PinnedRowsFooter,
     PendingLexiconNavigationToolbox,
-    DraggablePanelDirective
+    DraggablePanelDirective,
+    VerseContext
 ],
   providers: [PinnedRowsService],
   templateUrl: './translation-editor-component.html',

@@ -45,40 +45,49 @@
   ></app-pending-lexicon-navigation-toolbox>
   
   @if (project && codexMetadataRecord) {
-    @for (structure of project.structures; track $index) {
-      @let sourceCodex = codexMetadataRecord[structure.source];
-      @let selectedSourceBook = sourceBookRecord[structure.source];
-      @let bookMetadata = projectData[structure.metadataTarget];
-      @let bookCustomTranslation = structure.customTranslationTarget ? projectData[structure.customTranslationTarget] : undefined;
-    
-      @if (selectedSourceBook) {
-        @let chapterIndex = getChapterIndex(current, selectedSourceBook.chapters);
-        @for (verse of selectedSourceBook.chapters[chapterIndex].verses; track $index; let verseIndex = $index) {
-  
-          <h2 class="verseTitle" [attr.data-verse]="verse.verse">
-            {{sourceCodex.books && sourceCodex.books[current.book].name}}, {{current.chapter}}:{{verse.verse}}
-          </h2>
-    
-          <fieldset [class.minified]="minifiedFieldset[verseIndex]" class="fieldsetMinifiable">
-            <legend>{{sourceCodex.books && sourceCodex.books[current.book].name}}, {{current.chapter}}:{{verse.verse}}</legend>
-            <app-scripture-metadata-component
-              [project]="project" [current]="current" [structure]="structure" [sourceBookRecord]="sourceBookRecord" [sourceLanguage]="sourceCodex.language"
-              [codexMetadataRecord]="codexMetadataRecord" [projectData]="projectData" [bookTarget]="bookMetadata" [sourceBook]="selectedSourceBook"
-              [sourceVerse]="verse" [verseIndex]="verseIndex" [customTranslation]="bookCustomTranslation"
-              [interlinearToolsRef]="interlinearToolsRef" [addPatternMenuRef]="addPatternMenuRef" [defineMorphemeRef]="defineMorphemeRef"
-              [viewingTranslationBookRecord]="translationBookRecord" [pipeUpdaterController]="pipeUpdaterController"
-            ></app-scripture-metadata-component>
-  
-            <button
-              type="button"
-              [attr.aria-expanded]="!minifiedFieldset[verseIndex]"
-              [attr.aria-label]="(minifiedFieldset[verseIndex] ? 'Expand' : 'Collapse') + ' verse ' + verse.verse + ' fields'"
-              (click)="minifiedFieldset[verseIndex] = !minifiedFieldset[verseIndex]"
-            ></button>
-          </fieldset>
+    <div #verseContent>
+      <app-verse-context #verseContext [container]="verseContent"></app-verse-context>
+      @for (structure of project.structures; track $index) {
+        @let sourceCodex = codexMetadataRecord[structure.source];
+        @let selectedSourceBook = sourceBookRecord[structure.source];
+        @let bookMetadata = projectData[structure.metadataTarget];
+        @let bookCustomTranslation = structure.customTranslationTarget ? projectData[structure.customTranslationTarget] : undefined;
+
+        @if (selectedSourceBook) {
+          @let chapterIndex = getChapterIndex(current, selectedSourceBook.chapters);
+          @for (verse of selectedSourceBook.chapters[chapterIndex].verses; track $index; let verseIndex = $index) {
+            @let verseTitle = ((sourceCodex.books && sourceCodex.books[current.book].name) ?? '') + ', ' + current.chapter + ':' + verse.verse;
+            <h2 class="verseTitle" [attr.data-verse]="verse.verse">
+              <span class="verseTitleText">{{verseTitle}}</span>
+              <button type="button" [attr.aria-label]="'Copy verse title: ' + verseTitle" (click)="verseContext.copyTitle(verseTitle)">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="11" height="12" rx="2"></rect>
+                  <path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"></path>
+                </svg>
+              </button>
+            </h2>
+
+            <fieldset [class.minified]="minifiedFieldset[verseIndex]" class="fieldsetMinifiable">
+              <legend>{{sourceCodex.books && sourceCodex.books[current.book].name}}, {{current.chapter}}:{{verse.verse}}</legend>
+              <app-scripture-metadata-component
+                [project]="project" [current]="current" [structure]="structure" [sourceBookRecord]="sourceBookRecord" [sourceLanguage]="sourceCodex.language"
+                [codexMetadataRecord]="codexMetadataRecord" [projectData]="projectData" [bookTarget]="bookMetadata" [sourceBook]="selectedSourceBook"
+                [sourceVerse]="verse" [verseIndex]="verseIndex" [customTranslation]="bookCustomTranslation"
+                [interlinearToolsRef]="interlinearToolsRef" [addPatternMenuRef]="addPatternMenuRef" [defineMorphemeRef]="defineMorphemeRef"
+                [viewingTranslationBookRecord]="translationBookRecord" [pipeUpdaterController]="pipeUpdaterController"
+              ></app-scripture-metadata-component>
+
+              <button
+                type="button"
+                [attr.aria-expanded]="!minifiedFieldset[verseIndex]"
+                [attr.aria-label]="(minifiedFieldset[verseIndex] ? 'Expand' : 'Collapse') + ' verse ' + verse.verse + ' fields'"
+                (click)="minifiedFieldset[verseIndex] = !minifiedFieldset[verseIndex]"
+              ></button>
+            </fieldset>
+          }
         }
       }
-    }
+    </div>
   }
   <app-pinned-rows-footer></app-pinned-rows-footer>
 }
