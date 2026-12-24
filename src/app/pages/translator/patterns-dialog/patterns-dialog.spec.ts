@@ -6,8 +6,84 @@ import { PatternsService } from '../patterns-service';
 import { PatternsDialog } from './patterns-dialog';
 import { SegmentationChanges } from '../translation-editor/shared/segmentation-changes';
 import { TransliterationPipe } from '../transliteration-pipe';
+import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
+import { Project } from '@domain/project-model';
 
 describe('PatternsDialog', () => {
+  it('starts with Type and Prefix first and does not offer insertion sorting', async () => {
+    const fixture = TestBed.createComponent(PatternsDialog);
+    const dialog = fixture.componentInstance;
+    dialog.language = 'greek';
+    dialog.languageMetadata = languageMetadataRecord.greek;
+    dialog.patterns = {
+      prefix: ['un'], suffix: ['ing'], lexeme: ['run'],
+      distinct: { word: { redo: { prefix: 're' } } }
+    };
+    dialog.ngOnChanges();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const sortBy = fixture.nativeElement.querySelector('[aria-label="Sort patterns by"]') as HTMLSelectElement;
+    const sortOrder = fixture.nativeElement.querySelector('[aria-label="Pattern sort order"]') as HTMLSelectElement;
+    expect(sortBy.value).toBe('type');
+    expect(sortOrder.value).toBe('prefix-first');
+    expect(Array.from(sortBy.options, option => option.value)).toEqual(['type', 'pattern']);
+    expect(Array.from(sortOrder.options, option => option.value)).toEqual([
+      'prefix-first', 'suffix-first', 'lexeme-first'
+    ]);
+    expect(dialog.sortedPatterns.map(item => item.type)).toEqual(['prefix', 'prefix', 'suffix', 'lexeme']);
+
+    dialog.onSortByChange('pattern');
+    expect(dialog.sortOrder).toBe('alphabetical-asc');
+    dialog.onSortByChange('type');
+    expect(dialog.sortOrder).toBe('prefix-first');
+    expect(dialog.sortedPatterns.map(item => item.type)).toEqual(['prefix', 'prefix', 'suffix', 'lexeme']);
+  });
+
+  it('filters Pattern and Only in context with ordered characters and respects project normalization', async () => {
+    const fixture = TestBed.createComponent(PatternsDialog);
+    const dialog = fixture.componentInstance;
+    dialog.language = 'hebrew';
+    dialog.languageMetadata = getProjectLanguageFn({ normalization: { hebrew: ['demassoretify'] } } as Project, 'hebrew');
+    dialog.patterns = {
+      prefix: ['(d)o(s)', 'למינהו'], suffix: [], lexeme: [],
+      distinct: { word: { '(d)o(s)': { suffix: 's' } } }
+    };
+    dialog.ngOnChanges();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const rows = Array.from(fixture.nativeElement.querySelectorAll('tbody tr')).slice(1) as HTMLTableRowElement[];
+    const search = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+    const normalize = fixture.nativeElement.querySelector('.searchControl button') as HTMLButtonElement;
+    const setSearch = (value: string): void => {
+      search.value = value;
+      search.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    setSearch('DO');
+    expect(rows.map(row => row.style.display)).toEqual(['', 'none', '']);
+    setSearch('od');
+    expect(rows.every(row => row.style.display === 'none')).toBeTrue();
+    setSearch('לְמִינֵ֔הוּ');
+    expect(rows.every(row => row.style.display === 'none')).toBeTrue();
+    normalize.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(dialog.search).toBe('למינהו');
+    expect(search.value).toBe('למינהו');
+    expect(rows.map(row => row.style.display)).toEqual(['none', '', 'none']);
+
+    dialog.languageMetadata = getProjectLanguageFn({} as Project, 'hebrew');
+    setSearch('לְמִינֵ֔הוּ');
+    normalize.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(search.value).toBe('לְמִינֵ֔הוּ');
+    setSearch('');
+    expect(rows.every(row => row.style.display !== 'none')).toBeTrue();
+    expect(dialog.patterns.prefix).toEqual(['(d)o(s)', 'למינהו']);
+  });
+
   it('shows centralized transliterations immediately after the pattern and context', () => {
     const fixture = TestBed.createComponent(PatternsDialog);
     const dialog = fixture.componentInstance;
@@ -28,7 +104,9 @@ describe('PatternsDialog', () => {
     const rows = fixture.nativeElement.querySelectorAll('tbody tr') as NodeListOf<HTMLTableRowElement>;
     const pipe = new TransliterationPipe();
     expect(rows[1].cells[2].textContent?.trim()).toBe(pipe.transform('λογ', 'greek'));
-    expect(rows[1].cells[4].textContent?.trim()).toBe('');
+    expect(rows[1].cells[3].textContent?.trim()).toBe('—');
+    expect(rows[1].cells[4].textContent?.trim()).toBe('—');
+    expect(rows[1].cells[4].classList.contains('emptyContext')).toBeTrue();
     expect(rows[2].cells[2].textContent?.trim()).toBe(pipe.transform('ος', 'greek'));
     expect(rows[2].cells[3].textContent).toContain('(whole word)');
     expect(rows[2].cells[4].textContent?.trim()).toBe(pipe.transform('λογος', 'greek'));

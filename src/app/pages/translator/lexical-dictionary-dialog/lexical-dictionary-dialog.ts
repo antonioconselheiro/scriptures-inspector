@@ -18,6 +18,7 @@ import { SortField } from './sort-field-type';
 import { SortOrder } from './sort-order-type';
 import { SegmentationChanges } from '../translation-editor/shared/segmentation-changes';
 import { TransliterationPipe } from '../transliteration-pipe';
+import { matchesDialogSearch } from '../matches-dialog-search';
 
 @Component({
   selector: 'app-lexical-dictionary-dialog',
@@ -204,9 +205,15 @@ export class LexicalDictionaryDialog extends ModalableDirective<{
   }
 
   matchesSearch(lexical: typeof this.lexicals[number]): boolean {
-    const search = this.search.trim().normalize('NFC').toLocaleLowerCase();
-    return !search || [lexical.key, this.transliterationPipe.transform(lexical.key, this.languageSource), lexical.value]
-      .some(value => value.normalize('NFC').toLocaleLowerCase().includes(search));
+    return matchesDialogSearch(this.search, [
+      lexical.key,
+      this.transliterationPipe.transform(lexical.key, this.languageSource),
+      lexical.value
+    ]);
+  }
+
+  normalizeSearch(): void {
+    this.search = this.language?.normalizeFn?.(this.search) ?? this.search;
   }
 
   updateLexical(lexical: typeof this.lexicals[number], input: HTMLInputElement): void {

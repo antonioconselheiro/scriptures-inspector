@@ -1201,6 +1201,12 @@
         },
         "לְךָ֔": {
           "prefix": "ל"
+        },
+        "בָּֽךְ": {
+          "suffix": "ך"
+        },
+        "תַּצְמִ֣יחַֽ": {
+          "prefix": "ת"
         }
       },
       "word": {
@@ -1304,6 +1310,26 @@
         },
         "לִּ֥י": {
           "prefix": "ל"
+        },
+        "בֵּֽינְךָ֙": {
+          "suffix": "ך"
+        },
+        "תְּשׁוּפֶ֥נּוּ": {
+          "prefix": "ת",
+          "suffix": "נו"
+        },
+        "וְהֵֽרֹנֵ֔ךְ": {
+          "suffix": "ך"
+        },
+        "בָּֽךְ׃": {
+          "prefix": "ב"
+        },
+        "שָׁמַעְתָּ֮": {
+          "suffix": "ת"
+        },
+        "תֹּֽאכֲלֶ֔נָּה": {
+          "prefix": "ת",
+          "suffix": "נה"
         }
       }
     },
@@ -1387,7 +1413,11 @@
       "הולידו",
       "ימי",
       "בלתי",
-      "בינ"
+      "בינ",
+      "הרנ",
+      "בנים",
+      "קול",
+      "קוץ"
     ]
   },
   "lexical": {
@@ -1484,7 +1514,7 @@
       "value": "separou"
     },
     "בין": {
-      "value": "parte"
+      "value": "meio"
     },
     "רקיע": {
       "value": "firmamento"
@@ -1613,7 +1643,7 @@
       "value": "voe"
     },
     "כל": {
-      "value": "todo"
+      "value": "todo(s)"
     },
     "כנף": {
       "value": "asa"
@@ -1983,7 +2013,7 @@
       "value": "comi"
     },
     "ך": {
-      "suffix": "tu"
+      "suffix": "tu(a)"
     },
     "מות": {
       "value": "morrer"
@@ -2313,9 +2343,6 @@
     "חיי": {
       "value": "vida"
     },
-    "עצבונ": {
-      "value": "aflição|sofrimento"
-    },
     "עבור": {
       "value": "por causa de|em favor de"
     },
@@ -2326,7 +2353,7 @@
       "value": "desejo"
     },
     "שופ": {
-      "value": "ferir|esmagar"
+      "value": "ferir"
     },
     "גחנ": {
       "value": "ventre|barriga"
@@ -2344,19 +2371,19 @@
       "value": "inimizade"
     },
     "עקב": {
-      "value": "calcanhar|rastro"
+      "value": "calcanhar"
     },
     "עצב": {
-      "value": "dor|sofrimento"
+      "value": "dor"
     },
     "ארורה": {
       "value": "maldita|amaldiçoada"
     },
     "דרדר": {
-      "value": "cardo|espinho"
+      "value": "daninhas"
     },
     "זעת": {
-      "value": "suor|transpiração"
+      "value": "suor"
     },
     "עד": {
       "value": "até|até que"
@@ -2936,7 +2963,7 @@
       "value": "cobertura"
     },
     "דבר": {
-      "value": "palavra|falar"
+      "value": "palavra|palavrear"
     },
     "משפחתי": {
       "value": "famílias"
@@ -3462,6 +3489,27 @@
     },
     "תלך": {
       "value": "caminhará"
+    },
+    "בינ": {
+      "value": "meio"
+    },
+    "ס": {
+      "value": "¶"
+    },
+    "הרנ": {
+      "value": "gravidez"
+    },
+    "עצבונ": {
+      "value": "dores"
+    },
+    "תלדי": {
+      "value": "gerará"
+    },
+    "קוץ": {
+      "value": "espinhos"
+    },
+    "צמיח": {
+      "value": "brotar"
     }
   }
 }

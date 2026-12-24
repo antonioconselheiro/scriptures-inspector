@@ -917,7 +917,7 @@
       "value": "eles|elas"
     },
     "λέγων": {
-      "value": "dizendo"
+      "value": "verbalizando"
     },
     "αὐξάνεσθε": {
       "value": "crescei"
@@ -1883,7 +1883,7 @@
       "value": "inimizade"
     },
     "θήσω": {
-      "value": "porei|colocarei"
+      "value": "colocarei"
     },
     "γυναικὸς": {
       "value": "da mulher"
@@ -1895,13 +1895,13 @@
       "value": "ele mesmo|ele"
     },
     "τηρήσει": {
-      "value": "guardará|vigiará"
+      "value": "guardará"
     },
     "κεφαλήν": {
       "value": "cabeça"
     },
     "τηρήσεις": {
-      "value": "guardarás|vigiarás"
+      "value": "guardará"
     },
     "πτέρναν": {
       "value": "calcanhar"
@@ -1910,22 +1910,22 @@
       "value": "à mulher"
     },
     "πληθύνων": {
-      "value": "multiplicando|aumentando"
+      "value": "multiplicando"
     },
     "πληθυνῶ": {
-      "value": "multiplicarei|aumentarei"
+      "value": "multiplicarei"
     },
     "λύπας": {
-      "value": "dores|tristezas"
+      "value": "aflição"
     },
     "στεναγμόν": {
-      "value": "gemido|suspiro"
+      "value": "gemidos"
     },
     "λύπαις": {
-      "value": "em dores|em tristezas"
+      "value": "aflições"
     },
     "τέξῃ": {
-      "value": "parirás|darás à luz"
+      "value": "gerará"
     },
     "τέκνα": {
       "value": "filhos"
@@ -1937,7 +1937,7 @@
       "value": "inclinação"
     },
     "κυριεύσει": {
-      "value": "dominará|governará"
+      "value": "assenhoreará"
     },
     "ἤκουσας": {
       "value": "ouviste"
@@ -1955,10 +1955,10 @@
       "value": "espinhos"
     },
     "τριβόλους": {
-      "value": "abrolhos|espinheiros"
+      "value": "daninhas"
     },
     "ἀνατελεῖ": {
-      "value": "brotará|fará crescer"
+      "value": "brotará"
     },
     "ἱδρῶτι": {
       "value": "suor"
@@ -2081,7 +2081,7 @@
       "value": "sacrifício"
     },
     "κυρίῳ": {
-      "value": "Senhor"
+      "value": "senhor"
     },
     "αὐτὸς": {
       "value": "ele mesmo"
@@ -2231,7 +2231,7 @@
       "value": "serás"
     },
     "κύριον": {
-      "value": "Senhor"
+      "value": "senhor"
     },
     "μείζων": {
       "value": "maior"
@@ -2411,7 +2411,7 @@
       "value": "filho"
     },
     "λέγουσα": {
-      "value": "dizendo"
+      "value": "verbalizando"
     },
     "ἐξανέστησεν": {
       "value": "fez surgir"
@@ -3740,7 +3740,7 @@
       "value": "sonho"
     },
     "λέγοντες": {
-      "value": "dizendo"
+      "value": "verbalizando"
     },
     "θυγατέρα": {
       "value": "filha"
@@ -3944,7 +3944,7 @@
       "value": "nação"
     },
     "μέγα": {
-      "value": "grande"
+      "value": "mega"
     },
     "εὐλογήσω": {
       "value": "abençoarei"

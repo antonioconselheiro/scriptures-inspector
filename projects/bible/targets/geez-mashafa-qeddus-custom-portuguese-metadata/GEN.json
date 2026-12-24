@@ -773,7 +773,9 @@
       "በላዕ",
       "ዘንተ",
       "ከላእ",
-      "ኩኒ"
+      "ኩኒ",
+      "ለዲ",
+      "ወሊደ"
     ],
     "distinct": {
       "segment": {
@@ -932,6 +934,45 @@
         },
         "ሕይወትኪ": {
           "suffix": "ኪ"
+        },
+        "ማእከሌኪ": {
+          "suffix": "ኪ"
+        },
+        "ርእሰኪ": {
+          "suffix": "ኪ"
+        },
+        "ሐዘንኪ": {
+          "suffix": "ኪ"
+        },
+        "ምትኪ": {
+          "suffix": "ኪ"
+        },
+        "ሰማዕከ": {
+          "suffix": "ከ"
+        },
+        "ብእሲትከ": {
+          "suffix": "ከ"
+        },
+        "ወበላዕከ": {
+          "suffix": "ከ"
+        },
+        "አዘዝኩከ": {
+          "suffix": "ከ"
+        },
+        "አዘዝኩ": {
+          "suffix": "ኩ"
+        },
+        "ትኩን": {
+          "prefix": "ት"
+        },
+        "ተግባርከ": {
+          "suffix": "ከ"
+        },
+        "ሕይወትከ": {
+          "suffix": "ከ"
+        },
+        "ብቈልከ": {
+          "suffix": "ከ"
         }
       },
       "word": {
@@ -988,6 +1029,18 @@
           "suffix": "ዮ"
         },
         "በእንግድዓኪ": {
+          "suffix": "ኪ"
+        },
+        "ዘርእኪ": {
+          "suffix": "ኪ"
+        },
+        "ዘርኣ": {
+          "suffix": "ኣ"
+        },
+        "ወወሊደኪ": {
+          "suffix": "ኪ"
+        },
+        "ምግባኢኪ": {
           "suffix": "ኪ"
         }
       }
@@ -1794,7 +1847,7 @@
       "value": "esteja"
     },
     "ባሕቲቱ": {
-      "value": "sozinho"
+      "value": "sozinho|somente"
     },
     "ሎ": {
       "value": "para|a"
@@ -2177,7 +2230,7 @@
       "value": "enganou"
     },
     "ዕቀብ": {
-      "value": "guardar"
+      "value": "guardará"
     },
     "ሰኰና": {
       "value": "calcanhar"
@@ -2425,6 +2478,66 @@
     },
     "መዋዕለ": {
       "value": "tempos de"
+    },
+    "አስተፃርር": {
+      "value": "hostilidade"
+    },
+    "ማእከሌ": {
+      "value": "meio de"
+    },
+    "ኣ": {
+      "suffix": "dela"
+    },
+    "ርእሰ": {
+      "value": "cabeça"
+    },
+    "አንቲ": {
+      "value": "tu"
+    },
+    "ዕቀቢ": {
+      "value": "guardará"
+    },
+    "አብዝኆ": {
+      "value": "enumerosarei"
+    },
+    "አበዝኆ": {
+      "value": "enumerosa"
+    },
+    "ሐዘን": {
+      "value": "aflição"
+    },
+    "ሥቃይኬ": {
+      "value": "sofrimento"
+    },
+    "ለዲ": {
+      "value": "gerará"
+    },
+    "ወሊደ": {
+      "value": "descendência"
+    },
+    "ምት": {
+      "value": "marido"
+    },
+    "ምግባኢ": {
+      "value": "desejo"
+    },
+    "ቀንየኪ": {
+      "value": "sujeitar"
+    },
+    "ሰማዕ": {
+      "value": "ouvir"
+    },
+    "አዘዝ": {
+      "value": "ordenar"
+    },
+    "ተግባር": {
+      "value": "trabalho"
+    },
+    "አሥዋክ": {
+      "value": "espinhos"
+    },
+    "አሜከላ": {
+      "value": "daninha"
     }
   }
 }

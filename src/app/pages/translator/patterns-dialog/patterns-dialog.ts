@@ -10,12 +10,11 @@ import { Subject } from 'rxjs';
 import { PatternsService } from '../patterns-service';
 import { normalizeDistinctPatterns } from '@shared/project/normalize-distinct-patterns';
 import { TransliterationPipe } from '../transliteration-pipe';
+import { matchesDialogSearch } from '../matches-dialog-search';
 
-type PatternSortField = 'insertion' | 'type' | 'pattern';
+type PatternSortField = 'type' | 'pattern';
 type PatternType = 'prefix' | 'suffix' | 'lexeme';
 type PatternSortOrder =
-  | 'insertion-asc'
-  | 'insertion-desc'
   | 'alphabetical-asc'
   | 'alphabetical-desc'
   | 'length-asc'
@@ -48,13 +47,10 @@ export class PatternsDialog extends ModalableDirective<{ language: LanguageUnion
     onlyInContext?: string;
     contextScope?: 'word';
   }> = [];
-  sortBy: PatternSortField = 'insertion';
-  sortOrder: PatternSortOrder = 'insertion-asc';
+  sortBy: PatternSortField = 'type';
+  search = '';
+  sortOrder: PatternSortOrder = 'prefix-first';
   readonly sortOrderOptions: Record<PatternSortField, Array<{ value: PatternSortOrder; label: string }>> = {
-    insertion: [
-      { value: 'insertion-asc', label: 'Insertion order' },
-      { value: 'insertion-desc', label: 'Reverse insertion order' }
-    ],
     type: [
       { value: 'prefix-first', label: 'Prefix first' },
       { value: 'suffix-first', label: 'Suffix first' },
@@ -101,11 +97,7 @@ export class PatternsDialog extends ModalableDirective<{ language: LanguageUnion
 
   onSortByChange(sortBy: PatternSortField): void {
     this.sortBy = sortBy;
-    this.sortOrder = sortBy === 'insertion'
-      ? 'insertion-asc'
-      : sortBy === 'type'
-        ? 'prefix-first'
-        : 'alphabetical-asc';
+    this.sortOrder = sortBy === 'type' ? 'prefix-first' : 'alphabetical-asc';
     this.sortPatterns();
   }
 
@@ -134,11 +126,6 @@ export class PatternsDialog extends ModalableDirective<{ language: LanguageUnion
           patterns.push({ type, pattern: value, index: patterns.length, onlyInContext: word, contextScope: 'word' });
         }
       }
-    }
-
-    if (this.sortBy === 'insertion') {
-      this.sortedPatterns = this.sortOrder === 'insertion-desc' ? patterns.reverse() : patterns;
-      return;
     }
 
     if (this.sortBy === 'type') {
@@ -189,6 +176,14 @@ export class PatternsDialog extends ModalableDirective<{ language: LanguageUnion
       this.patternsService.deletePattern(this.patterns, item.type, item.index);
     }
     this.sortPatterns();
+  }
+
+  matchesSearch(item: typeof this.sortedPatterns[number]): boolean {
+    return matchesDialogSearch(this.search, [item.pattern, item.onlyInContext ?? '']);
+  }
+
+  normalizeSearch(): void {
+    this.search = this.languageMetadata?.normalizeFn?.(this.search) ?? this.search;
   }
 
   onAddPatternSubmit(): void {

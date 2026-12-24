@@ -5,8 +5,59 @@ import { SegmentationChanges } from '../translation-editor/shared/segmentation-c
 import { languageMetadataRecord } from '@shared/language-metadata/language-metadata-record';
 import { LexicalDictionaryDialog } from './lexical-dictionary-dialog';
 import { TransliterationPipe } from '../transliteration-pipe';
+import { getProjectLanguageFn } from '@shared/language-metadata/get-project-language-fn';
+import { Project } from '@domain/project-model';
 
 describe('LexicalDictionaryDialog', () => {
+  it('filters separated characters in Word and Lexical and normalizes only on request', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: ProjectDataService, useValue: {} },
+        { provide: ProjectMetadataService, useValue: {} },
+        { provide: SegmentationChanges, useValue: new SegmentationChanges() }
+      ]
+    });
+    const fixture = TestBed.createComponent(LexicalDictionaryDialog);
+    const dialog = fixture.componentInstance;
+    dialog.languageSource = 'hebrew';
+    dialog.language = getProjectLanguageFn({ normalization: { hebrew: ['demassoretify'] } } as Project, 'hebrew');
+    dialog.bookMetadata = {
+      chapters: [], patterns: { prefix: [], suffix: [], lexeme: [] },
+      lexical: { '(d)o(s)': { value: 'first' }, second: { value: '(d)o(s)' }, למינהו: { value: 'third' } }
+    };
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const rows = Array.from(fixture.nativeElement.querySelectorAll('tbody tr')) as HTMLTableRowElement[];
+    const search = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+    const normalize = fixture.nativeElement.querySelector('.searchControl button') as HTMLButtonElement;
+    const setSearch = (value: string): void => {
+      search.value = value;
+      search.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    setSearch('DO');
+    expect(rows.map(row => row.style.display)).toEqual(['', '', 'none']);
+    setSearch('לְמִינֵ֔הוּ');
+    expect(rows.every(row => row.style.display === 'none')).toBeTrue();
+    expect(dialog.search).toBe('לְמִינֵ֔הוּ');
+    normalize.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(dialog.search).toBe('למינהו');
+    expect(search.value).toBe('למינהו');
+    expect(rows.map(row => row.style.display)).toEqual(['none', 'none', '']);
+
+    dialog.language = getProjectLanguageFn({} as Project, 'hebrew');
+    setSearch('לְמִינֵ֔הוּ');
+    normalize.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(search.value).toBe('לְמִינֵ֔הוּ');
+    setSearch('');
+    expect(rows.every(row => row.style.display !== 'none')).toBeTrue();
+    expect(dialog.bookMetadata.lexical['(d)o(s)'].value).toBe('first');
+  });
+
   it('filters by transliteration, lexical value and word without removing table cells', () => {
     const metadataService = { updateLexical: jasmine.createSpy('updateLexical') };
     TestBed.configureTestingModule({

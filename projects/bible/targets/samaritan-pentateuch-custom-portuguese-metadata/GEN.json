@@ -788,7 +788,12 @@
       "JMXW",
       "KBCW",
       "HJ>",
-      "BLTJ"
+      "BLTJ",
+      "HRJWNJ",
+      "BNJM",
+      "QWL",
+      "JMJ",
+      "QWY"
     ],
     "distinct": {
       "segment": {
@@ -1023,6 +1028,12 @@
         },
         "<FJT": {
           "suffix": "JT"
+        },
+        "TYMJX": {
+          "prefix": "T"
+        },
+        ">KLT": {
+          "suffix": "T"
         }
       },
       "word": {
@@ -1118,6 +1129,26 @@
         },
         "LK": {
           "suffix": "K"
+        },
+        "BJNK": {
+          "suffix": "K"
+        },
+        "TCWPNW": {
+          "prefix": "T",
+          "suffix": "NW"
+        },
+        "<YBWNJK": {
+          "suffix": "JK"
+        },
+        "WHRJWNJK": {
+          "suffix": "K"
+        },
+        "BJK": {
+          "suffix": "JK"
+        },
+        "T>KLNH": {
+          "prefix": "T",
+          "suffix": "NH"
         }
       }
     }
@@ -1209,7 +1240,7 @@
       "value": "separou"
     },
     "BJN": {
-      "value": "parte"
+      "value": "meio"
     },
     "QR>": {
       "value": "chamar"
@@ -1371,7 +1402,7 @@
       "value": "voe"
     },
     "KL": {
-      "value": "cada|todo|completo"
+      "value": "todo(s)"
     },
     "RMF": {
       "value": "rastejante|rastejador"
@@ -1416,7 +1447,7 @@
       "value": "imagem"
     },
     "K": {
-      "suffix": "tu",
+      "suffix": "tu(a)",
       "prefix": "como|conforme"
     },
     "DMWTN": {
@@ -1648,7 +1679,7 @@
       "value": "gerar"
     },
     "BN": {
-      "value": "gerar|gerado"
+      "value": "descendente"
     },
     "BNWT": {
       "value": "filhas"
@@ -1992,10 +2023,7 @@
       "value": "vida"
     },
     "<YBWN": {
-      "value": "aflição|sofrimento"
-    },
-    "<YBWNJ": {
-      "value": "aflição|sofrimento"
+      "value": "dores"
     },
     "<BWR": {
       "value": "por causa de|em favor de"
@@ -2007,7 +2035,7 @@
       "value": "desejo"
     },
     "CWP": {
-      "value": "ferir|esmagar"
+      "value": "ferir"
     },
     "GXN": {
       "value": "ventre|barriga"
@@ -2025,16 +2053,16 @@
       "value": "inimizade"
     },
     "<QB": {
-      "value": "calcanhar|rastro"
+      "value": "calcanhar"
     },
     ">RWRH": {
       "value": "maldita|amaldiçoada"
     },
     "DRDR": {
-      "value": "cardo|espinho"
+      "value": "daninhas"
     },
     "Z<T": {
-      "value": "suor|transpiração"
+      "value": "suor"
     },
     "<D": {
       "value": "até|até que"
@@ -2455,6 +2483,24 @@
     },
     "TLK": {
       "value": "caminhará"
+    },
+    "JK": {
+      "suffix": "tu(a)"
+    },
+    "HRJWNJ": {
+      "value": "gravidez"
+    },
+    "TLDJ": {
+      "value": "gerará"
+    },
+    "JMJ": {
+      "value": "dias"
+    },
+    "QWY": {
+      "value": "espinhos"
+    },
+    "YMJX": {
+      "value": "brotar"
     }
   }
 }

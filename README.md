@@ -24,6 +24,22 @@ is shown in bold with its original spelling. Drag the results by their header
 to reposition them. Interlinear references without an
 alignment to a visible origin verse are marked as not mapped.
 
+## Searching codex configuration tables
+
+In **Lexical**, search matches Word, its transliteration, and Lexical values.
+In **Patterns**, search matches Pattern and Only in context. Both searches are
+case-insensitive and match characters in order, even when separated by other
+characters: `do` matches `(d)o(s)`. Clearing the search shows every row again
+without changing the dictionary or patterns.
+
+**Patterns** starts sorted by **Type**, with **Prefix first**. Its sorting
+controls offer Type and Pattern, without insertion-order options.
+
+The **normalize** button replaces the search text using the active source
+language's normalization, respecting the project's per-language configuration.
+If no normalization is defined, the text stays unchanged. Normalization is
+applied only when the button is pressed.
+
 ## Linux installation
 
 Install the project's Debian package with your package manager. It registers
